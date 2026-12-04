@@ -162,7 +162,7 @@
             };
           }
         }
-        if(scene!=='payment'){
+        if(scene!=='payment' && scene!=='payment-errors'){
           const visa={brand:'Visa',funding:'credit',last4:'4242',expiry:'12/30',isDefault:true};
           const mastercard={brand:'Mastercard',funding:'debit',last4:'4444',expiry:'04/31'};
           window.parkingBookingProfile.savedCards=scene==='payment-single'?[visa]:[visa,mastercard];
@@ -179,8 +179,11 @@
           await ready('.canceled-intro');
         }
         if(scene==='payment-add')one('.add-card').click();
+        if(scene==='payment-errors')one('#booking .next').click();
       }
-      if(scene==='add')one('.add-vehicle').click();
+      if(scene==='add' || scene==='vehicle-errors')one('.add-vehicle').click();
+      if(scene==='vehicle-errors')one('.vehicle-dialog form').requestSubmit();
+      if(scene==='fleet-error'){one('[name=usdot]').value='';one('#booking .next').click();}
       if(scene==='edit')one('.vehicle-record button').click();
       if(scene==='radio')one('.vehicle-record input').click();
       if(scene==='multi')document.querySelectorAll('.vehicle-record input:enabled').forEach(el=>el.click());
@@ -246,6 +249,7 @@
       'daily-rate':'.rates','rate-discount':'.rates',monthly:'.rates','monthly-date':'label[for=start-picker], #start-picker, .period-pop',
       'monthly-selected':'label[for=start-picker], #start-picker, [data-monthly-start]',
       spaces:'#spaces-label, .stepper, #spaces-stock',
+      'vehicle-errors':'.vehicle-dialog[open]', 'fleet-error':'.bk-fleet', 'payment-errors':'.booking-payment .payment-fields',
       'vehicle-empty':'.add-vehicle',single:vehicleList,radio:vehicleList,multi:vehicleList,mismatch:'.vehicle-item.unsupported',
       trailer:vehicleList,edit:'.vehicle-dialog[open]',add:'.vehicle-dialog[open]',
       'upload-default':'.bk-bulk','upload-hover':'.bk-bulk','upload-drag':'.bk-bulk','upload-pending':'.bk-bulk',import:'.bk-bulk','import-xlsx':'.bk-bulk',

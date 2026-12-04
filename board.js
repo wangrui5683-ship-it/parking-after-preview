@@ -15,6 +15,7 @@ export function initBoard(root, closeBoard) {
     ]],
     ['Vehicle & Trailer Details', [
       ['empty','车辆信息'],['vehicle-empty','暂无车辆',390,103],['add','新增车辆弹窗',500,592],['single','单辆车',390,67],
+      ['fleet-error','USDOT · 必填提示',390,146],['vehicle-errors','车辆表单 · 必填提示',500,720],
       ['radio','已有多辆车 · 单选',390,145],['multi','多个车位 · 复选',390,259],['mismatch','车型不匹配',390,103],
       ['trailer','仅挂车 · 车辆信息',390,67],['edit','编辑车辆弹窗',500,592],
       ['order','日付价格明细',430,550],['monthly-full-order','月付价格明细 · 1 号起订',430,550],['monthly-order','月付价格明细 · 月中起订',430,550],
@@ -23,7 +24,7 @@ export function initBoard(root, closeBoard) {
       ['import','CSV · 导入成功',390,104],['import-xlsx','XLSX · 导入成功',390,104],
       ['upload-empty','空模板 · 上传失败',480,390],['file-error','文件格式错误',480,390]
     ]],
-    ['支付信息', [['payment','添加支付卡'],['payment-saved','已有支付卡'],['payment-single','单张已保存卡',390,68],['payment-multi','多张卡 · 选择支付卡',390,142],['payment-add','新增支付卡弹窗',500,588]]],
+    ['支付信息', [['payment','添加支付卡'],['payment-saved','已有支付卡'],['payment-single','单张已保存卡',390,68],['payment-multi','多张卡 · 选择支付卡',390,142],['payment-add','新增支付卡弹窗',500,588],['payment-errors','支付与账单地址 · 必填提示',390,645]]],
     ['日付订单详情', [['booked','Parking Reserved! · 日付'],
       ['通用模块'],['booked-header','成功标题 · 展开',430,192],['booked-compact','成功标题 · 吸顶',430,52],
       ['booked-lot-closed','停车场信息 · 收起',390,140],['booked-lot','停车场信息 · 展开',390,303],
