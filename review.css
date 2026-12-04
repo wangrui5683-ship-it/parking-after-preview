@@ -1,0 +1,316 @@
+/* Review tools float over the snapshot without shifting the website chrome. */
+[hidden]{display:none!important}.review-bar{position:fixed;bottom:18px;right:72px;z-index:99999;max-width:calc(100vw - 100px);display:flex;align-items:center;gap:8px;padding:8px;background:#11263d;color:white;border-radius:6px;font:12px/1.4 Poppins,'PingFang SC',sans-serif;box-shadow:0 4px 16px #01193230}.review-bar>strong,.review-bar>span{display:none}.review-bar nav{display:flex;align-items:center;gap:4px}.review-bar a,.review-bar button{border:0;border-radius:4px;padding:7px 10px;background:transparent;color:#dce7ef;font:inherit;cursor:pointer}.review-bar .active{background:white;color:#11263d}.review-bar a:hover,.review-bar button:hover{background:#2b465e;color:white}.review-snapshot{font:11px/1.6 Poppins,sans-serif;color:#65717d;padding:0 20px 70px}.review-map-note{position:absolute;top:20px;left:20px;background:white;border:1px solid #e2e6e9;padding:6px 10px;border-radius:4px;font:10px Poppins,sans-serif;z-index:10;color:#525c66}.review-map-muted{filter:grayscale(1)}
+/* PRD: separate Reservable filter, retained checkbox component. */
+.review-reservable{padding:0 0 24px;margin-bottom:24px;border-bottom:1px solid #e2e6e9}.review-reservable p{font:12px/1.75 Poppins,sans-serif;color:#525c66;margin:10px 0 0 28px}.review-reservable .tp-services-filters__item>span:not([aria-hidden]){font-weight:600}
+/* PRD: top-right bookmark; original name/icon alignment and sizing untouched. */
+body[data-review-mode=after] .tp-services-lot__head .tp-services-lot__save{flex:none;width:24px;min-width:24px;height:32px;padding:0;border:0;background:transparent;align-self:flex-start}body[data-review-mode=after] .tp-services-lot__head .tp-services-lot__save .tp-site-icon{width:18px;height:18px}body[data-review-mode=after] .tp-services-lot__name{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+/* PRD: ribbon without prices, no secondary Paid badge. */
+body[data-review-mode=after] .tp-services-lot__ribbon{justify-content:space-between;align-items:center}body[data-review-mode=after] .tp-services-lot__ribbon-label{display:flex;align-items:center;gap:7px}body[data-review-mode=after] .review-p{width:17px;height:17px;display:inline-flex;align-items:center;justify-content:center;border:1.3px solid currentColor;border-radius:50%;font:600 11px/1 Poppins,sans-serif}body[data-review-mode=after] .review-live{font-size:10px;font-weight:400;letter-spacing:0;text-transform:none}
+/* PRD: location, green operating hours, remaining spaces and labeled rates. */
+body[data-review-mode=after] .review-city{display:inline;color:inherit;font:inherit}body[data-review-mode=after] .review-city::after{content:' · ';white-space:pre}body[data-review-mode=after] .tp-services-lot__avail-label{color:#267449;font-weight:600}body[data-review-mode=after] .review-low .tp-services-lot__avail-label{color:#c45200}body[data-review-mode=after] .tp-services-lot__price{display:flex;align-items:center;gap:12px}body[data-review-mode=after] .tp-services-lot__price>span+span{border-left:1px solid #dfe4e8;padding-left:12px}
+/* PRD: same shared buttons, only prescribed variants and dimensions. */
+body[data-review-mode=after] .tp-services-lot__actions .tp-site-button{height:38px;min-height:38px;padding:0 16px;border-radius:4px;font-size:14px}body[data-review-mode=after] .tp-services-lot__actions .tp-site-button_variant-secondary{color:#011932;border:1px solid #dce1e5;background:white}
+dialog{max-width:550px;border:1px solid #dce1e5;border-radius:12px;padding:28px;font:14px/1.8 Poppins,'PingFang SC',sans-serif;color:#011932}dialog::backdrop{background:#01193260}dialog>button{float:right;background:white;border:1px solid #dce1e5;border-radius:4px;padding:4px 10px;cursor:pointer}dialog h2{font-size:20px}#reviewToast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);z-index:99999;background:#11263d;color:white;border-radius:6px;padding:12px 20px;font:13px/1.5 Poppins,'PingFang SC',sans-serif;max-width:80vw}a:focus-visible,button:focus-visible{outline:2px solid #1688ca;outline-offset:3px}@media(max-width:800px){.review-bar{right:10px;bottom:10px;max-width:calc(100vw - 20px)}.review-bar a,.review-bar button{padding:6px;font-size:10px}}
+/* Requested refinement: card POI icons, After only. */
+body[data-review-mode=after] .tp-services-lot__poi{width:28px;height:28px}
+/* Requested typography refinement: supporting copy and ratings. */
+body[data-review-mode=after] .tp-services-lot .tp-data-rating__value{font-weight:500}
+body[data-review-mode=after] .tp-services-lot__meta,
+body[data-review-mode=after] .tp-services-lot__meta>span:not(.tp-data-rating),
+body[data-review-mode=after] .review-city,
+body[data-review-mode=after] .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{font-weight:400}
+/* Search service value: match sibling selected values and leave glyph room. */
+body[data-review-mode=after] .tp-services-catpick__text{font-weight:500;line-height:1.5;overflow:visible;flex-shrink:0}
+body[data-review-mode=after] .tp-services-page .tp-services-catpick.has-value .tp-services-catpick__text{font-weight:500}
+/* Requested card text scale and rating emphasis. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot__meta,
+body[data-review-mode=after] .tp-services-page .review-city,
+body[data-review-mode=after] .tp-services-page .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{font-size:14px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-data-rating__value{font-size:14px;font-weight:600}
+/* Requested card structure: divider, compact information and trailing save. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot__head{padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--tpl-line,#e2e6e9)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__meta{margin-top:0;margin-bottom:0;color:var(--tpl-ink,#011932)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__body:has(> .tp-services-lot__hero) {
+  --entry-photo-inset: 17px;
+  padding-inline: var(--entry-photo-inset);
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__head:has(+ .tp-services-lot__hero) {
+  margin-bottom: var(--entry-photo-inset);
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__body > .tp-services-lot__hero {
+  overflow: hidden;
+  border-radius: 8px;
+  margin-bottom: var(--entry-photo-inset);
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__photos {
+  right: 8px;
+  bottom: 8px;
+  text-transform: capitalize;
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{margin-top:6px;margin-bottom:0;color:var(--tpl-ink,#011932)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__actions .tp-site-button{text-transform:uppercase}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__actions .tp-services-lot__save{flex:0 0 38px;width:38px;min-width:38px;padding:0;border:1px solid var(--tpl-line,#e2e6e9);background:white}
+body[data-review-mode=after] .tp-services-page .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{margin-top:2px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{color:var(--tpl-ink-secondary,#525c66)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot:not(.tp-services-lot_paid) .tp-services-lot__price{color:var(--tpl-ink-muted,#5f6980)}
+/* Requested lighter card outlines and inner dividers. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot,
+body[data-review-mode=after] .tp-services-page .tp-services-lot__head,
+body[data-review-mode=after] .tp-services-page .tp-services-lot__price>span+span{border-color:var(--tpl-line-soft,#f0f3f4)}
+/* Requested single-line lot titles and brand-color hover. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot__name{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;-webkit-line-clamp:unset}
+body[data-review-mode=after] .tp-services-page a.tp-services-lot__name:hover,
+body[data-review-mode=after] .tp-services-page a.tp-services-lot__name:focus-visible{color:var(--tpl-blue,#1688ca);text-decoration:none}
+/* Shared TP outlined-button hover and keyboard focus. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot__actions .tp-site-button_variant-secondary:hover,
+body[data-review-mode=after] .tp-services-page .tp-services-lot__actions .tp-site-button_variant-secondary:focus-visible{border-color:var(--tpl-blue,#1688ca);background:var(--tpl-blue-wash,#f0f9ff);color:var(--tpl-blue-strong,#146fa3)}
+/* Paid-on-site badge uses TP semantic success tokens. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot__tag{background:var(--tpl-go-wash,#ecfcf2);color:var(--tpl-go-text,#056b40);border-color:var(--tpl-go-border,#b6ecce);text-transform:none;letter-spacing:0}
+.tp-review-tooltip{position:fixed;z-index:100000;max-width:min(360px,calc(100vw - 24px));padding:8px 12px;border-radius:var(--tpl-radius-sm,4px);background:var(--tpl-ink,#011932);color:var(--tpl-white,#fff);font:400 12px/1.5 Poppins,Arial,sans-serif;box-shadow:0 4px 12px #01193224;pointer-events:none;overflow-wrap:anywhere}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__tag{border:0}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__tag{font-weight:500}
+/* Rating order: icon first, value second. */
+body[data-review-mode=after] .tp-services-lot .tp-data-rating__mark{order:0}
+body[data-review-mode=after] .tp-services-lot .tp-data-rating__value{order:1}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-data-rating{flex-direction:row}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-data-rating__mark{order:0}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-data-rating__value{order:1}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-data-rating__value,
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-row__open_open .tp-services-row__open-state{font-weight:500}
+/* Booking group follows the existing filter hierarchy. */
+body[data-review-mode=after] .tp-services-page .review-reservable .tp-services-filters__item>span:not([aria-hidden]){font-weight:400}
+body[data-review-mode=after] .tp-services-page .review-reservable p{margin-top:4px}
+body[data-review-mode=after] .tp-services-page .review-reservable{border-bottom:0}
+body[data-review-mode=after] .tp-services-page .review-reservable{padding-bottom:0;margin-bottom:22px}
+/* Reservable card: pale-blue frosted band and rounded white content join. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid{background:#e6f3fc;overflow:hidden}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__ribbon{background:linear-gradient(120deg,rgba(207,233,251,.72),rgba(235,245,255,.88));backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--tpl-blue-strong,#146fa3);border-bottom:0;padding-bottom:18px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__body{position:relative;margin-top:-8px;border-radius:12px 12px 0 0;background:#fff}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-p{display:none}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid{box-shadow:0 1px 2px rgba(1,25,50,.05)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid{box-shadow:none}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid{border:1px solid var(--tpl-line-soft,#f0f3f4)}
+/* Frosted band: white inner edge, translucent blue and soft highlights. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__ribbon{background:linear-gradient(115deg,rgba(255,255,255,.66) 0%,rgba(209,234,253,.78) 40%,rgba(238,247,255,.78) 72%,rgba(255,255,255,.6) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.95),inset 0 1px 0 #fff;border-radius:12px 12px 0 0;backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%)}
+/* Constant geometry: hover line is painted inside, never changes border width. */
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot,
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot:hover{position:relative;border:1px solid var(--tpl-line-soft,#f0f3f4);box-shadow:none;transform:none;transition:none}
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot::after{content:'';position:absolute;inset:0;z-index:2;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 0 transparent;transition:box-shadow 140ms ease}
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot:hover::after{box-shadow:inset 0 0 0 1px var(--tpl-blue,#1688ca)}
+/* Equal visible padding after the white body overlaps the ribbon by 8px. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__ribbon{padding-top:10px;padding-bottom:18px;align-items:center}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-live{font-size:12px;line-height:18px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__ribbon-label{line-height:18px}
+/* Subtle card elevation with stable 1.5px inner hover strokes. */
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot,
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot:hover{box-shadow:0 2px 8px rgba(1,25,50,.06)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .tp-services-lot__ribbon{box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.95),inset 0 1px 0 #fff}
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot:hover::after{box-shadow:inset 0 0 0 1.5px var(--tpl-blue,#1688ca)}
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot,
+body[data-review-mode=after] .tp-services-page .tp-services-row.tp-services-lot:hover{box-shadow:none}
+body[data-review-mode=after] .tp-services-page .tp-services-row__open_open .tp-services-row__open-state {
+  color: var(--tpl-go-text, #056b40);
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__meta > .tp-services-row__open {
+  display: inline-block;
+  white-space: nowrap;
+  color: inherit;
+  margin: 0;
+}
+body[data-review-mode=after] .tp-services-lot__meta > .tp-services-row__dot:has(+ .tp-services-row__open),
+body[data-review-mode=after] .tp-services-lot__meta > .tp-services-row__open + .tp-services-row__dot {
+  font-size: 0;
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-lot__avail-label{color:var(--tpl-ink,#011932);font-weight:400;font-size:14px}
+body[data-review-mode=after] .tp-services-page .review-spaces-number{font-family:var(--tp-type-metric-family,'Outfit',sans-serif);font-size:22px;font-weight:600;line-height:1.2;color:#267449;font-variant-numeric:tabular-nums}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:12px;color:var(--tpl-ink,#011932)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates>.review-rate-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px;border:1px solid var(--tpl-line-soft,#f0f3f4);border-radius:8px;margin:0;background:#fff}
+body[data-review-mode=after] .tp-services-page .review-rate-label{font-size:14px;font-weight:400}
+body[data-review-mode=after] .tp-services-page .review-rate-value{display:inline-flex;gap:8px;align-items:baseline;white-space:nowrap;margin-inline-start:auto}
+body[data-review-mode=after] .tp-services-page .review-rate-discount,
+body[data-review-mode=after] .tp-services-page .review-rate-original{font-size:12px;line-height:16px}
+body[data-review-mode=after] .tp-services-page .review-rate-discount{font-weight:600;color:var(--tpl-go-text,#056b40)}
+body[data-review-mode=after] .tp-services-page .review-rate-original{font-weight:400;color:var(--tpl-ink-muted,#5f6980);text-decoration:line-through}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rate-amount{font-family:var(--tp-type-metric-family,'Outfit',sans-serif);font-size:26px;line-height:1.2;font-weight:600;color:var(--tpl-ink,#011932)}
+body[data-review-mode=after] .tp-services-page .review-rate-unit{font-size:12px;font-weight:400}
+/* A single muted rates panel, with compact top-aligned values. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates{background:var(--tpl-surface-alt,#f9fafb);border-radius:8px;padding:10px 12px;gap:8px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates>.review-rate-row{padding:0;border:0;border-radius:0;background:transparent}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rate-amount{font-size:18px;line-height:22px}
+/* Availability is one semantic success badge. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-lot__avail-label{display:inline-flex;align-items:baseline;gap:4px;padding:5px 8px;border-radius:4px;background:var(--tpl-go-wash,#ecfcf2);color:var(--tpl-go-text,#056b40);font-weight:400}
+body[data-review-mode=after] .tp-services-page .review-spaces-number{color:inherit}
+/* Availability matches Open typography; the background supplies emphasis. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-lot__avail-label,
+body[data-review-mode=after] .tp-services-page .tp-services-lot .review-spaces-number{font-family:var(--tpl-font-body,Poppins,sans-serif);font-size:14px;font-weight:500;line-height:1.5}
+/* Optional second rate gets a single separator within the shared panel. */
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates>.review-rate-row+.review-rate-row{border-top:1px solid var(--tpl-line-soft,#f0f3f4);padding-top:8px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid .review-rates>.review-rate-row{flex-wrap:wrap;row-gap:2px}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-lot__avail-label{background:var(--tpl-go-border,#b6ecce)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot .tp-services-lot__avail-label{background:var(--tpl-go-wash,#ecfcf2)}
+body[data-review-mode=after] .tp-services-page .tp-services-lot__tag{background:var(--tpl-blue-wash,#f0f9ff);color:var(--tpl-blue-strong,#146fa3)}
+body[data-review-mode=after] .tp-services-page .tp-services-map__legend-title{font-family:var(--tpl-font-body,Poppins,sans-serif);font-weight:500;letter-spacing:normal;text-transform:uppercase;color:var(--tpl-ink-secondary,#525c66)}
+body[data-review-mode=after] .tp-services-page .tp-services-map__legend-icon{width:20px;height:20px}
+body[data-review-mode=after] .tp-services-page .tp-services-map__legend-row{font-weight:500;color:var(--tpl-ink,#011932)}
+
+body[data-review-mode=after] .tp-services-page .tp-services-lot_paid.tp-services-lot_full {
+  background: var(--tpl-white, #fff);
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_full .tp-services-lot__body {
+  margin-top: 0;
+}
+body[data-review-mode=after] .tp-services-page .tp-services-lot_full .tp-services-lot__avail-label {
+  background: var(--tpl-danger-wash, #fdeceb);
+  color: var(--tpl-danger-text, #a3231b);
+}
+
+body[data-review-mode=after] :is(.tp-services-page .tp-services-lot, .review-stock-examples) .tp-services-lot__avail-label[data-stock-state] {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  font: 500 14px/1.5 var(--tpl-font-body, Poppins, sans-serif);
+  color: var(--stock-text, var(--tpl-go-text, #056b40));
+  background: var(--stock-background, var(--tpl-go-wash, #ecfcf2));
+}
+[data-stock-state="all-open"] { --lit-trucks: 0; }
+[data-stock-state="low"] {
+  --lit-trucks: 2;
+  --stock-text: var(--tpl-caution-text, #9a4a05);
+  --stock-background: var(--tpl-caution-wash, #fff6ec);
+  --pale-truck: var(--tpl-caution-border, #ffd9b0);
+}
+[data-stock-state="full"] {
+  --lit-trucks: 3;
+  --stock-text: var(--tpl-danger-text, #a3231b);
+  --stock-background: var(--tpl-danger-wash, #fdeceb);
+}
+[data-stock-state]::before {
+  content: "";
+  --truck-size: 18px;
+  --split: calc(var(--lit-trucks, 1) * var(--truck-size));
+  flex: 0 0 calc(3 * var(--truck-size));
+  height: var(--truck-size);
+  background: linear-gradient(to right, currentColor var(--split), var(--pale-truck, var(--tpl-go-border, #b6ecce)) var(--split));
+  -webkit-mask: url("assets/Truck.svg") left center / var(--truck-size) var(--truck-size) repeat-x;
+  mask: url("assets/Truck.svg") left center / var(--truck-size) var(--truck-size) repeat-x;
+}
+.review-stock-examples {
+  box-sizing: border-box;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 32px);
+}
+body[data-review-mode=after] :is(#reviewStockStates,#notesDialog){padding:24px}
+body[data-review-mode=after] #notesDialog h2{margin-top:0}
+.review-stock-examples h2 { margin: 0 60px 20px 0; }
+.review-stock-grid {
+  display: flex;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+.review-stock-grid p { margin: 0 0 8px; font-weight: 500; }
+
+/* The on-site SVG embeds the same shadow. Figma blur 3px has a Gaussian deviation of 1.5px. */
+body[data-review-mode=after] .tp-services-page .tp-services-map[data-map-lot-pins] .tp-services-map__pin img:not([src$="/pin-parking-onsite.svg"]) {
+  filter: drop-shadow(0 1px 1.5px rgba(0, 0, 0, 0.3));
+}
+
+body[data-review-mode="after"] .tp-services-page .tp-services-toolbar {
+  border-bottom: 1px solid var(--tpl-line, #e2e6e9);
+}
+body[data-review-mode="after"] #tp-services-filters {
+  border-right: 1px solid var(--tpl-line, #e2e6e9);
+}
+
+/* Use the Within control's Web chevron for both search toolbar triggers. */
+body[data-review-mode="after"] .tp-services-toolbar__radius > .tp-site-icon_chevron-down {
+  width: 16px;
+  height: 16px;
+  flex: 0 0 16px;
+}
+body[data-review-mode="after"] .tp-services-toolbar__service .tp-services-catpick {
+  position: relative;
+  background-image: none;
+}
+body[data-review-mode="after"] .tp-services-toolbar__service .tp-services-catpick::after {
+  content: "";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 16px;
+  height: 16px;
+  background-color: var(--tpl-ink-muted, #5f6980);
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 -960 960 960'%3E%3Cpath d='M480-344 240-584l56-56 184 184 184-184 56 56-240 240Z'/%3E%3C/svg%3E") center / contain no-repeat;
+  pointer-events: none;
+}
+
+.tp-services-page .saved-only{align-items:center;gap:8px;white-space:nowrap;color:var(--tpl-ink);font-weight:500}
+.tp-services-page .saved-only .tp-site-checkbox__mark{margin:0}
+.tp-services-page[data-services-view="map"] .tp-services-cat_map:has(.saved-only){flex-direction:row;align-items:center}
+.tp-services-cat_map .saved-only{height:36px;padding:0 12px;border-radius:10px;background:var(--tpl-white);box-shadow:0 1px 2px #0119321f,0 6px 18px #01193229}
+.result-sort-row{display:flex;align-items:baseline;gap:12px}
+.result-sort-row .saved-only,.filter-done{display:none}
+.tp-services-page[data-services-view="list"] .result-sort-row .saved-only{display:inline-flex;margin-left:auto}
+.filter-done{border:0;padding:0;background:transparent;color:var(--tpl-blue);font:500 14px/20px var(--tpl-font-body);cursor:pointer}
+.saved-empty{display:grid;justify-items:center;gap:16px;padding:32px 20px;text-align:center;color:var(--tpl-ink-muted);font:400 14px/1.5 var(--tpl-font-body)}
+.saved-empty img{display:block;width:100px;height:auto}
+.saved-empty p{margin:0}
+.tp-services-rows:has(+ .saved-empty:not([hidden])){display:none}
+.tp-services-map>.saved-empty{position:absolute;z-index:4;inset:50% 16px auto;width:fit-content;max-width:calc(100% - 32px);margin:auto;transform:translateY(-50%);padding:20px;border-radius:12px;background:var(--tpl-white,#fff);pointer-events:none}
+.tp-services-page .parking-filter-drawer{position:fixed;inset:0 auto 0 0;margin:0;padding:0;border:0;border-radius:0;width:min(360px,88vw);max-width:none;height:100dvh;max-height:none;box-sizing:border-box}
+.tp-services-page .parking-filter-drawer #tp-services-filters{display:flex;position:static;width:100%;max-width:none;height:100%;box-sizing:border-box;overflow-y:auto}
+.parking-filter-drawer .filter-done{display:block}
+.parking-filter-drawer .tp-services-filters__hclear{margin-left:auto;margin-right:16px}
+@media (min-width:810px) and (max-width:1199px){
+  body[data-review-mode=after] .tp-services-page .tp-services-cat__filters{display:none}
+  .tp-services-page .tp-services-toolbar__where{width:clamp(190px,calc(100vw - 620px),250px)}
+  .tp-services-page .tp-services-mbar{display:flex;flex:none}
+  .tp-services-page .tp-services-mbar>.tp-services-chip:not(.tp-services-chip_filters){display:none}
+}
+@media (max-width:809px){
+  .tp-services-page[data-services-view="map"] .tp-services-cat_map:has(.saved-only){display:flex;left:16px;top:16px}
+  .tp-services-cat_map:has(.saved-only)>button{display:none}
+}
+
+body.booking-active .tp-services-viewfab{display:none}
+
+@media(max-width:809px){
+  .tp-services-page .parking-filter-drawer{
+    inset:auto 0 0;width:100%;height:auto;max-height:calc(100dvh - max(16px,env(safe-area-inset-top)));
+    border-radius:16px 16px 0 0;overflow:hidden
+  }
+  .tp-services-page .parking-filter-drawer #tp-services-filters{
+    display:flex;flex-direction:column;height:auto;max-height:inherit;padding:0;overflow:hidden
+  }
+  .parking-filter-drawer #tp-services-filters .tp-services-filters__head{flex:none;margin:0;padding:16px}
+  .parking-filter-drawer #tp-services-filters .tp-services-filters__rail{
+    min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:16px
+  }
+  .parking-filter-drawer .filter-actions{
+    flex:none;
+    border-top:1px solid var(--tpl-line,#e2e6e9);padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom))
+  }
+  .parking-filter-drawer .filter-actions button{display:inline-flex;min-height:40px}
+}
+
+@media(max-width:809px){
+  .parking-filter-drawer .filter-actions .tp-services-filters__hclear{
+    background:white;border:1px solid currentColor;color:var(--tpl-danger-text,#a3231b)
+  }
+  body[data-review-mode=after] :is(#notesDialog,#reviewStockStates)[open]{
+    display:flex;flex-direction:column;inset:auto 0 0;margin:0;box-sizing:border-box;
+    width:100%;max-width:100%;max-height:calc(100dvh - max(16px,env(safe-area-inset-top)));
+    border-radius:16px 16px 0 0;padding:16px;padding-bottom:calc(16px + env(safe-area-inset-bottom));overflow:hidden
+  }
+  .review-dialog-content{min-height:0;overflow:auto}
+  :is(#notesDialog,#reviewStockStates)>button{order:1;flex:none;align-self:flex-end;width:fit-content;margin-top:16px}
+}
+
+@media(max-width:809px){
+  .tp-services-page .result-sort-row{flex-direction:column;align-items:flex-start;gap:8px}
+  .tp-services-page[data-services-view="list"] .result-sort-row .saved-only{margin:0}
+  .tp-services-page .saved-only{color:var(--tpl-blue,#1688ca)}
+}

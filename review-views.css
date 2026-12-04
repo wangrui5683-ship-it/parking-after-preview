@@ -1,0 +1,8 @@
+.review-views{display:inline-flex;align-items:center;gap:2px;padding:3px;background:#f2f5f8;border-radius:8px}
+.review-views :is(a,button,span){display:inline-flex;align-items:center;justify-content:center;padding:5px 12px;border:0;border-radius:6px;color:#525c66;background:transparent;font:500 13px/20px system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+.review-views :is(a,button){cursor:pointer}
+.review-views :is(a,button):hover{background:#e6f4ff;color:#146fa3}
+.review-views [aria-current=page]{background:white;color:#146fa3;box-shadow:0 1px 3px #01193218}
+#parking-review-top{position:fixed;inset:0 0 auto;z-index:1110;box-sizing:border-box;display:flex;align-items:center;height:50px;padding:0 18px;border-bottom:1px solid #dce2e7;background:white}
+body.tp-site-chrome:has(>#parking-review-top){--tp-site-announcement-height:50px}
+#parking-review-top~.tp-services-header-space{height:calc(var(--tp-site-header-height) + var(--tp-site-announcement-height))}
