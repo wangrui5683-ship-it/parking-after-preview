@@ -47,13 +47,57 @@ export function initBoard(root, closeBoard) {
   ];
   const viewport = root.querySelector('#viewport'), canvas = root.querySelector('#canvas');
   const canvasSpace=root.querySelector('#canvas-space');
-  const flowPicker = root.querySelector('#page-flow');
-  flowPicker.addEventListener('change',()=>location.assign(flowPicker.value));
+  const flowPicker = root.querySelector('.flow-picker');
+  const flowURL = new URL(location.href);
+  const isQuickOrder = flowURL.searchParams.get('flow') === 'quick-order';
+  root.host.classList.toggle('quick-order', isQuickOrder);
+  const isPoiCards = flowURL.searchParams.get('flow') === 'poi-cards';
+  root.host.classList.toggle('poi-cards', isPoiCards);
+  const isPoiDetail = flowURL.searchParams.get('flow') === 'poi-detail';
+  root.host.classList.toggle('poi-detail', isPoiDetail);
+  const isOrders = flowURL.searchParams.get('flow') === 'orders';
+  root.host.classList.toggle('orders', isOrders);
+  const currentFlow = isOrders ? 'orders' : isPoiDetail ? 'poi-detail' : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
+  const choices = [...flowPicker.querySelectorAll('a')];
+  const activeChoice = choices.find(link => link.dataset.flow === currentFlow);
+  activeChoice.setAttribute('aria-current','page');
+  const trigger = flowPicker.querySelector('summary');
+  trigger.querySelector('span').textContent = activeChoice.textContent;
+  trigger.setAttribute('aria-label','切换画板，当前为'+activeChoice.textContent);
+  if (isOrders) root.querySelector('.bar h1').textContent = 'Orders · 订单详情 · 账号页·卡';
+  if (isPoiDetail) root.querySelector('.bar h1').textContent = 'Parking POI 详情页';
+  if (isPoiCards) root.querySelector('.bar h1').textContent = 'POI卡片调整';
+  flowPicker.addEventListener('keydown',event => {
+    if (event.key === 'Escape' && flowPicker.open) {
+      event.preventDefault();
+      event.stopPropagation();
+      flowPicker.open = false;
+      trigger.focus();
+    } else if (['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
+      event.preventDefault();
+      flowPicker.open = true;
+      const index = choices.indexOf(event.target);
+      let next = index < 0 ? choices.indexOf(activeChoice) :
+        (index + (event.key === 'ArrowDown' ? 1 : -1) + choices.length) % choices.length;
+      if (event.key === 'Home') next = 0;
+      if (event.key === 'End') next = choices.length - 1;
+      choices[next].focus();
+    }
+  });
+  flowPicker.addEventListener('focusout',event => {
+    if (!flowPicker.contains(event.relatedTarget)) flowPicker.open = false;
+  });
+  root.addEventListener('pointerdown',event => {
+    if (!flowPicker.contains(event.target)) flowPicker.open = false;
+  });
   const previewTab=root.querySelector('#exit'), boardTab=root.querySelector('#board-tab');
   const player=root.querySelector('#live-preview');
   const levels = [.1,.15,.2,.25,1/3,.5,.75,1,1.25,1.5,2];
   let scale = 1/3, playing = null, selected = null;
   function select(card){
+    if (card.classList.contains('state-card')) {
+      card = card.closest('.web-previews').querySelector('.step-page');
+    }
     selected?.removeAttribute('aria-current');
     selected=card;card.setAttribute('aria-current','true');
     root.querySelector('#play-current').title='Play · '+card.querySelector('h3').textContent;
@@ -61,7 +105,8 @@ export function initBoard(root, closeBoard) {
   root.querySelector('#play-current').onclick=()=>play(selected);
   previewTab.onclick=()=>{
     if(playing)return;
-    if(player.hasAttribute('src'))setMode(true);
+    if(player.hasAttribute('src') || player.hasAttribute('srcdoc'))setMode(true);
+    else if (isQuickOrder || isPoiDetail || isOrders) play(selected);
     else closeBoard();
   };
   boardTab.onclick=()=>{if(playing)setMode(false)};
@@ -86,7 +131,7 @@ export function initBoard(root, closeBoard) {
   root.querySelector('#minus').onclick = () => zoom(levels.findLast(n=>n<scale-.001)??.1);
   root.querySelector('#plus').onclick = () => zoom(levels.find(n=>n>scale+.001)??2);
   root.querySelector('#fit').onclick = () => {
-    const current = selected.closest('section');
+    const current = selected?.closest('section') || canvas.firstElementChild;
     zoom((viewport.clientWidth-48)/current.offsetWidth); current.scrollIntoView({block:'start',inline:'start'});
   };
   viewport.addEventListener('wheel',e=>{
@@ -174,12 +219,116 @@ export function initBoard(root, closeBoard) {
     url.searchParams.set('artboard','1');
     return url;
   }
+  function loadPage(frame, card, fragment = false) {
+    if (isOrders) {
+      const url = new URL((card.dataset.scene || card.id) + '.html', location.href);
+      url.searchParams.set('revision', String(performance.timeOrigin));
+      if (frame.id !== 'live-preview') url.searchParams.set('artboard', '1');
+      frame.src = url;
+      return;
+    }
+    if (isPoiDetail) {
+      frame.src = 'parking-poi-detail.html?artboard=1';
+      return;
+    }
+    if (isPoiCards) {
+      frame.src = card.id === 'poi-types' ? 'poi-card-types.html' : 'poi-card-states.html';
+      return;
+    }
+    if (isQuickOrder) {
+      const url = new URL('reserve-truck-parking-after.html', location.href);
+      url.searchParams.set('revision', String(performance.timeOrigin));
+      const scene = card.dataset.scene || card.id;
+      if (scene !== 'reserve-landing') url.searchParams.set('quickStep', scene);
+      frame.src = url;
+      return;
+    }
+    frame.src = sceneURL(card, fragment);
+  }
   function mount(card) {
     const surface=card.querySelector('.surface');
     if(surface.firstChild)return;
-    const url=sceneURL(card,card.classList.contains('state-card'));
     const frame=document.createElement('iframe');
-    frame.title=card.querySelector('h3').textContent;frame.src=url;frame.tabIndex=-1;
+    frame.title=card.querySelector('h3').textContent;frame.tabIndex=-1;
+    if (isOrders) {
+      // Measure the natural body, not documentElement.scrollHeight: the latter
+      // is at least the iframe viewport and cannot shrink a previously tall board.
+      // Account artboards remove viewport-based minimums in orders-preview.css.
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        if (!doc?.body) return;
+        const measure = () => {
+          const height = Math.ceil(doc.body.getBoundingClientRect().height);
+          if (height > 0 && card.style.getPropertyValue('--device-height') !== height + 'px') {
+            card.style.setProperty('--device-height', height + 'px');
+          }
+        };
+        card.accountResizeObserver?.disconnect();
+        card.accountResizeObserver = new frame.contentWindow.ResizeObserver(measure);
+        card.accountResizeObserver.observe(doc.body);
+        doc.fonts.ready.then(measure);
+        measure();
+      });
+    } else if (isPoiDetail) {
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        const measure = () => card.style.setProperty('--device-height', Math.ceil(doc.documentElement.scrollHeight) + 'px');
+        new frame.contentWindow.ResizeObserver(measure).observe(doc.body);
+        measure();
+      });
+    }
+    if (isPoiCards) {
+      const measurePoiBoard = () => {
+        const doc = frame.contentDocument;
+        const board = doc?.querySelector('.poi-board');
+        if (!board) return;
+        if (!doc.documentElement.hasAttribute('data-poi-board-input')) {
+          doc.documentElement.setAttribute('data-poi-board-input', '');
+          doc.addEventListener('wheel', event => {
+            event.preventDefault();
+            if (event.ctrlKey || event.metaKey) {
+              const box = frame.getBoundingClientRect();
+              zoom(scale * Math.exp(-event.deltaY * .008), box.left + event.clientX * scale,
+                box.top + event.clientY * scale - viewport.getBoundingClientRect().top);
+            } else {
+              const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? viewport.clientHeight : 1;
+              viewport.scrollBy((event.shiftKey ? event.deltaY : event.deltaX) * unit,
+                event.shiftKey ? 0 : event.deltaY * unit);
+            }
+          }, { passive: false });
+        }
+        const measure = () => {
+          const height = Math.ceil(board.getBoundingClientRect().height);
+          if (height > 0) card.style.setProperty('--device-height', height + 'px');
+        };
+        card.poiResizeObserver?.disconnect();
+        card.poiResizeObserver = new doc.defaultView.ResizeObserver(measure);
+        card.poiResizeObserver.observe(board);
+        measure();
+      };
+      frame.addEventListener('poi-ready', measurePoiBoard);
+      frame.addEventListener('load', measurePoiBoard);
+    }
+    if (isQuickOrder && (card.dataset.scene || card.id) === 'reserve-landing') {
+      frame.addEventListener('load', () => {
+        const doc = frame.contentDocument;
+        const footer = doc?.querySelector('footer');
+        if (!footer) return;
+        // Expand the artboard around the original device layout without making
+        // its viewport-relative map taller every time we measure the footer.
+        const mapGrid = doc.querySelector('.tp-tl-res__grid');
+        const rail = doc.querySelector('#reserve-flow');
+        mapGrid.style.height = mapGrid.offsetHeight + 'px';
+        rail.style.height = rail.offsetHeight + 'px';
+        const measure = () => {
+          const height = Math.ceil(footer.getBoundingClientRect().bottom + doc.defaultView.scrollY);
+          if (height > 0) card.style.setProperty('--device-height', height+'px');
+        };
+        new doc.defaultView.ResizeObserver(measure).observe(doc.body);
+        measure();
+      });
+    }
+    loadPage(frame, card, card.classList.contains('state-card'));
     frame.addEventListener('board-fragment',({detail})=>{
       const {x,y,width,height}=detail;
       for(const [name,value] of Object.entries({x,y,cw:width,ch:height}))card.style.setProperty('--'+name,value+'px');
@@ -190,7 +339,10 @@ export function initBoard(root, closeBoard) {
   const observer=new IntersectionObserver(entries=>{
     for(const {target,isIntersecting} of entries){
       if(isIntersecting)mount(target);
-      else if(target!==inspectionCard)target.querySelector('.surface').replaceChildren();
+      else if(target!==inspectionCard){
+        target.accountResizeObserver?.disconnect();
+        target.querySelector('.surface').replaceChildren();
+      }
     }
   },{root:viewport,rootMargin:'100px'});
   function setMode(preview){
@@ -208,33 +360,63 @@ export function initBoard(root, closeBoard) {
     select(card);
     player.title='页面预览 · '+card.querySelector('h3').textContent;
     player.style.maxWidth=card.style.getPropertyValue('--device-width') || 'none';
-    player.style.maxHeight=card.style.getPropertyValue('--device-height') || 'none';
-    player.src=sceneURL(card);
+    player.style.maxHeight=card.dataset.playHeight || card.style.getPropertyValue('--device-height') || 'none';
+    loadPage(player, card);
     setMode(true);
   }
-  for(const [index,[name,items]] of groups.entries()){
+  const pageGroups = isOrders
+    ? [['Orders', [['orders','停车订单列表']]], ['订单详情', [['order-detail','订单详情与入场码']]], ['账号页 · 卡', [['account-cards','账号与支付卡管理']]]]
+    : isPoiDetail
+    ? [['Parking POI 详情页', [['parking-poi-detail', '场地信息与在线预订']]]]
+    : isPoiCards
+    ? [['全类型', [['poi-types', '相同结构合并 · 19 类 / 10 张代表卡片']]], ['全状态', [['poi-states', '条件分支']]]]
+    : isQuickOrder ? [
+      ['快捷下单抽屉', [['reserve-landing','Reserve Truck Parking']]],
+      ['搜索结果', [['quick-results','地图与停车列表'], ['quick-ai-results','AI 附加条件']]],
+      ['停车场详情', [['quick-details','选中停车场']]],
+      ['预约第一步', [['quick-daily','预约信息']]],
+      ['车辆信息', [['quick-vehicle','Vehicle & Trailer Details']]],
+      ['支付信息', [['quick-payment','填写支付信息']]],
+      ['日付预订成功', [['quick-confirmed','日付订单详情']]],
+      ['月付预订成功', [['quick-monthly-confirmed','月付订单详情']]],
+      ['取消日付订单', [['quick-cancel','确认取消']]],
+      ['取消月付续订', [['quick-renewal','确认取消续订']]]
+    ] : groups;
+  for(const [index,[name,items]] of pageGroups.entries()){
     const section=document.createElement('section'), heading=document.createElement('h2');
+    if (isOrders) section.style.setProperty('--page-width', '1920px');
+    if (isPoiDetail) section.style.setProperty('--page-width', '1440px');
+    if (isQuickOrder && items[0][0] === 'reserve-landing') {
+      section.style.setProperty('--page-width', '1920px');
+    }
     heading.textContent=name;
     const web=document.createElement('div');
     web.className='web-previews';web.append(heading);section.append(web);
     canvas.append(section);
     let grid;
     function addStateGroup(title){
-      const board=document.createElement('div'),label=document.createElement('h3');
-      label.textContent=title;board.className='state-board';
+      const board=document.createElement('div'), label=document.createElement('h3');
+      label.textContent=title;
+      board.className='state-board';
       if(title==='Batch Upload File')board.classList.add('upload-state-board');
       grid=document.createElement('div');grid.className='state-grid';
       board.append(label,grid);web.append(board);
     }
-    function addPage(card,label,parent){
-      card.className='step-page';
+    function addPlay(card,label){
       const button=document.createElement('button');button.className='play';
       button.innerHTML='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2l10 6-10 6z"/></svg>Play';
       button.setAttribute('aria-label','Play · '+label);button.onclick=()=>play(card);
       card.querySelector('header').append(button);
+    }
+    function addPage(card,label,parent){
+      card.className='step-page';
+      if (isQuickOrder && (card.dataset.scene || card.id) !== 'reserve-landing') {
+        card.classList.add('map-step');
+      }
+      addPlay(card,label);
       parent.append(card);observer.observe(card);
     }
-    const devices=[['tablet','iPad',1024,768],['phone','APP',390,844]].map(([type,title,width,height])=>{
+    const devices=(isPoiCards ? [] : [['tablet','iPad',1024,768],['phone','APP',390,844]]).map(([type,title,width,height])=>{
       const row=document.createElement('div'),label=document.createElement('h2'),pages=document.createElement('div');
       row.className='device-row';pages.className='device-pages';label.textContent=title;
       row.append(label,pages);section.append(row);
@@ -258,11 +440,33 @@ export function initBoard(root, closeBoard) {
             preview.dataset.scene=id==='results' ? deviceId : id;
             preview.style.setProperty('--device-width',device.width+'px');
             preview.style.setProperty('--device-height',device.height+'px');
+            if(isQuickOrder && id==='reserve-landing')preview.dataset.playHeight=device.height+'px';
             preview.querySelector('h3').textContent=title;
             addPage(preview,title,device.pages);
           }
         }
+        if(isQuickOrder && index>0)card.style.setProperty('--device-height','860px');
         addPage(card,label,web);
+        if (isQuickOrder && id === 'reserve-landing') {
+          const board = document.createElement('div');
+          board.className = 'state-board luna-state-board';
+          const title = document.createElement('h3');
+          title.textContent = 'Ask Luna · 组件状态';
+          const frame = document.createElement('iframe');
+          frame.title = title.textContent;
+          frame.tabIndex = -1;
+          frame.loading = 'lazy';
+          frame.addEventListener('load', () => {
+            const content = frame.contentDocument.querySelector('.luna-examples');
+            if (!content) return;
+            const fit = () => { frame.style.height = Math.ceil(content.getBoundingClientRect().height) + 'px'; };
+            new frame.contentWindow.ResizeObserver(fit).observe(content);
+            fit();
+          });
+          frame.src = 'reserve-luna-states.html';
+          board.append(title, frame);
+          web.append(board);
+        }
       }else{
         card.className='state-card';
         card.style.setProperty('--cw',width+'px');

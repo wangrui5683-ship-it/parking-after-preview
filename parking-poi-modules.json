@@ -1,0 +1,218 @@
+{
+  "capturedAt": "2026-12-07",
+  "websiteRepository": "truckerpath-com-source",
+  "websiteRef": "origin/prod-deploy-auto",
+  "websiteCommit": "78795c063dcbc2a3fc73d83330862bee3f3f1ba9",
+  "prototypeURL": "https://amandazhang8.github.io/truckerpath-reserve-parking-prototype/",
+  "parkingCodeURL": "https://park.truckerpath.com/_next/static/chunks/2ndgonzisqxtq.js",
+  "publicDetailEndpoint": "https://park.truckerpath.com/api/v1/locations/{locationId}",
+  "publicAmenityEndpoint": "https://park.truckerpath.com/api/v1/locations/{locationId}/lot-info",
+  "localPreviewOnly": true,
+  "dataPrecedence": "原型信息项与规则优先；官网仅提供共享布局、按钮与组件；真实场地快照单独保留，默认场地采用产品提供的示例",
+  "knownLimitations": [
+    "本地预览，不接真实身份验证、实时库存、支付或评论服务",
+    "默认 Aligned Pathways 的地址、电话、4.6/38评分及三条评论是产品原型提供的示例，不混合官网不同地址的同名POI",
+    "原型未提供第4条及后续评论文本；锁定区使用无文字遮罩，登录后保留Load more reviews及缺少记录的加载状态，不编写评论",
+    "月租展示采用原型默认按自然月折算的方案；产品仍标记最终计费方案待确认"
+  ],
+  "modules": [
+    {
+      "id": "header",
+      "label": "标题与页面操作",
+      "source": [
+        "resources/views/poi/locations-parking-provider.blade.php",
+        "components/site/button.blade.php"
+      ],
+      "fields": [
+        "name",
+        "address below title",
+        "card rating-mark / score",
+        "Open/Closed + hours",
+        "city/state",
+        "highway",
+        "prototype distance when supplied",
+        "facilities",
+        "Save",
+        "Share"
+      ],
+      "behavior": "按最新用户7点：POI卡片信息14px/400、评分14px/500+16px白星橙底图标；标题下独立地址18px/400"
+    },
+    {
+      "id": "address",
+      "label": "Address and gate",
+      "source": [
+        "app/Support/ParkingDetail.php",
+        "resources/views/poi/locations-parking-provider.blade.php"
+      ],
+      "fields": [
+        "Address",
+        "Highway when supplied",
+        "Coordinates",
+        "Phone when valid",
+        "Website",
+        "From you"
+      ],
+      "behavior": "移除灰底，直接使用线上tpl-slot-rows/row/inline/stack/copy组件与outlined图标；新增Website（无值Not listed）和From you原线上链接/提示；Route在标题行靠右；地图复用map-controls.js/css，右上角zoom40px、偏移16px，无默认Leaflet控件"
+    },
+    {
+      "id": "photos",
+      "label": "Photos from the lot",
+      "source": [
+        "resources/views/poi/partials/_parking-photos.blade.php"
+      ],
+      "fields": [
+        "entrancePhotoUrl",
+        "galleryImageUrls",
+        "horizontal real-photo strip",
+        "photo viewer index / previous / next"
+      ],
+      "behavior": "最新用户覆盖原型：无真图时整个模块隐藏；有图仅展示去重真图，125×96px，间距6px，全部横向排列/容器内滚动；不显示占位、Show all或仅手机首图规则"
+    },
+    {
+      "id": "amenities",
+      "label": "What they work on",
+      "source": [
+        "parking-amenity-source.js",
+        "config/poi-amenity-icons.php",
+        "public-data/*-lot-info.json"
+      ],
+      "fields": [
+        "amenities.status",
+        "amenities.items[].key",
+        "amenities.items[].label",
+        "amenities.items[].available",
+        "amenities.items[].count"
+      ],
+      "behavior": "最新用户覆盖原型：标题What they work on，21项一并展示；删除Dimmed说明和Show More；无登记时21项未知状态与No amenities listed；失败仍有重试"
+    },
+    {
+      "id": "reviews",
+      "label": "What do drivers say?",
+      "source": [
+        "resources/views/services/partials/_provider-reviews.blade.php",
+        "public-data/website-*.html"
+      ],
+      "fields": [
+        "Score",
+        "Review count",
+        "Author",
+        "Stars",
+        "Date",
+        "Review text",
+        "First 3 records",
+        "Locked continuation / remaining count",
+        "See all N reviews",
+        "all_reviews login wall",
+        "Load more reviews",
+        "Read-only note",
+        "Empty/error/retry states"
+      ],
+      "behavior": "默认使用产品提供的三条示例；未登录后续遮罩不编写第4条；过墙就地解锁，按钮改Load more reviews；只有实际快照中有记录才加载更多"
+    },
+    {
+      "id": "qa",
+      "label": "Questions & answers",
+      "source": [
+        "resources/views/poi/partials/_qa-body.blade.php",
+        "resources/views/poi/partials/_detail-question.blade.php"
+      ],
+      "fields": [
+        "Question text",
+        "Answered by operator/driver",
+        "Answered date",
+        "Driver answer count",
+        "Add yours",
+        "Ask a question",
+        "Draft",
+        "Posted answer author/time"
+      ],
+      "behavior": "原型问题、运营方身份、一个月前、两位司机回答均保留；本地发布追加，数量增加；登录墙前后保留草稿"
+    },
+    {
+      "id": "nearby",
+      "label": "Other Reservable Lots Nearby",
+      "source": [
+        "resources/views/poi/partials/_parking-nearby.blade.php",
+        "public-data/website-*.html"
+      ],
+      "fields": [
+        "Reservable lot name",
+        "Highway/city",
+        "Distance",
+        "Available today when provided"
+      ],
+      "behavior": "仅可预订停车场；默认采用原型Alameda Street和Stackkly示例；真实场地从公开可预订目录筛选50mi内，剔除免费场及Truck Stop"
+    },
+    {
+      "id": "hours",
+      "label": "Hours",
+      "source": [
+        "app/Support/ParkingDetail.php",
+        "public Parking hours module 51356",
+        "shared booking.js and booking-controls.js"
+      ],
+      "fields": [
+        "timezone",
+        "inventories[].operatingHours",
+        "alwaysOpen"
+      ],
+      "behavior": "Hours → OPEN/CLOSED → 今天时段 → Show More Times周表；场地本地时区；30分钟一档，限定场地最晚21:00入住、周日关闭；日租退房同一时间，月租关闭日期禁选；默认入住为下一个可用整半点；入住/离场时区缩写分别按所选日期计算，跨DST正确"
+    },
+    {
+      "id": "reservation",
+      "label": "Pricing & Availability",
+      "source": [
+        "resources/views/poi/partials/_parking-rail.blade.php",
+        "dist/booking.js",
+        "dist/booking-controls.js",
+        "public-data/*-detail.json"
+      ],
+      "fields": [
+        "Vehicle Type",
+        "Booking Type",
+        "Daily:Check-In/Time/Check-Out/Time",
+        "Monthly:Start Date",
+        "Location Timezone",
+        "Spaces",
+        "Available for these dates",
+        "Selected Count",
+        "Shared inventory note",
+        "No-hold note",
+        "Total / Due today (prorated)",
+        "First billing coverage dates (prorated)",
+        "Then monthly amount",
+        "Next billing date / recurring day",
+        "Tax at payment",
+        "Daily/monthly refund policy",
+        "Reserve Now",
+        "reserve_parking login wall"
+      ],
+      "behavior": "复用共享下单组件；SKU按车型；单一周期不显示另一不可用选项；车位与金额、月租后续金额同步，最多1000；两句声明、税费、退款和续费都在Reserve Now前；登录保留所选值"
+    },
+    {
+      "id": "chrome",
+      "label": "全站导航与页脚",
+      "source": [
+        "components/site/icon.blade.php",
+        "components/site/button.blade.php",
+        "live-assets/chrome.css"
+      ],
+      "fields": [
+        "site navigation",
+        "footer groups",
+        "legal links"
+      ],
+      "behavior": "保留现有系统组件与链接、灰色正文背景、白色模块"
+    }
+  ],
+  "alignedTo": "Product prototype POI screen, including 2026-11-27 notes; user-approved below-address photos retained",
+  "latestRequestedOverrides": [
+    "顶部POI卡片字号与评分样式",
+    "标题下地址",
+    "地图控件右上并复用快捷下单",
+    "线上白底带图标信息行，补Website/From you",
+    "Route标题同排靠右",
+    "无图隐藏/真图125x96/间距6/横排",
+    "What they work on/全21项/无说明与Show More"
+  ]
+}

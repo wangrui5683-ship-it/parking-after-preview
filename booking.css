@@ -1,3 +1,4 @@
+@import url("parking-panel-header.css");
 #booking{width:min(100%,720px);margin:24px auto 64px;background:white;color:#011932;border:1px solid #e2e6e9;border-radius:14px;font:14px/1.55 Poppins,Arial,sans-serif}
 #booking[hidden]{display:none}
 #booking *{box-sizing:border-box}#booking header,#booking main,#booking footer{padding:20px 24px}#booking main{overflow:auto;flex:1;min-height:0}#booking header,#booking section{border-bottom:1px solid #e2e6e9}#booking section{padding-bottom:18px;margin-bottom:18px}#booking h2{font-size:21px;line-height:1.28;margin:0 28px 6px 0}#booking h3{font-size:16px;margin:0}#booking p{margin:6px 0}#booking small,#booking .muted{color:#5f6980}#booking .line{display:flex;align-items:center;justify-content:space-between;gap:8px}#booking button:where(:not(.tp-site-button_component)),#booking input,#booking select{font:inherit;color:inherit}#booking button{cursor:pointer}#booking .plain{border:0;background:none;color:#146fa3;padding:3px}#booking label,#booking .field{display:block;margin:14px 0 4px;font-weight:500}#booking em{color:#b3261e}#booking input,#booking select{width:100%;height:39px;border:1px solid #cbd3da;border-radius:6px;padding:0 9px;background:white}#booking .rates{display:flex;gap:8px}#booking .rate{flex:1;text-align:left;padding:8px 12px;border:1px solid transparent;border-radius:7px;background:#f2f5f8}#booking .rate strong{display:block}#booking .rate[aria-pressed=true]{border-color:#1688ca;background:#f0f9ff;color:#146fa3}#booking button:disabled{opacity:.45;cursor:default}#booking .stepper{border:1px solid #cbd3da;border-radius:6px;overflow:hidden;background:#f9fafb}#booking .stepper button{background:white;border:0;width:38px;height:34px}#booking footer{border-top:1px solid #e2e6e9}#booking footer small{display:block;text-align:right}#booking .next{width:100%;margin-top:10px;background:#1688ca;border:0;border-radius:6px;color:white;font-weight:600;padding:10px}#booking .open{background:#ecfcf2;color:#086738;border-radius:20px;padding:3px 10px}#booking [hidden]{display:none!important}
@@ -42,15 +43,9 @@
   height:100%;
   min-height:0;
 }
-#booking .booking-topbar{
-  flex:none;display:grid;justify-items:start;row-gap:4px;
-  padding:12px 20px 16px;background:white;border-bottom:1px solid var(--tpl-line-soft,#f0f3f4)
-}
-#booking .booking-back{display:inline-flex;align-items:center;gap:4px;padding:0 4px;justify-self:start;height:32px;background:white;border:0;border-radius:6px;color:var(--tpl-blue,#1688ca);font-weight:500}
 #booking .dismiss{position:absolute;top:12px;right:12px}
 #booking .booking-close{display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:6px;background:white;color:var(--tpl-ink-muted,#5f6980)}
 #booking .booking-close:hover{background:#f2f5f8;color:#011932}
-#booking .booking-back:hover{background:var(--tpl-blue-wash,#f0f9ff)}
 #booking .booking-scroll{flex:1 1 0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain}
 .tp-services-list #booking .booking-scroll>header{
   margin-inline:20px;padding-inline:0;border-radius:0
@@ -94,7 +89,6 @@
 #booking .order-group>div+div{margin-top:12px}
 #booking .order-group [data-formula]{margin-top:2px}
 #booking .order-tax span:first-child{color:var(--tpl-ink,#011932)}
-#booking .booking-topbar h2{margin:0;font-size:18px;font-weight:600}
 #booking footer:has(.order-toggle:not([hidden])){grid-template-columns:minmax(0,1fr) auto;column-gap:8px}
 #booking footer:has(.order-toggle:not([hidden]))>.line{align-items:baseline;flex-wrap:wrap;gap:2px 6px}
 
@@ -414,6 +408,7 @@ body.booking-active [data-services-view-toggle]{display:none!important}
 #booking.showing-receipt .reservation-summary .next{width:100%}
 #booking.showing-receipt{--receipt-section-spacing:28px}
 #booking.showing-receipt .booking-payment section{margin:0;padding-block:var(--receipt-section-spacing)}
+#booking.receipt-booked .receipt-access{border-bottom:0}
 #booking .receipt-code{
   display:grid;justify-items:center;align-content:center;gap:8px;text-align:center;
   min-height:94px;margin-top:12px;padding:24px 16px;border-radius:10px;background:var(--tpl-surface,#f2f5f8)
