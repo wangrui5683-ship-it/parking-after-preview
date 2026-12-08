@@ -1,0 +1,203 @@
+@import url("parking-panel-header.css");
+html:root{color-scheme:light}body{background:white}.wrap{max-width:none;padding:0}.wrap>:not(.stage),.stage>.shell>.chrome,.pages>.banner,.pages>.hdr,.below0{display:none!important}.shell,.view,.pages{border:0;border-radius:0;height:auto;max-height:none;overflow:visible;box-shadow:none}.stage,.shell{display:block}.hero1{padding:32px max(24px,calc((100% - 1240px)/2))}.split{width:min(100%,1440px);margin:0 auto;grid-template-columns:minmax(380px,36%) 1fr;height:clamp(680px,83vh,880px)}#pane-list .lscroll{background:#f3f5f7;padding:16px}.lscroll .tp-services-lot{list-style:none;margin:0 0 14px;width:100%;box-sizing:border-box}.mcol .tp-services-map__legend{position:absolute;left:16px;bottom:16px;display:grid;gap:6px;padding:12px;background:white;border:1px solid #e2e6e9;border-radius:10px;color:#011932}.mcol .tp-services-map__legend-row{display:flex;align-items:center;gap:7px;font-size:12px}.mcol .tp-services-map__legend-title{text-transform:uppercase}.mcol .tp-services-map__legend-icon{width:20px;height:20px}.native-tip{position:fixed;z-index:100;background:#011932;color:white;border-radius:5px;padding:5px 9px;font-size:12px;pointer-events:none}.mleg{display:none!important}
+@media(max-width:760px){.split{display:flex;flex-direction:column;height:auto}.lcol{height:72vh}.mcol{display:block!important;height:320px}.hero1{padding:18px}.srch{flex-wrap:wrap}}
+
+/* The production landing page owns the hero, map and responsive column widths. */
+.hero1,.mcol,.pbar{display:none!important}
+html,body,.wrap,.stage,.shell,.view,.pages,[data-sc="0"]{height:100%;margin:0;padding:0}
+#results.split{display:block;width:100%;height:100%;margin:0;border:0}
+#lcol0.lcol{width:100%;height:100%;border:0}
+#stage .shell { border-radius: 0; box-shadow: none; }
+
+html.desktop-list-dialog, .desktop-list-dialog body { background: transparent; color-scheme: normal; }
+html.desktop-list-dialog body > .wrap { position: absolute; left: var(--rail-left); top: var(--rail-top); width: var(--rail-width); height: var(--rail-height); }
+.desktop-list-dialog .ovl { position: fixed; inset: 0; background: rgb(1 25 50 / 38%); backdrop-filter: none; }
+.desktop-list-dialog .ovl .mdl { width: 500px; max-width: calc(100vw - 32px); max-height: 85dvh; border: 1px solid #e2e6e9; border-radius: 12px; }
+
+
+/* Let the landing page list own the column width and the two surface colors. */
+#stage, #stage .shell, #stage .view, #stage .pages, body > .wrap {
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+}
+#pane-list .lhead {
+  flex: none;
+  padding: 20px;
+  background: var(--tpl-white);
+  border-bottom: 1px solid var(--tpl-line);
+}
+#pane-list .lscroll {
+  min-height: 0;
+  overflow-y: auto;
+  background: var(--tpl-surface);
+}
+.with-map-rail #pane-list .lscroll { padding-inline: 20px; }
+#pane-list .lscroll .tp-services-lot { margin-bottom: 12px; }
+
+#pane-list .quick-list-controls { flex-wrap: wrap; gap: 8px; }
+.quick-ai-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+.quick-ai-filters[hidden] { display: none; }
+.quick-ai-filters li { max-width: 100%; }
+.quick-ai-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: 100%;
+  min-height: 28px;
+  padding: 4px 8px 4px 10px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--tpl-blue-wash);
+  color: var(--tpl-blue-strong);
+  font: 500 12px/18px var(--tpl-font-body);
+  text-align: left;
+  cursor: pointer;
+}
+.quick-ai-chip .tp-site-icon { width: 14px; height: 14px; flex: none; fill: currentColor; }
+.quick-ai-chip:hover { background: var(--tpl-blue-wash-strong); }
+.quick-ai-chip:focus-visible { outline: 2px solid var(--tpl-blue); outline-offset: 2px; }
+#pane-list .lhead .lh1 { font-size: 16px; font-weight: 600; }
+.quick-free-filter, .quick-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font: 500 14px/20px var(--tpl-font-body, Poppins, sans-serif);
+  color: var(--tpl-ink);
+}
+.quick-free-filter { cursor: pointer; color: var(--tpl-ink-secondary); }
+#tglFree {
+  width: 32px;
+  height: 18px;
+  border: 0;
+  border-radius: 999px;
+  background: #ccced6;
+}
+#tglFree i {
+  top: 2px;
+  left: 2px;
+  width: 14px;
+  height: 14px;
+  background: white;
+  box-shadow: none;
+}
+#tglFree[aria-checked="true"] { background: var(--tpl-blue); }
+#tglFree[aria-checked="true"] i { left: 16px; }
+.quick-sort { position: relative; margin-left: auto; }
+#quick-sort-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 0;
+  border: 0;
+  background: transparent;
+  color: var(--tpl-ink);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+#quick-sort-value { color: var(--tpl-blue); }
+#quick-sort-trigger svg { width: 16px; height: 16px; color: var(--tpl-ink-secondary); }
+#quick-sort-trigger[aria-expanded="true"] svg { transform: rotate(180deg); }
+#quick-sort-menu {
+  position: absolute;
+  inset: calc(100% + 4px) 0 auto auto;
+  width: 152px;
+  min-width: 0;
+  padding: 6px;
+  border-radius: 12px;
+}
+#quick-sort-menu .tp-tl-opt { height: 34px; font-size: 14px; }
+
+.quick-app-prefix { display: none; }
+
+/* The embedded list can also be narrow inside a desktop map rail. */
+@media (max-width: 809px) {
+  html:not(.with-map-rail) #pane-list .quick-list-controls {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: start;
+  }
+  html:not(.with-map-rail) .quick-free-filter {
+    align-items: flex-start;
+    padding-block: 4px;
+    white-space: nowrap;
+  }
+  html:not(.with-map-rail) .quick-wide-prefix { display: none; }
+  html:not(.with-map-rail) .quick-app-prefix { display: inline; }
+  html:not(.with-map-rail) #tglFree { margin-top: 1px; }
+  html:not(.with-map-rail) #quick-sort-trigger { white-space: nowrap; }
+}
+
+@media (max-width: 359px) {
+  html:not(.with-map-rail) #pane-list .lhead { padding-inline: 12px; }
+  html:not(.with-map-rail) .quick-list-controls > * { font-size: 12px; }
+}
+
+#landing-booking-frame {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: white;
+}
+
+#pane-det:not([hidden]) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100%;
+  min-height: 0;
+  background: var(--tpl-white, #fff);
+  color: var(--tpl-ink, #011932);
+  font-family: inherit;
+}
+#pane-det .lot-detail-scroll {
+  min-height: 0; overflow-y: auto; overscroll-behavior: contain;
+  padding: 0 24px; background: var(--tpl-white); gap: 0;
+}
+#pane-det .lot-detail-summary {
+  min-width: 0; padding-inline: 0; background: transparent; border: 0; border-radius: 0; box-shadow: none;
+}
+#pane-det .lot-detail-summary .tp-services-lot__body {
+  display: block; margin: 0; padding: 0; border: 0; border-radius: 0; background: transparent;
+}
+#pane-det .lot-detail-summary .tp-services-lot__hero { display: block; margin: 12px 0; }
+#pane-det .lot-detail-scroll > * { flex: none; margin-block: 0; padding-block: 24px; }
+#pane-det .lot-detail-scroll > * + * { border-top: 1px solid var(--tpl-line-soft, #f0f3f4); }
+#pane-det .lot-detail-facts { row-gap: 12px; }
+#pane-det .lot-detail-reviews h3 { margin: 0; font-size: 16px; line-height: 24px; font-weight: 600; }
+#pane-det .lot-detail-reviews h3 span { color: var(--tpl-ink-muted, #5f6980); font-weight: 400; }
+#pane-det .lot-detail-reviews ul { display: grid; row-gap: 32px; margin: 12px 0 0; padding: 0; list-style: none; }
+#pane-det .lot-detail-reviews ul:has(+ a) { margin-bottom: 12px; }
+#pane-det .lot-detail-reviews li { position: relative; }
+#pane-det .lot-detail-reviews li + li::before {
+  content: ''; position: absolute; inset: -16px 0 auto; border-top: 1px solid var(--tpl-line-soft, #f0f3f4);
+}
+#pane-det .lot-detail-review-head { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; font-size: 14px; }
+#pane-det .lot-detail-review-head strong { font-weight: 600; }
+#pane-det .lot-detail-review-head small { margin-inline-start: auto; color: var(--tpl-ink-muted, #5f6980); }
+#pane-det .lot-detail-reviews p { margin: 4px 0 0; font-size: 14px; line-height: 21px; overflow-wrap: anywhere; }
+#pane-det .lot-detail-reviews .lot-review-empty { color: var(--tpl-ink-muted, #5f6980); }
+#pane-det .lot-detail-facts dt { flex: 0 0 26%; }
+#pane-det .lot-detail-facts dd { min-width: 0; overflow-wrap: anywhere; font-weight: 400; }
+.lot-detail-footer { display: grid; gap: 8px; padding: 12px 16px; background: white; border-top: 1px solid var(--tpl-line-soft, #f0f3f4); border-radius: 0; }
+body.parking-poi-surface #dFoot .tp-services-lot__actions { display: grid; grid-template-columns: 1fr; gap: 8px; margin: 0; }
+body.parking-poi-surface #dFoot .lot-detail-links { grid-template-columns: minmax(0,1fr) minmax(0,1.36fr) 38px; }
+#dFoot .tp-site-button { min-width: 0; text-transform: uppercase; padding-inline: 6px; }
+#dFoot .tp-site-button_icon-only { width: 38px; padding: 0; }
+#dFoot .lot-detail-links a { white-space: normal; line-height: 16px; text-align: center; }
+
+.lot-detail-photo { display: block; position: relative; }
+.lot-detail-photo img { display: block; width: 100%; height: auto; border-radius: 8px; }
+.lot-detail-photo span { position: absolute; bottom: 8px; right: 8px; padding: 2px 6px; border-radius: 4px; background: rgb(1 25 50 / .72); color: white; font-size: 12px; }

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-label="Entrance photo placeholder">
+  <rect width="800" height="500" fill="#e8eef2"/>
+  <rect y="408" width="800" height="92" fill="#dce5ec"/>
+  <!-- 背景围栏 -->
+  <g stroke="#b3c3cf" stroke-width="3" fill="none">
+    <line x1="0" y1="150" x2="800" y2="150"/>
+    <line x1="0" y1="176" x2="800" y2="176"/>
+  </g>
+  <g stroke="#a4b8c6" stroke-width="3.5">
+    <line x1="70" y1="140" x2="70" y2="188"/><line x1="190" y1="140" x2="190" y2="188"/>
+    <line x1="310" y1="140" x2="310" y2="188"/><line x1="430" y1="140" x2="430" y2="188"/>
+    <line x1="550" y1="140" x2="550" y2="188"/><line x1="670" y1="140" x2="670" y2="188"/>
+  </g>
+  <!-- 车位线 -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <line x1="120" y1="300" x2="120" y2="402"/><line x1="240" y1="300" x2="240" y2="402"/>
+    <line x1="360" y1="300" x2="360" y2="402"/><line x1="480" y1="300" x2="480" y2="402"/>
+    <line x1="600" y1="300" x2="600" y2="402"/><line x1="720" y1="300" x2="720" y2="402"/>
+  </g>
+  <!-- 道闸（居中偏左）：立柱 + 抬起的横杆 + 键盘 -->
+  <line x1="318" y1="196" x2="318" y2="402" stroke="#9db0be" stroke-width="9"/>
+  <line x1="326" y1="216" x2="530" y2="182" stroke="#ffffff" stroke-width="13" stroke-linecap="round"/>
+  <line x1="326" y1="216" x2="530" y2="182" stroke="#9db0be" stroke-width="13" stroke-linecap="round" stroke-dasharray="14 30"/>
+  <rect x="296" y="300" width="30" height="40" rx="5" fill="#c7d4dd" stroke="#9db0be" stroke-width="3"/>
+  <!-- 卡车车头（右） -->
+  <ellipse cx="636" cy="416" rx="150" ry="13" fill="#c9d7e0"/>
+  <g stroke="#7c93a5" stroke-width="3.5">
+    <rect x="548" y="246" width="150" height="118" rx="14" fill="#c2d2dd"/>
+    <path d="M566 262 h64 l20 30 h-84 z" fill="#eef4f8" stroke-width="2.5"/>
+    <line x1="548" y1="300" x2="698" y2="300"/>
+  </g>
+  <g fill="#8fa3b1" stroke="#5c7386" stroke-width="3.5">
+    <circle cx="586" cy="384" r="22"/><circle cx="664" cy="384" r="22"/>
+  </g>
+  <g fill="#ffffff"><circle cx="586" cy="384" r="8"/><circle cx="664" cy="384" r="8"/></g>
+<g opacity="0.9"><rect x="28" y="26" width="30" height="30" rx="6.0" fill="#1688ca"/><text x="68" y="48" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#011932">TRUCKER PATH</text></g><text x="772" y="478" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="600" fill="#8fa3b1">truckerpath.com</text></svg>

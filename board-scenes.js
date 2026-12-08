@@ -14,7 +14,7 @@
         dialog.append(host);
         const root=host.attachShadow({mode:'open'});
         root.append(document.querySelector('#parking-board-template').content.cloneNode(true));
-        board=import('./board.js?v=page-flows').then(({initBoard})=>initBoard(root,()=>dialog.close()));
+        board=import('./board.js?v=payment-add-first').then(({initBoard})=>initBoard(root,()=>dialog.close()));
       }
       await board;
     };
@@ -71,10 +71,11 @@
   } else {
     await ready('#booking [data-plus]');
     const monthlyReceipt=scene.startsWith('booked-monthly');
-    const canceledReceipt=scene==='booked-monthly-cancel-complete';
-    const cancelScene=scene.startsWith('booked-cancel') || scene.startsWith('booked-monthly-cancel');
+    const renewalEnded=scene==='booked-monthly-renewal-ended';
+    const canceledReceipt=scene==='booked-monthly-cancel-complete' || scene==='booked-cancel-result';
+    const cancelScene=scene.startsWith('booked-cancel') || scene.startsWith('booked-monthly-cancel') || renewalEnded;
     const proratedCancel=scene==='booked-monthly-cancel-prorated';
-    const activeCancel=scene==='booked-monthly-cancel' || scene==='booked-monthly-cancel-active';
+    const activeCancel=scene==='booked-monthly-cancel' || scene==='booked-monthly-cancel-active' || renewalEnded;
     const paidMonthlyExample=scene==='booked-monthly' || scene==='booked-monthly-details';
     if(monthlyReceipt || scene.startsWith('monthly')){
       one('.rates [value="Monthly Rate"]').click();
@@ -178,8 +179,12 @@
           one('[data-confirm-cancel]').click();
           await ready('.canceled-intro');
         }
-        if(scene==='payment-add')one('.add-card').click();
-        if(scene==='payment-errors')one('#booking .next').click();
+        if(renewalEnded){
+          one('[data-confirm-cancel]').click();
+          await ready('#booking:not(:has(dialog[open])) .receipt-plan');
+        }
+        if(scene==='payment-add' || scene==='payment-errors')one('.add-card').click();
+        if(scene==='payment-errors')one('.booking-payment dialog[open] form').requestSubmit();
       }
       if(scene==='add' || scene==='vehicle-errors')one('.add-vehicle').click();
       if(scene==='vehicle-errors')one('.vehicle-dialog form').requestSubmit();
@@ -249,7 +254,7 @@
       'daily-rate':'.rates','rate-discount':'.rates',monthly:'.rates','monthly-date':'label[for=start-picker], #start-picker, .period-pop',
       'monthly-selected':'label[for=start-picker], #start-picker, [data-monthly-start]',
       spaces:'#spaces-label, .stepper, #spaces-stock',
-      'vehicle-errors':'.vehicle-dialog[open]', 'fleet-error':'.bk-fleet', 'payment-errors':'.booking-payment .payment-fields',
+      'vehicle-errors':'.vehicle-dialog[open]', 'fleet-error':'.bk-fleet', 'payment-errors':'.booking-payment dialog[open]',
       'vehicle-empty':'.add-vehicle',single:vehicleList,radio:vehicleList,multi:vehicleList,mismatch:'.vehicle-item.unsupported',
       trailer:vehicleList,edit:'.vehicle-dialog[open]',add:'.vehicle-dialog[open]',
       'upload-default':'.bk-bulk','upload-hover':'.bk-bulk','upload-drag':'.bk-bulk','upload-pending':'.bk-bulk',import:'.bk-bulk','import-xlsx':'.bk-bulk',
@@ -257,9 +262,14 @@
       order:'.order-sheet, .reservation-summary','monthly-order':'.order-sheet, .reservation-summary','monthly-full-order':'.order-sheet, .reservation-summary',
       'payment-single':'.payment-cards','payment-multi':'.payment-cards','payment-add':'.booking-payment dialog[open]'
     };
-    const selector=(scene.startsWith('booked-cancel') || scene.startsWith('booked-monthly-cancel')) ? '.receipt-cancel[open]' : fragments[scene] || '[data-board-lot]';
+    const selector=scene==='booked-cancel-result' ? '.canceled-intro'
+      : scene==='booked-monthly-renewal-ended' ? '.receipt-plan'
+      : (scene.startsWith('booked-cancel') || scene.startsWith('booked-monthly-cancel')) ? '.receipt-cancel[open]' : fragments[scene] || '[data-board-lot]';
     const fragment=await ready(scene==='booked-tip'?'.receipt-location':selector);
     if(scene.startsWith('booked-') && fragment.closest('.booking-payment') && !fragment.matches('dialog'))frameField(fragment);
+    if(params.has('quickStep') && fragment.closest('.booking-scroll') && !fragment.closest('dialog, [role=dialog]') && !['period','monthly-date'].includes(scene)) {
+      frameField(fragment);
+    }
     if(scene==='booked-tip'){
       await document.fonts.ready;
       await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));

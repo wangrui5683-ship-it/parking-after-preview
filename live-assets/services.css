@@ -55,7 +55,7 @@
   bottom: 0;
   left: 0;
   height: 554px;
-  background: url("../assets/locations/fleet-cta-trucks.jpg") center / cover no-repeat;
+  background: url("https://truckerpath.com/assets/locations/fleet-cta-trucks.jpg") center / cover no-repeat;
   filter: brightness(1.35) saturate(1.05);
   pointer-events: none;
   -webkit-mask-image:

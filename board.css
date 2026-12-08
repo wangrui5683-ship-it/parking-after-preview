@@ -2,7 +2,35 @@
 *{box-sizing:border-box}:host{margin:0;height:100dvh;display:flex;flex-direction:column}button,a,select{font:inherit;color:inherit}button,select{cursor:pointer}button,a{border:0;border-radius:6px;background:transparent;padding:6px 10px;text-decoration:none}button:hover,a:hover{background:#edf6fb}button:disabled{opacity:.35;cursor:default}:focus-visible{outline:2px solid #1688ca;outline-offset:2px}[hidden]{display:none!important}
 .bar{display:flex;align-items:center;gap:16px;padding:8px 18px;min-height:52px;background:white;border-bottom:1px solid #dce2e7;position:relative;z-index:2}
 h1,h2,h3{margin:0}h1{font-size:16px;font-weight:650}.bar a,#back{color:var(--blue)}select{padding:5px 8px;border:1px solid #dce2e7;border-radius:6px;background:white}.zoom{display:flex;align-items:center;margin-left:auto}.zoom output{min-width:48px;text-align:center;font-variant-numeric:tabular-nums}.zoom button:is(#minus,#plus){font-size:18px}#back{margin-left:auto}
+.flow-picker{position:relative;width:300px;max-width:100%;font-size:14px;line-height:20px}
+.flow-picker summary{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  padding:7px 14px 7px 12px;border:1px solid #cbd3da;border-radius:8px;
+  background:white;cursor:pointer;list-style:none
+}
+.flow-picker summary::-webkit-details-marker{display:none}
+.flow-picker summary::after{
+  content:"";width:8px;height:8px;flex:none;border:solid #5f6980;border-width:0 1.5px 1.5px 0;
+  transform:translateY(-2px) rotate(45deg)
+}
+.flow-picker[open] summary::after{transform:translateY(2px) rotate(225deg)}
+.flow-picker summary:hover,.flow-picker[open] summary{border-color:#1688ca}
+.flow-picker nav{
+  position:absolute;z-index:1;top:calc(100% + 6px);left:0;width:100%;padding:4px;
+  background:white;border:1px solid #dce2e7;border-radius:10px;box-shadow:0 6px 20px rgb(1 25 50 / 12%)
+}
+.bar .flow-picker a{
+  display:flex;align-items:center;justify-content:space-between;gap:8px;
+  min-height:36px;padding:7px 10px;border-radius:6px;color:inherit
+}
+.flow-picker a:hover{background:#f2f5f8}
+.bar .flow-picker a[aria-current=page]{background:#e6f4ff;color:var(--blue);font-weight:600}
+.flow-picker a[aria-current=page]::after{
+  content:"";width:6px;height:10px;flex:none;margin-right:2px;
+  border:solid currentColor;border-width:0 1.5px 1.5px 0;transform:translateY(-1px) rotate(45deg)
+}
 #viewport{flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;background:#f3f5f7;overflow-anchor:none}
+:host(.poi-cards) #viewport{background:#c7cdd4}
 #canvas-space{position:relative;overflow:clip;min-width:100%}
 #canvas{
   --page-width:1920px;
@@ -21,6 +49,7 @@ article>header{display:flex;align-items:center;justify-content:space-between;gap
 .play svg{width:26px;height:26px;fill:currentColor}
 .surface{width:var(--page-width);height:1080px;overflow:clip;background:white;outline:1px solid #dce2e7;border-radius:6px}
 .surface iframe{display:block;width:var(--page-width);height:1080px;border:0;pointer-events:none}
+:host(.poi-cards) .surface iframe{pointer-events:auto}
 :host(.playing) .bar > :not(.review-views){display:none}
 #live-preview{display:block;flex:1;min-height:0;width:100%;border:0;background:white}
 @media(max-width:640px){.bar{gap:5px;flex-wrap:wrap;padding:6px 8px}.bar h1{font-size:14px}.zoom{gap:0}.zoom button{padding:4px 7px}}
@@ -52,3 +81,14 @@ article>header{display:flex;align-items:center;justify-content:space-between;gap
 .step-page .surface,.step-page .surface iframe{width:var(--device-width,var(--page-width));height:var(--device-height,1080px)}
 #live-preview{align-self:center}
 
+
+:host(.quick-order) #canvas { --page-width: 1200px; }
+.step-page.map-step > .surface { outline: none; border-radius: 0; background: transparent; }
+.map-step[aria-current=true] > header h3 { color: var(--blue); }
+
+.luna-state-board iframe { display: block; width: 100%; height: 1450px; border: 0; border-radius: 12px; pointer-events: none; }
+
+/* Account pages have independent content heights, including each device view.
+   Do not stretch all three columns to the tallest page's subgrid rows. */
+:host(.orders) #canvas{display:flex;align-items:flex-start;gap:56px}
+:host(.orders) #canvas>section{display:flex;flex-direction:column;gap:80px}

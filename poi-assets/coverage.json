@@ -1,0 +1,147 @@
+{
+  "categories": [
+    {
+      "slug": "mobile-repair",
+      "title": "Mobile Truck Repair",
+      "group": "roadside",
+      "icon": "/assets/services/category-icons/mobile-mech.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "mobile-tire",
+      "title": "Mobile Tire Service",
+      "group": "roadside",
+      "icon": "/assets/services/category-icons/mobile-tire.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "towing",
+      "title": "Towing & Recovery",
+      "group": "roadside",
+      "icon": "/assets/services/category-icons/towing.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "truck-repair",
+      "title": "Truck Repair Shops",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/repair.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "trailer-repair",
+      "title": "Trailer Repair",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/trailer-repair.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "tire-service",
+      "title": "Tire Shops",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/tire.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "reefer-repair",
+      "title": "Reefer Repair",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/reefer.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "dot-inspection",
+      "title": "DOT Inspection",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/dot.svg",
+      "tids": "12, 13, 14"
+    },
+    {
+      "slug": "dealer-service",
+      "title": "Dealer & Brand Service",
+      "group": "shops",
+      "icon": "/assets/services/category-icons/dealer.svg",
+      "tids": "12"
+    },
+    {
+      "slug": "truck-wash",
+      "title": "Truck Wash",
+      "group": "wash",
+      "icon": "/assets/services/category-icons/wash.svg",
+      "tids": "11"
+    },
+    {
+      "slug": "trailer-washout",
+      "title": "Trailer Washout",
+      "group": "wash",
+      "icon": "/assets/services/category-icons/trailer-washout.svg",
+      "tids": "11"
+    },
+    {
+      "slug": "truck-stops",
+      "title": "Truck Stops",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/truck-stops.svg",
+      "tids": "2"
+    },
+    {
+      "slug": "truck-parking",
+      "title": "Truck Parking",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/parking.svg",
+      "tids": "8"
+    },
+    {
+      "slug": "fuel-stops",
+      "title": "Fuel Stops",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/fuel.svg",
+      "tids": "9"
+    },
+    {
+      "slug": "scales",
+      "title": "Scales",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/scales.svg",
+      "tids": "6"
+    },
+    {
+      "slug": "rest-areas",
+      "title": "Rest Areas",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/rest-area.svg",
+      "tids": "3"
+    },
+    {
+      "slug": "weigh-stations",
+      "title": "Weigh Stations",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/weigh.svg",
+      "tids": "1"
+    },
+    {
+      "slug": "walmart-stores",
+      "title": "Walmart",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/store.svg",
+      "tids": "4"
+    },
+    {
+      "slug": "hotels",
+      "title": "Hotels",
+      "group": "stops",
+      "icon": "/assets/services/category-icons/hotel.svg",
+      "tids": "10"
+    }
+  ],
+  "type_card_count": 76,
+  "state_card_count": 44,
+  "sources": [
+    "config/services-taxonomy.php",
+    "config/services-list-icons.php",
+    "resources/views/services/partials/_search-results.blade.php",
+    "resources/views/services/partials/_search-row-parking-card.blade.php",
+    "app/Support/ServicesSearchResult.php",
+    "public/states.html"
+  ]
+}

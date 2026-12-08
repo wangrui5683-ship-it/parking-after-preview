@@ -1,0 +1,33 @@
+:is(#pane-det, #booking) .booking-topbar {
+  flex: none;
+  display: grid;
+  justify-items: start;
+  row-gap: 4px;
+  padding: 12px 20px 16px;
+  background: white;
+  border-bottom: 1px solid var(--tpl-line-soft, #f0f3f4);
+  color: var(--tpl-ink, #011932);
+  font: 400 14px/1.55 Poppins, Arial, sans-serif;
+}
+:is(#pane-det, #booking) .booking-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  justify-self: start;
+  height: 32px;
+  padding: 0 4px;
+  border: 0;
+  border-radius: 6px;
+  background: white;
+  color: var(--tpl-blue, #1688ca);
+  font: inherit;
+  font-weight: 500;
+  cursor: pointer;
+}
+:is(#pane-det, #booking) .booking-back:hover { background: var(--tpl-blue-wash, #f0f9ff); }
+:is(#pane-det, #booking) .booking-topbar h2 {
+  margin: 0;
+  font: 600 18px/1.28 Poppins, Arial, sans-serif;
+  color: inherit;
+  overflow-wrap: anywhere;
+}

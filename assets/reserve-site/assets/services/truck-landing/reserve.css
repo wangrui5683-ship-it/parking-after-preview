@@ -1,0 +1,1893 @@
+/*
+ * /reserve-truck-parking/ — hero, search card, lot cards and the list/map
+ * composition (PRD-20 T19, T20).
+ *
+ * Surface Contract and fidelity ledger: docs/truck-landing-pages.md. Every
+ * selector here is inside `.tp-truck-landing`, the family's containment
+ * boundary, so loading this file cannot restyle /services or /locations.
+ *
+ * WHAT IS NOT HERE. The search card's field anatomy, the suggestion panel and
+ * the map's pins and legend are services.css's, consumed inside
+ * `.tp-services-page`; this file only places them. Colours are --tpl-* roles
+ * (locations.css :root), type sizes the Foundation's integer roles.
+ *
+ * Measured against S5 CMO114-Reserve-Parking.dc.html (1440 and 390, 2026-11-17)
+ * where the canvas value is a Foundation role, and mapped to the nearest role
+ * where it is not; each mapping is a row in the ledger.
+ */
+
+/* ---------------------------------------------------------------- Hero ---- */
+
+.tp-truck-landing .tp-tl-hero {
+  /* Canvas: 125deg from a night blue into black. The stops are the deepest
+     ink roles, not the canvas's own hexes (ledger D8). Above the results, so
+     the search card's panels drop over them; clipped sideways only, for the
+     animation that runs past the content rail. */
+  position: relative;
+  z-index: 6;
+  overflow-x: clip;
+  padding: 0 0 88px;
+  background: linear-gradient(125deg, var(--tpl-surface-dark) 0%, var(--tpl-ink-nav) 100%);
+  color: var(--tpl-white);
+}
+
+/* The shared header is fixed over a dark hero: reserve its height, then the
+   canvas's air above the breadcrumb. */
+.tp-site-chrome--dark-hero #tp-main .tp-truck-landing > .tp-tl-hero:first-child {
+  padding-top: calc(var(--tp-site-announcement-height) + var(--tp-site-header-height) + 42px);
+}
+
+.tp-truck-landing .tp-tl-hero .tp-site-container {
+  position: relative;
+}
+
+.tp-truck-landing .tp-tl-hero__copy {
+  position: relative;
+  z-index: 1;
+  max-width: 640px;
+}
+
+/* The NavPro reserved-parking animation (canvas `.lp9-art`): right of the copy,
+   its left edge fading into the headline and its top and foot into the hero.
+   The masks are alpha ramps, not colours. Desktop only. */
+.tp-truck-landing .tp-tl-hero__art {
+  position: absolute;
+  z-index: 0;
+  top: -40px;
+  right: -150px;
+  width: clamp(540px, calc(100vw - 560px), 820px);
+  aspect-ratio: 17 / 7;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.75) 24%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 1) 86%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, rgba(0, 0, 0, 0.25) 12%, rgba(0, 0, 0, 0.75) 24%, rgba(0, 0, 0, 1) 34%, rgba(0, 0, 0, 1) 86%, transparent 100%);
+}
+
+.tp-truck-landing .tp-tl-hero__video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 1) 7%, rgba(0, 0, 0, 1) 74%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, rgba(0, 0, 0, 1) 7%, rgba(0, 0, 0, 1) 74%, transparent 100%);
+}
+
+@media screen and (max-width: 1099px) {
+  .tp-truck-landing .tp-tl-hero__art {
+    display: none;
+  }
+}
+
+.tp-truck-landing .tp-tl-crumb {
+  display: flex;
+  align-items: center;
+  /* The 16px chevron carries its own side bearing; the canvas's "›" sits 15px
+     between the two words, and so does this with no gap added. */
+  gap: 0;
+  color: var(--tpl-on-dark-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-crumb a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tp-truck-landing .tp-tl-crumb a:hover,
+.tp-truck-landing .tp-tl-crumb a:focus-visible {
+  color: var(--tpl-white);
+  text-decoration: underline;
+}
+
+.tp-truck-landing .tp-tl-crumb [aria-current] {
+  color: var(--tpl-white);
+}
+
+.tp-truck-landing .tp-tl-hero__title {
+  margin: 24px 0 0;
+  color: var(--tpl-white);
+  font-size: var(--tp-type-heading-1-size);
+  font-weight: var(--tp-type-heading-1-weight);
+  letter-spacing: var(--tp-type-heading-1-tracking);
+  line-height: var(--tp-type-heading-1-line);
+  text-wrap: balance;
+}
+
+/* Canvas: the noun lit on the dark hero. The brand accent for dark surfaces. */
+.tp-truck-landing .tp-tl-hero__title span {
+  color: var(--tpl-blue-bright);
+}
+
+.tp-truck-landing .tp-tl-hero__sub {
+  max-width: 640px;
+  margin: 14px 0 0;
+  color: var(--tpl-on-dark-secondary);
+  font-size: var(--tp-type-body-large-size);
+  line-height: var(--tp-type-body-large-line);
+  text-wrap: pretty;
+}
+
+.tp-truck-landing .tp-tl-hero__stat {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 28px 0 0;
+  color: var(--tpl-on-dark-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-hero__stat b {
+  padding-right: 14px;
+  border-right: 1px solid var(--tpl-on-dark-border);
+  color: var(--tpl-white);
+  font-family: var(--tp-type-metric-family);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 40px;
+}
+
+/* --------------------------------------------------------- Search card ---- */
+
+.tp-truck-landing .tp-tl-searchwrap {
+  margin-top: 40px;
+}
+
+/* The card itself, its tabs, fields and panels: search-card.css. */
+
+.tp-truck-landing .tp-tl-hint {
+  margin: 16px 0 0 6px;
+  color: var(--tpl-on-dark-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+/* A light-surface link on the dark hero: the bright accent, the shared
+   renderer's own underline behaviour. */
+.tp-truck-landing .tp-tl-hint .tp-site-link {
+  color: var(--tpl-blue-bright);
+  /* Board `.lp2-hint a`: 500 (walkthrough 2026-11-24 O1). */
+  font-weight: 500;
+}
+
+/* -------------------------------------------------- Results and the map ---- */
+
+.tp-truck-landing .tp-tl-res {
+  padding: 56px 0 80px;
+  background: var(--tpl-white);
+  /* Scrolled to by the phone bar: clear of the fixed header. */
+  scroll-margin-top: calc(var(--tp-site-announcement-height, 0px) + var(--tp-site-header-height, 72px));
+}
+
+/* Canvas: the map fills the frame and the list sits over its left side.
+   NO TALLER THAN THE SCREEN (PRD-20 v8 5.3, 2026-11-20): the frame is the
+   canvas's 860px where there is room, and otherwise what is left under the
+   fixed header -- so a lot's details, which scroll inside it, keep their
+   Reserve row on screen at 1366×768 as at 1440×900. */
+.tp-truck-landing .tp-tl-res__grid {
+  position: relative;
+  /* 96px: the section's own 56px above the frame and 40px of air below it.
+     Measured at 1366×768 on test (2026-11-20): with 40px alone the frame ran
+     16px under the fold and the details' Reserve row with it. */
+  height: min(860px, calc(100vh - var(--tp-site-announcement-height, 0px) - var(--tp-site-header-height, 72px) - 96px));
+  min-height: 520px;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line);
+  border-radius: 12px;
+}
+
+.tp-truck-landing .tp-tl-res__map {
+  /* Right of the list, not under it as the canvas draws its static picture: a
+     live map frames its circle in its own box, and a box the list covers would
+     put half of the circle out of sight (ledger D11). */
+  position: absolute;
+  inset: 0 0 0 441px;
+  /* services.css fixes the shared map at 420px below 1100; this one fills
+     the frame at every width. */
+  height: auto;
+  min-height: 0;
+  background: var(--tpl-surface);
+}
+
+.tp-truck-landing .tp-tl-res__list {
+  position: absolute;
+  z-index: 3;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 441px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border-radius: 11px 0 0 11px;
+  background: var(--tpl-surface);
+  box-shadow: 4px 0 16px rgba(1, 25, 50, 0.08);
+}
+
+/* A PIN'S LOT (canvas `.lp11-det`): in the list's place, over it, until Back
+   to results. Body scrolls; the Reserve row stays at the foot. */
+.tp-truck-landing .tp-tl-det {
+  position: absolute;
+  z-index: 4;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  display: flex;
+  width: 441px;
+  flex-direction: column;
+  overflow: hidden;
+  border-radius: 11px 0 0 11px;
+  background: var(--tpl-white);
+  box-shadow: 1px 0 0 var(--tpl-line), 8px 0 24px rgba(1, 25, 50, 0.08);
+}
+
+.tp-truck-landing .tp-tl-det[hidden] {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-det:focus {
+  outline: none;
+}
+
+.tp-truck-landing .tp-tl-det__top {
+  display: flex;
+  flex: none;
+  align-items: center;
+  height: 52px;
+  padding: 0 12px;
+  border-bottom: 1px solid var(--tpl-line);
+}
+
+.tp-truck-landing .tp-tl-det__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 36px;
+  padding: 0 10px 0 6px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--tpl-blue);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: 20px;
+  transition: background-color 120ms ease;
+}
+
+.tp-truck-landing .tp-tl-det__back:hover {
+  background: var(--tpl-blue-wash);
+}
+
+.tp-truck-landing .tp-tl-det__back:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-det__back .tp-site-icon {
+  fill: currentColor;
+  transform: rotate(180deg);
+}
+
+.tp-truck-landing .tp-tl-det__body {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+  gap: 14px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 20px;
+}
+
+/* The card's parts, at the canvas's detail sizes. */
+.tp-truck-landing .tp-tl-det__body > * {
+  margin-top: 0;
+}
+
+.tp-truck-landing .tp-tl-det .tp-tl-lot__head {
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.tp-truck-landing .tp-tl-det .tp-tl-lot__poi {
+  width: 40px;
+  height: 40px;
+}
+
+.tp-truck-landing .tp-tl-det .tp-tl-lot__name {
+  margin-bottom: 4px;
+  font-size: 20px;
+  line-height: 28px;
+  white-space: normal;
+}
+
+.tp-truck-landing .tp-tl-det__sec {
+  padding-top: 14px;
+  border-top: 1px solid var(--tpl-line);
+}
+
+.tp-truck-landing .tp-tl-det__h {
+  margin: 0 0 8px;
+  color: var(--tpl-ink-soft);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.tp-truck-landing .tp-tl-det__dl {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.tp-truck-landing .tp-tl-det__dl > div {
+  display: flex;
+  gap: 8px;
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-det__dl dt {
+  flex: 0 0 136px;
+  color: var(--tpl-ink-soft);
+}
+
+.tp-truck-landing .tp-tl-det__dl dd {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-weight: 500;
+}
+
+.tp-truck-landing .tp-tl-det__foot {
+  flex: none;
+  padding: 14px 20px;
+  border-top: 1px solid var(--tpl-line);
+  background: var(--tpl-white);
+}
+
+/* Reserve Now and Save on the first line, as on the card; Get Directions and
+   View Location Details share the second (PRD v7 5.3, T37; the repair details' two-up
+   `.lp11-foot2`). Scoped to the foot: on the card the block stays hidden. */
+.tp-truck-landing .tp-tl-det__foot .tp-tl-lot__acts {
+  margin-top: 0;
+}
+
+.tp-truck-landing .tp-tl-det__foot .tp-tl-lot__det-acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tp-truck-landing .tp-tl-det__foot .tp-tl-lot__det-acts > a {
+  flex: 1 1 auto;
+}
+
+/* 810–1099 (canvas `lp4-grid` at that width): a shorter frame, a 380px list
+   and details; the legend stacks (below, after its own rule). */
+@media screen and (min-width: 810px) and (max-width: 1099px) {
+  /* The same screen-high rule as the desktop frame, capped at this width's
+     760px (PRD-20 v8 §5.3). */
+  .tp-truck-landing .tp-tl-res__grid {
+    height: min(760px, calc(100vh - var(--tp-site-announcement-height, 0px) - var(--tp-site-header-height, 72px) - 96px));
+  }
+
+  .tp-truck-landing .tp-tl-res__map {
+    inset: 0 0 0 380px;
+  }
+
+  .tp-truck-landing .tp-tl-res__list,
+  .tp-truck-landing .tp-tl-det {
+    width: 380px;
+  }
+}
+
+/* No pin to click below the map's breakpoint; the list stays. */
+@media screen and (max-width: 809px) {
+  .tp-truck-landing .tp-tl-det {
+    display: none;
+  }
+}
+
+/* The canvas's pins carry no price chip (sunny.wang 2026-11-18): the price is
+   on the card. */
+.tp-truck-landing .tp-tl-res__map .tp-services-map__price {
+  display: none;
+}
+
+/* The legend sits on the map, clear of the list: one row, as the canvas draws
+   it (`.rp2-legend.rp8-legend`: `Reservable · Free parking · Full` along the
+   map's lower left, 16px lot icons), not the stacked card /services/search
+   uses. */
+.tp-truck-landing .tp-tl-res__map .tp-services-map__legend {
+  bottom: 16px;
+  left: 16px;
+  flex-direction: row;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 12px;
+  border-radius: 4px;
+  box-shadow: 0 1px 2px rgba(1, 25, 50, 0.08), 0 4px 12px rgba(1, 25, 50, 0.08);
+  font-size: var(--tp-type-caption-size);
+}
+
+.tp-truck-landing .tp-tl-res__map .tp-services-map__legend-row {
+  gap: 6px;
+}
+
+.tp-truck-landing .tp-tl-res__legend-icon {
+  display: block;
+  flex: none;
+  width: 16px;
+  height: 16px;
+}
+
+/* 810–1099: stacked, as the canvas draws it beside the narrower map. */
+@media screen and (min-width: 810px) and (max-width: 1099px) {
+  .tp-truck-landing .tp-tl-res__map .tp-services-map__legend {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+  }
+}
+
+/* THE CANVAS'S PINS (D12): services-map.js draws the lot forms from this
+   page's assets (`data-map-lot-pins`). Each image is placed so its tip sits on
+   the tip the overlay positions — paid 34x44 box, tip (17, 40); free and full
+   26x34 box, tip (13, 31) — with none of the shared pins' greying. */
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-paid img:not(.tp-services-map__saved-badge) {
+  top: -4px;
+  left: 0;
+  width: 38px;
+  height: 48px;
+}
+
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-free img:not(.tp-services-map__saved-badge),
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-full img:not(.tp-services-map__saved-badge) {
+  top: -9px;
+  left: -4px;
+  width: 34px;
+  height: 44px;
+  filter: none;
+}
+
+/* The canvas grows a hovered card's pin by 1.35 (`.rp8-pin.is-on`). */
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin:hover,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin:focus-visible,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-linked {
+  transform: scale(1.35);
+}
+
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-free .tp-services-map__saved-badge,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-onsite .tp-services-map__saved-badge,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-full .tp-services-map__saved-badge {
+  top: -3px;
+  right: 10px;
+}
+
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin.is-lot-paid .tp-services-map__saved-badge {
+  top: -3px;
+  right: 13px;
+}
+
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin[class*="is-lot-"]:hover .tp-services-map__saved-badge,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin[class*="is-lot-"]:focus-visible .tp-services-map__saved-badge,
+.tp-truck-landing .tp-tl-res__map .tp-services-map__pin[class*="is-lot-"].is-linked .tp-services-map__saved-badge {
+  transform: scale(1);
+}
+
+/* The sort menu (canvas `Distance ⌄`): the search card's dropdown, worn as a
+   link-blue word at the bar's right. The label stays for screen readers. */
+.tp-truck-landing .tp-tl-res__sort .tp-tl-field {
+  position: relative;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.tp-truck-landing .tp-tl-res__sort .tp-services-search__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.tp-truck-landing .tp-tl-res__sort .tp-tl-field__btn {
+  width: auto;
+  gap: 4px;
+  color: var(--tpl-blue);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-res__sort .tp-tl-field__chev {
+  margin-left: 0;
+  color: currentColor;
+}
+
+/* Above the phone width only: below it the panel is the card's bottom sheet
+   (search-card.css), and that rule must keep its own edges. While open the
+   panel is laid out from the viewport by search-card.js (`data-tl-floating`,
+   QA 2026-11-23 #28): inside this scrolling column it was clipped at the
+   column's edge. These are the resting values it falls back to. */
+@media screen and (min-width: 810px) {
+  .tp-truck-landing .tp-tl-res__sort .tp-tl-panel {
+    right: 0;
+    left: auto;
+    min-width: 160px;
+  }
+}
+
+.tp-truck-landing .tp-tl-res__head:not(:empty) {
+  padding: 20px;
+  border-bottom: 1px solid var(--tpl-line);
+  background: var(--tpl-white);
+}
+
+.tp-truck-landing .tp-tl-res__count {
+  margin: 0;
+  color: var(--tpl-ink);
+  /* Body M at 16px on every width, as the canvas has it; the role variable
+     steps down to 14px on phones. */
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tp-truck-landing .tp-tl-res__loading,
+.tp-truck-landing .tp-tl-res__empty {
+  margin: 0;
+  padding: 24px 20px;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+/* THE COUNTRY'S LIST (PRD-20 v8 5.3), in the canvas components PRD-20 v10.4
+   §5.14 names for the states the canvas does not draw. */
+
+/* "No reservable lots within 25 mi of {place} · nearest is {d} mi away": the
+   reserve canvas's line for the same sentence (lp7-none), a plain grey row. */
+.tp-truck-landing .tp-tl-res__none {
+  margin: 0;
+  padding: 16px 20px;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+/* "More reservable lots · farther from {place}" + "{n} lots, nearest first":
+   the canvas's along-a-highway group head inside the results frame
+   (`.lp4-grid .lp7-xh`): no rule, no fill, the title left in 14/600 ink and
+   the count right in grey. The canvas's 13px count takes Caption. */
+.tp-truck-landing .tp-tl-res__break {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  padding: 16px 16px 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-res__break-m {
+  flex: none;
+  margin-left: auto;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* No point at all: the repair canvas's neutral symptom bar
+   (lp2-banner_normal), as /truck-repair/ draws it (`.tp-truck-repair-banner`,
+   repair.css, not loaded here): grey surface, a 4px rule on the left, a bold
+   title over one line. */
+.tp-truck-landing .tp-tl-res__nopos {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 16px 16px 0;
+  padding: 12px 16px;
+  border: 1px solid var(--tpl-line);
+  border-left-width: 4px;
+  border-radius: 8px;
+  background: var(--tpl-surface-alt);
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-res__nopos b {
+  color: var(--tpl-ink);
+  font-weight: 600;
+}
+
+.tp-truck-landing .tp-tl-res__empty-title {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-size);
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tp-truck-landing .tp-tl-res__empty-body {
+  margin: 6px 0 0;
+}
+
+.tp-truck-landing .tp-tl-res__empty-acts {
+  margin-top: 16px;
+}
+
+.tp-truck-landing [data-tl-results].is-loading {
+  opacity: 0.6;
+  transition: opacity 150ms ease;
+}
+
+.tp-truck-landing .tp-tl-res__cards {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-res__more {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 16px 20px;
+}
+
+.tp-truck-landing .tp-tl-res__more-btn {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tpl-link);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+}
+
+.tp-truck-landing .tp-tl-res__more-note {
+  color: var(--tpl-ink-soft);
+  font-size: var(--tp-type-caption-size);
+}
+
+/* ------------------------------------------------------------ Lot card ---- */
+
+.tp-truck-landing .tp-tl-lot {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tpl-white);
+  box-shadow: 0 1px 2px rgba(1, 25, 50, 0.05);
+  transition: box-shadow 120ms ease;
+}
+
+/* The canvas's `.tpc:hover`: the card, not a rate box, takes the blue ring
+   (sunny.wang 2026-11-18). A clicked card stays chosen (`.is-sel`) and its pin
+   with it. */
+.tp-truck-landing .tp-tl-lot {
+  cursor: pointer;
+}
+
+.tp-truck-landing .tp-tl-lot:hover {
+  box-shadow: 0 0 0 1.5px var(--tpl-blue);
+}
+
+.tp-truck-landing .tp-tl-lot.is-selected,
+.tp-truck-landing .tp-tl-lot.is-selected:hover {
+  box-shadow: 0 0 0 2px var(--tpl-blue), 0 8px 20px rgba(22, 136, 202, 0.16);
+}
+
+.tp-truck-landing .tp-tl-lot__head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-truck-landing .tp-tl-lot__poi {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.tp-truck-landing .tp-tl-lot__id {
+  min-width: 0;
+}
+
+.tp-truck-landing .tp-tl-lot__name {
+  margin: 0;
+  overflow: hidden;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.tp-truck-landing .tp-tl-lot__name a {
+  color: var(--tpl-ink);
+  text-decoration: none;
+}
+
+/* Hover turns the name blue and nothing more (canvas `.tpc-name a:hover`), on
+   the card and in the details alike. Keyboard focus keeps a visible ring in
+   place of the underline. */
+.tp-truck-landing .tp-tl-lot__name a:hover,
+.tp-truck-landing .tp-tl-lot__name a:focus-visible {
+  color: var(--tpl-blue);
+  text-decoration: none;
+}
+
+.tp-truck-landing .tp-tl-lot__name a:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-lot__hours {
+  margin: 0;
+  color: var(--tpl-go-text);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-lot__acts {
+  display: flex;
+  margin-top: 6px;
+}
+
+.tp-truck-landing .tp-tl-lot__acts .tp-site-button {
+  flex: 1 1 auto;
+}
+
+/* The canvas's 36px icon button beside Reserve (`.lp4-ib`), its name shown
+   on hover and focus. Only Save uses it: the spot alert is out (T33). */
+.tp-truck-landing .tp-tl-lot__acts {
+  gap: 8px;
+}
+
+.tp-truck-landing .tp-tl-lot__ib {
+  position: relative;
+  display: inline-flex;
+  width: 36px;
+  flex: 0 0 36px;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: 1px solid var(--tpl-line);
+  border-radius: 4px;
+  background: var(--tpl-white);
+  color: var(--tpl-ink);
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease;
+}
+
+.tp-truck-landing .tp-tl-lot__ib .tp-site-icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+}
+
+.tp-truck-landing .tp-tl-lot__ib:hover {
+  border-color: var(--tpl-blue);
+  color: var(--tpl-blue);
+}
+
+/* Directions (2026-11-20) is the same icon button as Save, drawn as a link. */
+.tp-truck-landing a.tp-tl-lot__ib {
+  box-sizing: border-box;
+  text-decoration: none;
+}
+
+/* Save (canvas `.rp8-save`): an empty bookmark, filled and blue once saved. */
+.tp-truck-landing .tp-tl-lot__save .tp-tl-lot__save-on,
+.tp-truck-landing .tp-tl-lot__save[aria-pressed="true"] .tp-tl-lot__save-off {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-lot__save[aria-pressed="true"] .tp-tl-lot__save-on {
+  display: inline-block;
+}
+
+.tp-truck-landing .tp-tl-lot__save[aria-pressed="true"] {
+  border-color: var(--tpl-blue);
+  color: var(--tpl-blue);
+}
+
+.tp-truck-landing .tp-tl-lot__ib:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-lot__ib::after {
+  position: absolute;
+  z-index: 5;
+  right: 0;
+  bottom: calc(100% + 6px);
+  display: none;
+  padding: 5px 8px;
+  border-radius: 4px;
+  background: var(--tpl-ink);
+  color: var(--tpl-white);
+  content: attr(data-tip);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 500;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.tp-truck-landing .tp-tl-lot__ib:hover::after,
+.tp-truck-landing .tp-tl-lot__ib:focus-visible::after {
+  display: block;
+}
+
+.tp-truck-landing .tp-tl-lot__rule {
+  height: 1px;
+  margin: 8px 0 4px;
+  border: 0;
+  background: var(--tpl-line-soft);
+}
+
+.tp-truck-landing .tp-tl-lot__meta,
+.tp-truck-landing .tp-tl-lot__rating {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+
+.tp-truck-landing .tp-tl-lot__dot {
+  width: 3px;
+  height: 3px;
+  border-radius: 50%;
+  background: var(--tpl-ink-soft);
+}
+
+.tp-truck-landing .tp-tl-lot__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-lot__tags li {
+  display: flex;
+  height: 24px;
+  align-items: center;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: var(--tpl-surface);
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 500;
+}
+
+.tp-truck-landing .tp-tl-lot__tags:not(.is-open) .tp-tl-lot__tag-extra {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-lot__tags-more button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tpl-blue);
+  cursor: pointer;
+  font: inherit;
+}
+
+.tp-truck-landing .tp-tl-lot__tags-more button:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-lot__photo {
+  display: block;
+  overflow: hidden;
+  height: 140px;
+  margin-top: 6px;
+  border-radius: 8px;
+}
+
+.tp-truck-landing .tp-tl-lot__photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* VIEW MORE (canvas `.rp13-vm`): a blue text button under the facilities,
+   the chevron turning over once open. The canvas's 13px is Body Small. */
+.tp-truck-landing .tp-tl-lot__vm {
+  display: inline-flex;
+  align-self: flex-start;
+  align-items: center;
+  gap: 4px;
+  margin: 2px 0 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--tpl-blue);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 500;
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-lot__vm:hover span,
+.tp-truck-landing .tp-tl-lot__vm:focus-visible span {
+  text-decoration: underline;
+}
+
+.tp-truck-landing .tp-tl-lot__vm[aria-expanded="true"] .tp-site-icon {
+  transform: rotate(180deg);
+}
+
+/* What it opens (canvas `.rp13-extra`): the photo, full width and 120px high,
+   then the facts as label / value rows (`.rp13-dl`, a 136px label column). */
+.tp-truck-landing .tp-tl-lot__extra {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tp-truck-landing .tp-tl-lot__extra[hidden] {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-lot__extra .tp-tl-lot__photo {
+  height: 120px;
+  margin: 0;
+}
+
+.tp-truck-landing .tp-tl-lot__facts {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+  font-size: var(--tp-type-body-small-size);
+  line-height: var(--tp-type-body-small-line);
+}
+
+.tp-truck-landing .tp-tl-lot__facts > div {
+  display: flex;
+  gap: 8px;
+}
+
+.tp-truck-landing .tp-tl-lot__facts dt {
+  flex: 0 0 136px;
+  color: var(--tpl-ink-muted);
+  font-weight: 400;
+}
+
+.tp-truck-landing .tp-tl-lot__facts dd {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-weight: 500;
+}
+
+/* "104/104 Spots available" — the canvas's live-count block. The numbers are a
+   Metric (Outfit), not the canvas's Reddit Sans (ledger D9). */
+.tp-truck-landing .tp-tl-lot__avail {
+  margin-top: 12px;
+}
+
+.tp-truck-landing .tp-tl-lot__spots {
+  display: flex;
+  align-items: baseline;
+  margin: 0;
+}
+
+.tp-truck-landing .tp-tl-lot__spots-n {
+  color: var(--tpl-go-text);
+  font-family: var(--tp-type-metric-family);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+.tp-truck-landing .tp-tl-lot__spots-total {
+  /* The palette's soft ink, not the off-palette disabled grey (walkthrough
+     2026-11-24 O2; the board's #9b9dac is nearest this role). */
+  color: var(--tpl-ink-soft);
+  font-family: var(--tp-type-metric-family);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 18px;
+}
+
+.tp-truck-landing .tp-tl-lot__spots-label {
+  margin-left: 6px;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 500;
+  line-height: 14px;
+}
+
+.tp-truck-landing .tp-tl-lot__spots_full .tp-tl-lot__spots-label {
+  margin-left: 0;
+  color: var(--tpl-ink-muted);
+  font-weight: 600;
+}
+
+.tp-truck-landing .tp-tl-lot__bar {
+  display: block;
+  height: 6px;
+  margin-top: 10px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--tpl-line);
+}
+
+.tp-truck-landing .tp-tl-lot__bar span {
+  display: block;
+  height: 100%;
+  background: var(--tpl-go);
+}
+
+.tp-truck-landing .tp-tl-lot__rates {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tp-truck-landing .tp-tl-lot__rate {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line);
+  border-radius: 12px;
+  background: var(--tpl-white);
+}
+
+/* The tier the Stay field names (PRD 5.2) carries `.is-lead` but no outline:
+   the ring belongs to the hovered card (sunny.wang 2026-11-18). Its look is
+   the designer's to draw (D14). */
+
+.tp-truck-landing .tp-tl-lot__rate-label {
+  padding: 4px 12px;
+  background: var(--tpl-surface);
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 500;
+  line-height: 18px;
+}
+
+.tp-truck-landing .tp-tl-lot__rate-price {
+  padding: 8px 12px;
+  color: var(--tpl-ink);
+  font-family: var(--tp-type-metric-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 26px;
+}
+
+/* --------------------------------------------------------------- Phone ---- */
+
+@media screen and (max-width: 809px) {
+  .tp-site-chrome--dark-hero #tp-main .tp-truck-landing > .tp-tl-hero:first-child {
+    padding-top: calc(var(--tp-site-announcement-height) + var(--tp-site-header-height) + 24px);
+  }
+
+  .tp-truck-landing .tp-tl-hero {
+    padding-bottom: 48px;
+  }
+
+  .tp-truck-landing .tp-tl-hero__title {
+    margin-top: 16px;
+  }
+
+  .tp-truck-landing .tp-tl-hero__sub {
+    margin-top: 10px;
+  }
+
+  .tp-truck-landing .tp-tl-searchwrap {
+    margin-top: 24px;
+  }
+
+  /* Canvas (phone): the list alone, full bleed on the page surface; the map
+     is not drawn at this width. */
+  .tp-truck-landing .tp-tl-res {
+    padding: 24px 0 48px;
+  }
+
+  .tp-truck-landing .tp-tl-res .tp-site-container {
+    padding-right: 0;
+    padding-left: 0;
+  }
+
+  .tp-truck-landing .tp-tl-res__grid {
+    height: auto;
+    overflow: visible;
+    border: 0;
+    border-radius: 0;
+  }
+
+  .tp-truck-landing .tp-tl-res__map {
+    display: none;
+  }
+
+  .tp-truck-landing .tp-tl-res__list {
+    position: static;
+    width: auto;
+    overflow: visible;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .tp-truck-landing .tp-tl-res__head:not(:empty) {
+    padding: 20px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-truck-landing [data-tl-results].is-loading,
+  .tp-truck-landing .tp-tl-lot,
+  .tp-truck-landing .tp-tl-det__back,
+  .tp-truck-landing .tp-tl-lot__ib,
+  .tp-truck-landing .tp-tl-res__map .tp-services-map__pin {
+    transition: none;
+  }
+}
+
+/* =================================================== T21–T23 ============ */
+
+/* ------------------------------------------------- Free layer (T21) ---- */
+
+.tp-truck-landing .tp-tl-res__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 16px;
+  padding-top: 12px;
+}
+
+/* The canvas's `.rp2-switch`: a 36x20 track, the brand blue when on. */
+.tp-truck-landing .tp-tl-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tpl-ink);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 500;
+  line-height: 20px;
+  text-align: left;
+}
+
+.tp-truck-landing .tp-tl-switch__track {
+  position: relative;
+  display: inline-block;
+  width: 36px;
+  height: 20px;
+  flex: 0 0 auto;
+  border-radius: 999px;
+  background: var(--tpl-ink-faint);
+  transition: background-color 150ms ease;
+}
+
+.tp-truck-landing .tp-tl-switch__track::after {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 16px;
+  height: 16px;
+  border-radius: 999px;
+  background: var(--tpl-white);
+  box-shadow: 0 1px 2px rgba(1, 25, 50, 0.3);
+  content: "";
+  transition: left 150ms ease;
+}
+
+.tp-truck-landing .tp-tl-switch[aria-checked="true"] .tp-tl-switch__track {
+  background: var(--tpl-blue);
+}
+
+.tp-truck-landing .tp-tl-switch[aria-checked="true"] .tp-tl-switch__track::after {
+  left: 18px;
+}
+
+.tp-truck-landing .tp-tl-switch:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-res__free:empty {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-free {
+  padding: 4px 16px 16px;
+}
+
+.tp-truck-landing .tp-tl-free__h {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tp-truck-landing .tp-tl-free__rows {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  padding: 16px 0 0;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-free__row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  border-radius: 12px;
+  background: var(--tpl-white);
+  box-shadow: 0 1px 2px rgba(1, 25, 50, 0.05);
+}
+
+.tp-truck-landing .tp-tl-free__main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tp-truck-landing .tp-tl-free__poi {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+.tp-truck-landing .tp-tl-free__name {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tp-truck-landing .tp-tl-free__name a {
+  color: var(--tpl-ink);
+  text-decoration: none;
+}
+
+.tp-truck-landing .tp-tl-free__name a:hover,
+.tp-truck-landing .tp-tl-free__name a:focus-visible {
+  color: var(--tpl-blue);
+  text-decoration: underline;
+}
+
+.tp-truck-landing .tp-tl-free__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 6px;
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-free__ok {
+  margin: 0;
+  color: var(--tpl-go-text);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 600;
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-free__acts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+  margin: 4px 0 0;
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-free__none {
+  margin: 12px 0 0;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+/* Under the list (canvas `.lp2-more`, 16px above): Browse · Open full map search,
+   centred, the separator in #4a5a68 (--tpl-ink-secondary, the nearest role).
+   The canvas's 13px and its 500-weight links are not taken: 13px is no type
+   role (Body Small is 14), and a heavier text link would be a new Link variant
+   in the design system, not a page rule. */
+.tp-truck-landing .tp-tl-res__foot {
+  margin: 0;
+  padding: 0 16px 20px;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+  text-align: center;
+}
+
+/* On a phone the line breaks between the two links, never inside one ("Open
+   full map / search" left a lone word on the second line). */
+.tp-truck-landing .tp-tl-res__foot a {
+  white-space: nowrap;
+}
+
+/* ----------------------------------------------- How it works (T23) ---- */
+
+/* The section titles: Heading 3 (40/700; 28 on phones). */
+.tp-truck-landing .tp-tl-title {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-heading-3-size);
+  font-weight: var(--tp-type-heading-3-weight);
+  line-height: var(--tp-type-heading-3-line);
+}
+
+.tp-truck-landing .tp-tl-how {
+  padding: 80px 0;
+  background: var(--tpl-surface);
+}
+
+.tp-truck-landing .tp-tl-how__title {
+  margin-bottom: 40px;
+  text-align: center;
+}
+
+.tp-truck-landing .tp-tl-how__steps {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: start;
+  gap: 0 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-how__step {
+  padding: 0 24px;
+  text-align: center;
+}
+
+/* The canvas's 64px numeral is the Heading 2 size here (ledger D23). */
+.tp-truck-landing .tp-tl-how__n {
+  margin: 0;
+  color: var(--tpl-ink-faint);
+  font-size: var(--tp-type-heading-2-size);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.tp-truck-landing .tp-tl-how__h {
+  margin: 8px 0 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-heading-5-size);
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.tp-truck-landing .tp-tl-how__p {
+  max-width: 340px;
+  margin: 12px auto 0;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-large-size);
+  line-height: var(--tp-type-body-large-line);
+}
+
+.tp-truck-landing .tp-tl-how__sep {
+  display: flex;
+  align-items: center;
+  align-self: center;
+  color: var(--tpl-ink-disabled);
+}
+
+/* --------------------------------------------- Browse, Own a lot (T23) ---- */
+
+.tp-truck-landing .tp-tl-browse {
+  padding: 80px 0;
+  background: var(--tpl-white);
+}
+
+.tp-truck-landing .tp-tl-browse__head {
+  margin-bottom: 32px;
+}
+
+.tp-truck-landing .tp-tl-browse__lede {
+  margin: 8px 0 0;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-body-size);
+  line-height: var(--tp-type-body-line);
+}
+
+.tp-truck-landing .tp-tl-browse__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  margin-bottom: 80px;
+}
+
+.tp-truck-landing .tp-tl-browse__h {
+  margin: 0 0 12px;
+  color: var(--tpl-ink-soft);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  line-height: 16px;
+  text-transform: uppercase;
+}
+
+.tp-truck-landing .tp-tl-browse__links {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-browse__links a {
+  display: flex;
+  min-width: 0;
+  height: 48px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 0 16px;
+  border-radius: 4px;
+  background: var(--tpl-white);
+  box-shadow: inset 0 0 0 1px var(--tpl-line);
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-small-size);
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: box-shadow 150ms ease;
+}
+
+.tp-truck-landing .tp-tl-browse__links a span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-truck-landing .tp-tl-browse__links a:hover,
+.tp-truck-landing .tp-tl-browse__links a:focus-visible {
+  outline: none;
+  box-shadow: inset 0 0 0 2px var(--tpl-blue);
+}
+
+.tp-truck-landing .tp-tl-browse__links b,
+.tp-truck-landing .tp-tl-browse__links .tp-site-icon {
+  flex: 0 0 auto;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-caption-size);
+  font-weight: 500;
+}
+
+/* The canvas's final Own a lot (11-17): a pale blue panel, title and one line
+   left, the button right; no art, no eyebrow, no list. */
+.tp-truck-landing .tp-tl-own {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 32px;
+  padding: 32px 40px;
+  border-radius: 12px;
+  background: linear-gradient(120deg, var(--tpl-blue-wash) 0%, var(--tpl-blue-wash-strong) 100%);
+}
+
+.tp-truck-landing .tp-tl-own__title {
+  font-size: 28px;
+  line-height: 36px;
+}
+
+.tp-truck-landing .tp-tl-own__sub {
+  max-width: 46ch;
+  margin: 6px 0 0;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-size);
+  line-height: 24px;
+}
+
+/* -------------------------------------------------------- FAQ (T23) ---- */
+
+.tp-truck-landing .tp-tl-faq {
+  padding: 80px 0;
+  background: var(--tpl-surface);
+}
+
+.tp-truck-landing .tp-tl-faq__inner {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+}
+
+.tp-truck-landing .tp-tl-faq__intro {
+  display: flex;
+  min-width: 0;
+  flex: 1 0 0;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+}
+
+/* Plain ink, not the canvas's gradient text: a gradient is the dark Hero's
+   named treatment only (design-system.md 3.4; ledger D24). */
+/* The canvas's `.nvf-badge`: a 24px sparkle in #1688ca (--tpl-blue), 4px, then
+   the word. The canvas paints the word with a blue gradient; a gradient on a
+   light surface is not a treatment the design system has (only
+   `.tp-site-type-gradient-on-dark`), so the word takes --tpl-blue-strong, as
+   /truck-repair/'s FAQ badge does. */
+.tp-truck-landing .tp-tl-faq__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  color: var(--tpl-blue-strong);
+  font-size: var(--tp-type-overline-size);
+  font-weight: 700;
+  line-height: var(--tp-type-overline-line);
+  text-transform: uppercase;
+}
+
+.tp-truck-landing .tp-tl-faq__badge .tp-site-icon {
+  color: var(--tpl-blue);
+}
+
+.tp-truck-landing .tp-tl-faq__sub {
+  margin: 0;
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-faq__list {
+  display: flex;
+  min-width: 0;
+  flex: 1.4 0 0;
+  flex-direction: column;
+}
+
+.tp-truck-landing .tp-tl-faq__item {
+  padding: 20px 0 0;
+  border-bottom: 1px solid var(--tpl-line);
+}
+
+.tp-truck-landing .tp-tl-faq__q {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 0 0 12px;
+  cursor: pointer;
+  list-style: none;
+}
+
+.tp-truck-landing .tp-tl-faq__q::-webkit-details-marker {
+  display: none;
+}
+
+.tp-truck-landing .tp-tl-faq__q h3 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: var(--tp-type-body-large-size);
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tp-truck-landing .tp-tl-faq__q .tp-site-icon {
+  flex: 0 0 24px;
+  color: var(--tpl-ink);
+  transition: transform 200ms ease;
+}
+
+.tp-truck-landing .tp-tl-faq__item[open] .tp-tl-faq__q .tp-site-icon {
+  transform: rotate(180deg);
+}
+
+.tp-truck-landing .tp-tl-faq__q:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+/* Answer: 14px / 1.6, the FAQ pattern's own (design-system.md 5). */
+.tp-truck-landing .tp-tl-faq__a {
+  padding: 0 0 24px;
+}
+
+.tp-truck-landing .tp-tl-faq__a p {
+  margin: 0;
+  color: var(--tpl-ink-secondary);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* -------------------------------------------- Reserve drawer (T22) ---- */
+
+.tp-truck-landing .tp-tl-drawer[hidden] {
+  display: none;
+}
+
+/* The shared modal overlay (design-system.md 4.7), not the canvas's lighter scrim. */
+.tp-truck-landing .tp-tl-drawer__scrim {
+  position: fixed;
+  z-index: 1500;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+}
+
+.tp-truck-landing .tp-tl-drawer__panel {
+  position: fixed;
+  z-index: 1501;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  width: 440px;
+  max-width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  gap: 16px;
+  overflow-y: auto;
+  padding: 28px;
+  background: var(--tpl-white);
+  box-shadow: -12px 0 40px rgba(1, 25, 50, 0.24);
+  color: var(--tpl-ink);
+}
+
+.tp-truck-landing .tp-tl-drawer__panel:focus {
+  outline: none;
+}
+
+.tp-truck-landing .tp-tl-drawer__x {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  display: inline-flex;
+  width: 40px;
+  height: 40px;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 4px;
+  background: var(--tpl-surface);
+  color: var(--tpl-ink);
+  cursor: pointer;
+}
+
+.tp-truck-landing .tp-tl-drawer__x:focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-truck-landing .tp-tl-drawer__h {
+  margin: 0;
+  padding-right: 48px;
+  font-size: var(--tp-type-heading-5-size);
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.tp-truck-landing .tp-tl-drawer__note {
+  margin: 0;
+  color: var(--tpl-ink-muted);
+  font-size: var(--tp-type-caption-size);
+  line-height: 1.5;
+}
+
+.tp-truck-landing .tp-tl-drawer__lot {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--tpl-surface);
+}
+
+.tp-truck-landing .tp-tl-drawer__lot img {
+  flex: none;
+  width: 32px;
+  height: 32px;
+}
+
+.tp-truck-landing .tp-tl-drawer__lot strong {
+  display: block;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 22px;
+}
+
+.tp-truck-landing .tp-tl-drawer__lot span {
+  color: var(--tpl-ink-secondary);
+  font-size: var(--tp-type-body-small-size);
+  line-height: 20px;
+}
+
+.tp-truck-landing .tp-tl-drawer__panel > .tp-site-button {
+  width: 100%;
+  justify-content: center;
+}
+
+/* --------------------------------------------- Phone bar (T23) ---- */
+
+.tp-truck-landing .tp-tl-bar {
+  display: none;
+}
+
+/* ------------------------------------------------- Narrower screens ---- */
+
+@media screen and (max-width: 1199px) {
+  .tp-truck-landing .tp-tl-browse__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tp-truck-landing .tp-tl-faq__inner {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 32px;
+  }
+}
+
+@media screen and (max-width: 809px) {
+  .tp-truck-landing .tp-tl-how,
+  .tp-truck-landing .tp-tl-browse,
+  .tp-truck-landing .tp-tl-faq {
+    padding: 56px 0;
+  }
+
+  .tp-truck-landing .tp-tl-how__title {
+    margin-bottom: 24px;
+  }
+
+  .tp-truck-landing .tp-tl-how__steps {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .tp-truck-landing .tp-tl-how__sep {
+    display: none;
+  }
+
+  .tp-truck-landing .tp-tl-how__step {
+    padding: 0;
+  }
+
+  .tp-truck-landing .tp-tl-how__p {
+    font-size: 16px;
+  }
+
+  .tp-truck-landing .tp-tl-browse__grid {
+    grid-template-columns: minmax(0, 1fr);
+    margin-bottom: 56px;
+  }
+
+  .tp-truck-landing .tp-tl-own {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+    padding: 24px 20px;
+  }
+
+  .tp-truck-landing .tp-tl-own__title {
+    font-size: 24px;
+    line-height: 32px;
+  }
+
+  .tp-truck-landing .tp-tl-own__cta .tp-site-button {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .tp-truck-landing .tp-tl-faq__inner {
+    gap: 8px;
+  }
+
+  .tp-truck-landing .tp-tl-faq__item {
+    padding-top: 12px;
+  }
+
+  .tp-truck-landing .tp-tl-faq__a {
+    padding-bottom: 18px;
+  }
+
+  .tp-truck-landing .tp-tl-drawer__panel {
+    width: 100%;
+  }
+
+  /* The canvas's `.lp2-bar`: fixed to the foot, white, a soft shadow up. */
+  .tp-truck-landing .tp-tl-bar {
+    position: fixed;
+    z-index: 70;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 20px calc(12px + env(safe-area-inset-bottom));
+    background: var(--tpl-white);
+    box-shadow: 0 -6px 20px rgba(1, 25, 50, 0.14);
+  }
+
+  .tp-truck-landing .tp-tl-bar[hidden] {
+    display: none;
+  }
+
+  .tp-truck-landing .tp-tl-bar__tx {
+    min-width: 0;
+    margin: 0;
+    color: var(--tpl-ink);
+    font-size: var(--tp-type-body-small-size);
+    font-weight: 600;
+    line-height: 20px;
+  }
+
+  .tp-truck-landing .tp-tl-bar__tx b {
+    display: block;
+    color: var(--tpl-ink-muted);
+    font-size: var(--tp-type-caption-size);
+    font-weight: 500;
+  }
+
+  .tp-truck-landing .tp-tl-bar .tp-site-button {
+    flex: 0 0 auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tp-truck-landing .tp-tl-switch__track,
+  .tp-truck-landing .tp-tl-switch__track::after,
+  .tp-truck-landing .tp-tl-browse__links a,
+  .tp-truck-landing .tp-tl-faq__q .tp-site-icon {
+    transition: none;
+  }
+}

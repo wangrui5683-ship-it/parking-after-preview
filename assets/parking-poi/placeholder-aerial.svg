@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="Aerial view of lot placeholder">
+  <rect width="800" height="400" fill="#e8eef2"/>
+  <!-- 场地边界（围栏） -->
+  <rect x="46" y="36" width="708" height="328" rx="14" fill="#dde6ed" stroke="#a4b8c6" stroke-width="4"/>
+  <g stroke="#a4b8c6" stroke-width="2">
+    <line x1="46" y1="86" x2="754" y2="86"/><line x1="46" y1="136" x2="754" y2="136"/>
+    <line x1="46" y1="266" x2="754" y2="266"/><line x1="46" y1="316" x2="754" y2="316"/>
+  </g>
+  <!-- 入口缺口（下边中） + 道闸 -->
+  <rect x="352" y="356" width="96" height="18" fill="#e8eef2"/>
+  <line x1="352" y1="368" x2="300" y2="368" stroke="#8fa3b1" stroke-width="8" stroke-linecap="round"/>
+  <!-- 上排车位线 + 两辆俯视卡车 -->
+  <g stroke="#ffffff" stroke-width="5" stroke-linecap="round">
+    <line x1="130" y1="100" x2="130" y2="150"/><line x1="250" y1="100" x2="250" y2="150"/>
+    <line x1="370" y1="100" x2="370" y2="150"/><line x1="490" y1="100" x2="490" y2="150"/>
+    <line x1="610" y1="100" x2="610" y2="150"/>
+    <line x1="130" y1="252" x2="130" y2="302"/><line x1="250" y1="252" x2="250" y2="302"/>
+    <line x1="370" y1="252" x2="370" y2="302"/><line x1="490" y1="252" x2="490" y2="302"/>
+    <line x1="610" y1="252" x2="610" y2="302"/>
+  </g>
+  <!-- 俯视卡车：拖头 + 挂箱 -->
+  <g stroke="#7c93a5" stroke-width="3">
+    <rect x="150" y="164" width="210" height="54" rx="8" fill="#d5e0e8"/>
+    <rect x="88" y="168" width="54" height="46" rx="9" fill="#c2d2dd"/>
+    <rect x="430" y="286" width="210" height="54" rx="8" fill="#d5e0e8"/>
+    <rect x="648" y="290" width="54" height="46" rx="9" fill="#c2d2dd"/>
+  </g>
+<g opacity="0.9"><rect x="28" y="26" width="30" height="30" rx="6.0" fill="#1688ca"/><text x="68" y="48" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#011932">TRUCKER PATH</text></g><text x="772" y="378" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="600" fill="#8fa3b1">truckerpath.com</text></svg>

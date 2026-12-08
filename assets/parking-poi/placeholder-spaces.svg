@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 400" role="img" aria-label="Parking spaces placeholder">
+  <rect width="800" height="400" fill="#e8eef2"/>
+  <rect y="330" width="800" height="70" fill="#dce5ec"/>
+  <!-- 地面车位线，两排 -->
+  <g stroke="#ffffff" stroke-width="6" stroke-linecap="round">
+    <line x1="80" y1="60" x2="80" y2="190"/><line x1="230" y1="60" x2="230" y2="190"/>
+    <line x1="380" y1="60" x2="380" y2="190"/><line x1="530" y1="60" x2="530" y2="190"/>
+    <line x1="680" y1="60" x2="680" y2="190"/><line x1="830" y1="60" x2="830" y2="190"/>
+    <line x1="80" y1="240" x2="80" y2="370"/><line x1="230" y1="240" x2="230" y2="370"/>
+    <line x1="380" y1="240" x2="380" y2="370"/><line x1="530" y1="240" x2="530" y2="370"/>
+    <line x1="680" y1="240" x2="680" y2="370"/><line x1="830" y1="240" x2="830" y2="370"/>
+  </g>
+  <!-- 挂车停在车位里（侧视，仅箱体+支腿+轮） -->
+  <ellipse cx="430" cy="342" rx="240" ry="13" fill="#c9d7e0"/>
+  <g stroke="#7c93a5" stroke-width="3.5">
+    <rect x="255" y="176" width="350" height="128" rx="10" fill="#d5e0e8"/>
+    <line x1="263" y1="212" x2="597" y2="212" stroke="#c2d2dd"/>
+    <line x1="330" y1="304" x2="330" y2="326"/><line x1="520" y1="304" x2="520" y2="326"/>
+    <line x1="255" y1="326" x2="620" y2="326"/>
+  </g>
+  <g fill="#8fa3b1" stroke="#5c7386" stroke-width="3.5">
+    <circle cx="560" cy="330" r="19"/><circle cx="604" cy="330" r="19"/>
+  </g>
+  <g fill="#ffffff"><circle cx="560" cy="330" r="7"/><circle cx="604" cy="330" r="7"/></g>
+<g opacity="0.9"><rect x="28" y="26" width="30" height="30" rx="6.0" fill="#1688ca"/><text x="68" y="48" font-family="Poppins, Arial, sans-serif" font-size="17" font-weight="700" letter-spacing="1.2" fill="#011932">TRUCKER PATH</text></g><text x="772" y="378" text-anchor="end" font-family="Poppins, Arial, sans-serif" font-size="13" font-weight="600" fill="#8fa3b1">truckerpath.com</text></svg>

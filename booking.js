@@ -1,4 +1,4 @@
-(() => {
+function mountParkingBooking(landing, list) {
   const page = document.createElement('article');
   page.hidden = true;
   page.id = 'booking';
@@ -34,7 +34,6 @@
   </div>
   <div class="line"><strong data-total-label>Total</strong><strong data-total></strong>
     <button type="button" class="plain order-toggle" aria-expanded="false" aria-controls="booking-order" hidden>View Details <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg></button></div><small data-booking-summary></small><small data-tax-note>Price shown does not include tax</small><button type="button" class="next">RESERVE NOW<svg class="bk-icon" aria-hidden="true" viewBox="0 -960 960 960"><path fill="currentColor" d="M504-480 320-664l56-56 240 240-240 240-56-56 184-184Z"/></svg></button></footer>`;
-  const list = document.querySelector('.tp-services-list');
   let listOffset = 0;
   list.prepend(page);
   const el = selector => page.querySelector(selector);
@@ -42,7 +41,15 @@
   const money = value => value.toLocaleString('en-US',{style:'currency',currency:'USD'});
   const dateKey = date => [date.getFullYear(), String(date.getMonth()+1).padStart(2,'0'), String(date.getDate()).padStart(2,'0')].join('-');
   let week, reset = 0;
-  let row, rates, discounts, cycle, quantity, stock;
+  let row, rates, discounts, cycle, quantity, stock, selectedVehicle;
+  const vehicles = landing?.lot.vt;
+  const vehicleName = v => v.k === 'TRUCK_ONLY' && !landing?.preserveVehicleLabels ? 'Box Truck' : v.l;
+  function selectVehicle(type) {
+    selectedVehicle = type;
+    const offer = vehicles.find(v => vehicleName(v) === type);
+    rates = {'Daily Rate': offer.d, 'Monthly Rate': offer.m};
+    if (rates[cycle] == null) cycle = offer.d != null ? 'Daily Rate' : 'Monthly Rate';
+  }
   function syncEnd() {
     if (!start.value) return;
     const tomorrow = new Date(start.value);
@@ -61,6 +68,7 @@
     const range = daysLeft === 1 ? short(from) : short(from)+'–'+short(last);
     return {
       fullMonth,
+      coverage: fullMonth ? '1 month' : range+' (prorated)',
       recurring: recurringCents/100,
       cents: Math.round(recurringCents*daysLeft/daysInMonth),
       description: fullMonth
@@ -79,18 +87,24 @@
     const duration = days >= 1 ? days + (days === 1 ? ' day' : ' days') : '—';
     el('[data-duration]').textContent = 'Duration: ' + duration;
     el('[data-checkout-time]').textContent = start.value.slice(11);
-    const valid = start.value && days >= 1 && Number.isFinite(rates[cycle]) && stock > 0;
-    const period = monthly ? '1 month' : duration;
+    const rules=landing?.dateRules;
+    const dateAllowed=!rules || (monthly?!BookingUI.parkingDisabledDate(new Date(start.value.slice(0,10)+'T12:00:00'),rules,true):BookingUI.parkingTimeOptions(start.value.slice(0,10),rules).includes(start.value.slice(11)) && !!end.value && BookingUI.parkingOpenAt(end.value,start.value.slice(11),rules));
+    const valid = start.value && days >= 1 && Number.isFinite(rates[cycle]) && stock > 0 && dateAllowed;
+    const period = monthly ? (landing?.dateRules ? monthlyBilling(rates[cycle],'').coverage : '1 month') : duration;
     el('footer [data-booking-summary]').textContent = period + ' · ' + quantity + (quantity === 1 ? ' Space' : ' Spaces') + ' · not include tax';
     el('[data-total-label]').textContent = monthly ? 'Monthly total' : 'Total';
     el('[data-total]').textContent = valid ? money(monthly ? monthlyBilling(rates[cycle],'').cents/100 : rates[cycle]*days*quantity) : '—';
     el('.next').disabled = !valid;
     window.renderBookingControls({page,week,rates,discounts,cycle,start:start.value,end:end.value,min:end.min || end.dataset.min,reset,quantity,stock,
-      onQuantity(delta){quantity=Math.max(1,Math.min(stock,quantity+delta));update()},
+      vehicleOptions:vehicles?.map(vehicleName), selectedVehicle,
+      timeZoneLabel:landing?.lot.tzn,dateRules:rules,
+      onVehicle:vehicles ? type=>{selectVehicle(type);update()} : undefined,
+      onQuantity(delta){quantity=Math.max(1,Math.min(stock,landing?.maxSpaces || Infinity,quantity+delta));update()},
       onPeriod(arrival,departure){start.value=arrival;end.value=departure;update()},
       onCycle(value){cycle=value;update()},
       onDate(isStart,value){if(isStart){start.value=value;syncEnd()}else end.value=value;update()}
     });
+    if(rules)el('[data-message]').textContent=dateAllowed?'':'Choose dates and a check-in time during the lot’s operating hours.';
   }
   const back = el('.booking-back');
   const dismiss = el('.dismiss');
@@ -126,6 +140,7 @@
     el('.booking-scroll').scrollTop = 0;
   }
   function lotCity() {
+    if (landing) return landing.city;
     return row.querySelector('.review-city, .tp-services-row__open + .tp-services-row__dot + span:not(.tp-services-row__dot)')?.textContent.trim() || '';
   }
   let orderType, dailyQuote;
@@ -189,7 +204,7 @@
   const footer = el('footer');
   let draft, validateVehicles;
   const orders = [];
-  const savedLots = window.parkingSavedLots;
+  const savedLots = landing?.savedLots ?? window.parkingSavedLots;
   const previewAddresses = {
     '11280844':'725 E Wintergreen Rd, Hutchins, TX 75141',
     '11158094':'2386 Fulghum Rd, Hutchins, TX 75141',
@@ -229,7 +244,7 @@
     showStep(2);
     const price=receiptPrice();
     BookingUI.paymentStep(paymentMain,draft,window.parkingBookingProfile,submit=>{
-      nextButton.hidden=false;
+      nextButton.hidden=!submit;
       nextButton.firstChild.textContent='PAY '+money(price.total);
       nextButton.onclick=submit;
     },card=>openConfirmation(price,card));
@@ -261,7 +276,7 @@
     const vehicles=draft.selectedVehicles.map(index=>({...draft.vehicles[index]}));
     const emails=[...new Set(vehicles.map(v=>v['Driver Email']).filter(Boolean))];
     const read=selector=>el(selector).textContent;
-    const address=fields.address || previewAddresses[lotId] || read('[data-order-city]');
+    const address=fields.address || landing?.lot.addr || previewAddresses[lotId] || read('[data-order-city]');
     const monthly=cycle==='Monthly Rate';
     const nextMonth=new Date(arrival+'T12:00:00');
     nextMonth.setDate(1);
@@ -278,10 +293,10 @@
       city:lotCity(),paymentLabel:card?.last4 ? (card.brand || 'Card')+' •••• '+card.last4 : '',
       lot:row,lotId,vehicles,type:orderType,dot:draft['USDOT #'],cancelled:false,
       name:row.dataset.name,
-      meta:[row.dataset.distance+' mi',row.querySelector('.review-city + span:not(.tp-services-row__dot)')?.textContent,read('[data-order-city]')].filter(Boolean).join(' · '),
-      address,entrance:fields.entrance || 'Santa Fe Ave gate · keypad on the driver side',
-      hours:fields.gateHours || (row.querySelector('.tp-services-row__open')?.textContent.trim() || 'Hours unavailable')+' · Central time',
-      phone:fields.phone || '(213) 555-0148',code:String(fields.gateCode ?? '').trim(),
+      meta:[row.dataset.distance && row.dataset.distance+' mi',row.querySelector('.review-city + span:not(.tp-services-row__dot)')?.textContent,read('[data-order-city]')].filter(Boolean).join(' · '),
+      address,entrance:fields.entrance || (landing ? 'Not provided' : 'Santa Fe Ave gate · keypad on the driver side'),
+      hours:fields.gateHours || (row.querySelector('.tp-services-row__open')?.textContent.trim() || 'Hours unavailable')+' · '+(landing?.lot.tzn || 'Central')+' time',
+      phone:fields.phone || (landing ? '' : '(213) 555-0148'),code:String(fields.gateCode ?? '').trim(),
       sent:'Also sent to '+emails.join(', '),
       instructions:fields.instructions || 'Enter it at the keypad on the Santa Fe Ave gate.',
       arrival:read('[data-arrival]'),arrivalTime:read('[data-arrival-time]'),
@@ -366,13 +381,29 @@
     focusLot(order.lot);
     paymentMain.append(document.querySelector('#booking-receipt').content.cloneNode(true));
     el('[data-route]').href='https://www.google.com/maps/dir/?api=1&destination='+encodeURIComponent(order.address);
+    el('[data-call]').hidden=!order.phone;
     el('[data-call]').href='tel:'+order.phone.replace(/[^\d+]/g,'');
-    const save=el('[data-save]');
+    let save=el('[data-save]');
+    const sourceSave = order.lot.querySelector('.tp-services-lot__save');
+    if (sourceSave) {
+      const sharedSave = sourceSave.cloneNode(true);
+      sharedSave.setAttribute('data-save', '');
+      if (!sharedSave.querySelector('span')) sharedSave.append(document.createElement('span'));
+      save.replaceWith(sharedSave);
+      save = sharedSave;
+    }
     save.dataset.lotId=order.lotId;
     const selected=savedLots.has(order.lotId);
     save.setAttribute('aria-pressed',String(selected));
+    save.setAttribute('aria-label',selected?'Remove '+order.name+' from Saved':'Save '+order.name);
     save.querySelector('span').textContent=selected?'SAVED':'SAVE';
-    save.onclick=()=>savedLots.toggle(order.lotId);
+    save.onclick=()=>{
+      savedLots.toggle(order.lotId);
+      const active=savedLots.has(order.lotId);
+      save.setAttribute('aria-pressed',String(active));
+      save.setAttribute('aria-label',active?'Remove '+order.name+' from Saved':'Save '+order.name);
+      save.querySelector('span').textContent=active?'SAVED':'SAVE';
+    };
     for(const vehicle of order.vehicles){
       const card=document.createElement('div');
       card.className='vehicle-record receipt-vehicle';
@@ -401,6 +432,9 @@
       nextButton.onclick=()=>show(order.lot);
     }
     for(const field of paymentMain.querySelectorAll('[data-field]'))field.textContent=order[field.dataset.field];
+    const receiptIcon = el('.receipt-poi > img');
+    const sourcePoiIcon = order.lot.querySelector('.tp-services-lot__poi');
+    if (receiptIcon && sourcePoiIcon) receiptIcon.src = sourcePoiIcon.src;
     if(order.cancelled)return;
     for(const field of ['discount','coupon'])el('[data-field='+field+']').toggleAttribute('data-credit',order[field].startsWith('-'));
     const hasCode=order.code!=='';
@@ -469,12 +503,12 @@
       item.append(title,summary);item.onclick=()=>renderReceipt(order);paymentMain.append(item);
     }
   }
-  const mapColumn = document.querySelector('.tp-services-map');
+  const mapColumn = !landing && document.querySelector('.tp-services-map');
   const focusMap = document.createElement('div');
   focusMap.className = 'booking-focus-map';
-  mapColumn.append(focusMap);
+  if (mapColumn) mapColumn.append(focusMap);
   let mapZoomLevel = 0;
-  mountParkingMapControls(mapColumn, {
+  if (mapColumn) mountParkingMapControls(mapColumn, {
     value: () => mapZoomLevel,
     min: () => -1,
     max: () => 4,
@@ -500,7 +534,7 @@
     <p class="trial-plans">Prefer to pay yearly? <a href="https://truckerpath.com/pricing">See Plans</a></p>
     <small>Start with a 7-day free trial, then $29.99 per month. By continuing, you agree to the <a href="https://truckerpath.com/privacy-policy">Privacy Policy</a> and <a href="https://truckerpath.com/terms-of-service">Terms of Service</a>.</small>
     </div>`;
-  focusMap.append(promo);
+  (landing ? el('.booking-scroll') : focusMap).append(promo);
   function showRoutingOffer(order) {
     promo.hidden=!!order.promoDismissed;
     promo.querySelector('[data-destination]').textContent=(order.city ? order.city+'. ' : '')+'Truck-safe routes around low bridges and weight limits, all the way to the gate.';
@@ -525,22 +559,34 @@
     row = lot;
     const read = s => row.querySelector(s)?.textContent.trim() || '';
     el('#booking-title').textContent = row.dataset.name;
+    el('#booking-title').classList.add('parking-poi-title');
+    el('#booking-title').tabIndex = 0;
+    let poiIcon = el('[data-booking-poi-icon]');
+    const sourceIcon = row.querySelector('.tp-services-lot__poi');
+    if (!poiIcon && sourceIcon) {
+      poiIcon = sourceIcon.cloneNode(true);
+      poiIcon.setAttribute('data-booking-poi-icon', '');
+      el('#booking-title').before(poiIcon);
+    }
+    if (poiIcon && sourceIcon) poiIcon.src = sourceIcon.src;
     const meta = el('[data-meta]');
     const rating = row.querySelector('.tp-data-rating');
-    meta.replaceChildren(rating ? rating.cloneNode(true) : document.createTextNode('Rating unavailable'));
+    meta.replaceChildren();
+    if (rating) meta.append(rating.cloneNode(true));
     const city = document.createElement('span');
-    city.textContent = lotCity(); meta.append(city);
+    city.textContent = lotCity(); if (city.textContent) meta.append(city);
     const status = read('.tp-services-row__open-state');
     const badge = el('[data-status]');
     badge.textContent = status.toUpperCase();
     badge.className = status === 'Open' ? 'open' : '';
     const hours = read('.tp-services-row__open') || 'Hours unavailable';
-    const weekday = new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:'America/Chicago'}).format(new Date());
+    const weekday = new Intl.DateTimeFormat('en-US',{weekday:'long',timeZone:landing?.timeZone || 'America/Chicago'}).format(new Date());
     el('[data-hours]').textContent = weekday + ' · ' + hours;
     week = []; reset++;
     for (const day of ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday']) {
       week.push([day,day === weekday || (row.dataset.name.includes('24/7') && hours === 'Open 24 hours') ? hours : 'Hours unavailable']);
     }
+    if (landing?.week) week = landing.week;
     rates = {};
     discounts = {};
     row.querySelectorAll('.review-rate-row').forEach(rateRow => {
@@ -562,10 +608,38 @@
     const sceneParams = new URLSearchParams(location.search);
     const showSpacesLimit = sceneParams.has('artboard') && sceneParams.get('scene') === 'spaces';
     stock = showSpacesLimit ? 2 : Number(row.dataset.left) || 0;
-    quantity=1;
-    start.value=dateKey(new Date())+'T23:30';end.value='';syncEnd();
+    if (vehicles) {
+      const wanted = landing.cycle + ' Rate';
+      const field = landing.cycle === 'Monthly' || !rates['Daily Rate'] ? 'm' : 'd';
+      const available = vehicles.filter(v => v[field] != null);
+      const cheapest = available.sort((a,b)=>a[field]-b[field])[0];
+      const offer = vehicles.find(v=>v.k===landing.vehicle) || cheapest || vehicles[0];
+      cycle = wanted in rates ? wanted : cycle;
+      selectVehicle(vehicleName(offer));
+    }
+    quantity=Math.min(landing?.spaces || 1, Math.max(1,stock));
+    start.value=(landing?.date || dateKey(new Date()))+'T'+(landing?.time || '23:30');end.value='';syncEnd();
+    if(landing?.dateRules){
+      const rules=landing.dateRules;
+      for(let offset=0;offset<14;offset++){
+        const candidate=new Date(landing.date+'T12:00:00');candidate.setDate(candidate.getDate()+offset);
+        const key=dateKey(candidate),options=BookingUI.parkingTimeOptions(key,rules);
+        if(cycle==='Monthly Rate'?!BookingUI.parkingDisabledDate(candidate,rules,true):options.length){
+          start.value=key+'T'+(options.includes(landing.time)?landing.time:options[0] || '12:00');break;
+        }
+      }
+      end.value='';syncEnd();
+      for(let offset=0;offset<14&&!BookingUI.parkingOpenAt(end.value,start.value.slice(11),rules);offset++){
+        const checkout=new Date(end.value+'T12:00:00');checkout.setDate(checkout.getDate()+1);end.value=dateKey(checkout);
+      }
+    }
+    if (landing?.days > 1 && cycle === 'Daily Rate') {
+      const departure = new Date(start.value);
+      departure.setDate(departure.getDate() + landing.days);
+      end.value = dateKey(departure);
+    }
     el('[data-stock]').textContent=showSpacesLimit ? '2 spaces left today' : read('.tp-services-lot__avail-label');
-    el('[data-message]').textContent='';update();if(page.hidden) listOffset=list.scrollTop;page.hidden=false;document.body.classList.add('booking-active');list.scrollTop=0;focusLot(lot);dismiss.focus({preventScroll:true});
+    el('[data-message]').textContent='';update();if(page.hidden) listOffset=list.scrollTop;page.hidden=false;if (!landing) document.body.classList.add('booking-active');list.scrollTop=0;focusLot(lot);dismiss.focus({preventScroll:true});
   }
   back.onclick = () => {
     if (!paymentMain.hidden) {openVehicles();return;}
@@ -573,6 +647,7 @@
     dismiss.focus({preventScroll:true});
   };
   dismiss.onclick = () => {
+    if (landing) {landing.close();return;}
     if(history.state?.fromParking) history.back();
     else {const url = new URL(location.href); url.searchParams.delete('booking'); url.searchParams.delete('scene'); history.replaceState(null,'',url); transitionRoute()}
   };
@@ -600,6 +675,16 @@
       route();
     }
   }
+  if (landing) {
+    show(landing.row);
+    return () => {
+      for (const dialog of page.querySelectorAll('dialog[open]')) dialog.close();
+      window.unmountBookingControls(page);
+      clearTimeout(refreshTimeout);
+      refreshNotice.remove();
+      page.remove();
+    };
+  }
   for(const a of document.querySelectorAll('.tp-services-lot__actions a')){
     if(a.textContent.trim()!=='Reserve Now') continue;
     const url = new URL(location.href); url.searchParams.set('booking',a.closest('[data-services-row]').dataset.servicesRow);
@@ -608,4 +693,8 @@
   }
   window.addEventListener('popstate', transitionRoute);
   route();
-})();
+}
+
+if (document.querySelector('.tp-services-list') && !document.querySelector('[data-tl-results-section]')) {
+  mountParkingBooking(window.frameElement?.bookingContext, document.querySelector('.tp-services-list'));
+}

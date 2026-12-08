@@ -1,0 +1,296 @@
+/* Final Parking POI component. Shared by the gallery, search, map, quick
+   booking list, detail summary and reservation/receipt POI summaries. */
+body.parking-poi-surface {
+  --parking-poi-rail-width: 430px;
+  --parking-poi-mobile-width: 422px;
+}
+/* A 390px card uses 20px rail gutters, or 16px on narrow screens. */
+@media (min-width: 810px) {
+  body.parking-poi-surface .tp-truck-landing .tp-tl-res__grid {
+    --parking-list-width: var(--parking-poi-rail-width);
+  }
+  body.parking-poi-surface .tp-services-page .tp-services-map__sheet {
+    box-sizing: border-box;
+    position: fixed;
+    left: auto;
+    right: 16px;
+    bottom: 16px;
+    width: var(--parking-poi-rail-width);
+    padding-inline: 20px;
+  }
+}
+@media (min-width: 810px) and (max-width: 1199px) {
+  body.parking-poi-surface .tp-services-page[data-services-view="map"] .tp-services-results,
+  body.parking-poi-surface .tp-services-page[data-services-view="map"] .tp-services-results.is-unfiltered {
+    grid-template-columns: var(--parking-poi-rail-width) minmax(0, 1fr);
+  }
+}
+@media (max-width: 809px) {
+  body.parking-poi-surface .tp-truck-landing .tp-tl-res__list,
+  body.parking-poi-surface .tp-truck-landing .tp-tl-det {
+    width: min(100%, var(--parking-poi-mobile-width));
+    margin-inline: auto;
+  }
+  body.parking-poi-surface .tp-services-page .tp-services-map__sheet {
+    box-sizing: border-box;
+    width: min(100%, var(--parking-poi-mobile-width));
+    margin-inline: auto;
+    padding-inline: 16px;
+  }
+}
+body.parking-poi-surface .tp-services-page .tp-services-row.tp-services-lot {
+  position: relative;
+  list-style: none;
+  overflow: hidden;
+  padding: 0;
+  border: 1px solid var(--tpl-line-soft, #f0f3f4);
+  border-radius: 13px;
+  background: var(--tpl-white, #fff);
+  color: var(--tpl-ink, #011932);
+  font: 400 16px/normal var(--tpl-font-body, Poppins, sans-serif);
+  box-shadow: none;
+  transform: none;
+}
+/* The translucent ribbon needs its original pale-blue backing. */
+body.parking-poi-surface .tp-services-page .tp-services-row.tp-services-lot_paid {
+  background: #e6f3fc;
+}
+body.parking-poi-surface .tp-services-page .tp-services-row.tp-services-lot::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 0 transparent;
+}
+body.parking-poi-surface .tp-services-page .tp-services-row.tp-services-lot:hover::after {
+  box-shadow: inset 0 0 0 1.5px var(--tpl-blue, #1688ca);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__body {
+  padding: 14px 17px 16px;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__head {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 0 12px;
+  margin: 0 0 12px;
+  border-bottom: 1px solid var(--tpl-line-soft, #f0f3f4);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__poi {
+  flex: none;
+  width: 28px;
+  height: 28px;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__name,
+body.parking-poi-surface #pane-det .tp-services-lot__name {
+  display: block;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font: 600 16px/1.3 var(--tpl-font-body, Poppins, sans-serif);
+  color: var(--tpl-ink, #011932);
+  text-decoration: none;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot__name:hover,
+body.parking-poi-surface .tp-services-page .tp-services-lot__name:focus-visible {
+  color: var(--tpl-blue, #1688ca);
+  text-decoration: none;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin: 0;
+  padding: 0;
+  color: var(--tpl-ink, #011932);
+  font: 400 14px/normal var(--tpl-font-body, Poppins, sans-serif);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-row__open {
+  display: inline-block;
+  white-space: nowrap;
+  margin: 0;
+  color: var(--tpl-ink, #011932);
+  font: 400 14px/20px var(--tpl-font-body, Poppins, sans-serif);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-row__open-state {
+  font-weight: 500;
+  color: var(--tpl-go-text, #056b40);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-row__open_closed .tp-services-row__open-state {
+  color: var(--tpl-danger-text, #a3231b);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-row__open-detail {
+  color: var(--tpl-ink, #011932);
+  font-weight: 400;
+}
+body.parking-poi-surface .tp-services-lot .tp-data-rating,
+body.parking-poi-surface .lot-detail-review-head .tp-data-rating,
+body.parking-poi-surface #booking .tp-data-rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 24px;
+  color: var(--tp-data-rating-color, #eb5200);
+}
+body.parking-poi-surface .tp-services-lot .tp-data-rating__value,
+body.parking-poi-surface .lot-detail-review-head .tp-data-rating__value,
+body.parking-poi-surface #booking .tp-data-rating__value {
+  order: 1;
+  color: var(--tp-data-rating-color, #eb5200);
+  font: 500 14px/24px var(--tpl-font-body, Poppins, sans-serif);
+}
+body.parking-poi-surface :is(.tp-services-lot, #booking, .lot-detail-review-head) .tp-data-rating__mark {
+  order: 0;
+  width: 16px;
+  height: 16px;
+}
+body.parking-poi-surface :is(.tp-services-lot, #booking, .lot-detail-review-head) .tp-data-rating__mark > .tp-site-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__head:has(+ .tp-services-lot__hero) {
+  margin-bottom: 14px;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__body > .tp-services-lot__hero {
+  position: relative;
+  aspect-ratio: 16 / 6.2;
+  overflow: hidden;
+  box-sizing: border-box;
+  margin: 0 0 14px;
+  border: 1px solid var(--tpl-line-soft, #f0f3f4);
+  border-radius: 8px;
+  background: var(--tpl-surface, #f2f5f8);
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__photo {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot .tp-services-lot__photos {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot__actions,
+body.parking-poi-surface #dFoot .tp-services-lot__actions,
+body.parking-poi-surface #booking .receipt-actions {
+  margin-top: 12px;
+  gap: 8px;
+}
+body.parking-poi-surface :is(.tp-services-lot__actions, #dFoot .tp-services-lot__actions, #booking .receipt-actions) > .tp-site-button {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 38px;
+  min-height: 38px;
+  min-width: 0;
+  padding: 0 16px;
+  border-radius: 4px;
+  font: 600 14px/22px var(--tpl-font-body, Poppins, sans-serif);
+  letter-spacing: normal;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+body.parking-poi-surface .tp-services-page .tp-services-lot__actions .tp-services-lot__save,
+body.parking-poi-surface #dFoot .tp-services-lot__save,
+body.parking-poi-surface #booking .receipt-actions > .tp-site-button_icon-only {
+  flex: 0 0 38px;
+  width: 38px;
+  min-width: 38px;
+  padding: 0;
+  border: 1px solid var(--tpl-line, #e2e6e9);
+}
+body.parking-poi-surface .tp-services-lot__save > .tp-site-icon {
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+/* The same information roles in booking and order summaries; form controls
+   and the receipt's success/status heading keep their own layout. */
+body.parking-poi-surface #booking .receipt-poi { gap: 9px; }
+body.parking-poi-surface #booking .receipt-location {
+  position: relative;
+  padding: 14px 17px 16px;
+  border: 1px solid var(--tpl-line-soft, #f0f3f4);
+  border-radius: 13px;
+  background: var(--tpl-white, #fff);
+}
+body.parking-poi-surface #booking.showing-receipt .booking-payment .receipt-location {
+  padding: 14px 17px 16px;
+}
+body.parking-poi-surface #booking .receipt-location::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  pointer-events: none;
+}
+body.parking-poi-surface #booking .receipt-location:hover::after {
+  box-shadow: inset 0 0 0 1.5px var(--tpl-blue, #1688ca);
+}
+body.parking-poi-surface #booking [data-meta] > span:first-child::before { content: none; }
+body.parking-poi-surface #booking [data-meta]:empty { display: none; }
+body.parking-poi-surface .tp-services-search-page:has([data-services-map-sheet]:not([hidden])) [data-services-view-flip] {
+  visibility: hidden;
+}
+body.parking-poi-surface #booking .receipt-poi > img,
+body.parking-poi-surface #booking [data-booking-poi-icon] { width: 28px; height: 28px; }
+body.parking-poi-surface #booking .receipt-poi h3,
+body.parking-poi-surface #booking:has(.booking-step-one:not([hidden])) #booking-title {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  color: var(--tpl-ink, #011932);
+  font: 600 16px/1.3 var(--tpl-font-body, Poppins, sans-serif);
+}
+body.parking-poi-surface #booking .receipt-poi p,
+body.parking-poi-surface #booking .booking-scroll > header [data-meta] {
+  color: var(--tpl-ink, #011932);
+  font: 400 14px/normal var(--tpl-font-body, Poppins, sans-serif);
+}
+body.parking-poi-surface #booking [data-booking-poi-icon] { display: none; }
+body.parking-poi-surface #booking:has(.booking-step-one:not([hidden])) .booking-scroll > header {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: 2px 9px;
+  padding: 14px 17px 16px;
+}
+body.parking-poi-surface #booking:has(.booking-step-one:not([hidden])) #booking-title {
+  grid-column: 2;
+  margin: 0 26px 0 0;
+}
+body.parking-poi-surface #booking:has(.booking-step-one:not([hidden])) [data-booking-poi-icon] {
+  display: block;
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+}
+body.parking-poi-surface #booking:has(.booking-step-one:not([hidden])) header [data-meta] { grid-column: 2; }
+body.parking-poi-surface .tp-review-tooltip {
+  position: fixed;
+  z-index: 100000;
+  max-width: min(360px, calc(100vw - 24px));
+  padding: 8px 12px;
+  border-radius: var(--tpl-radius-sm, 4px);
+  background: var(--tpl-ink, #011932);
+  color: var(--tpl-white, #fff);
+  font: 400 12px/1.5 var(--tpl-font-body, Poppins, sans-serif);
+  box-shadow: 0 4px 12px #01193224;
+  pointer-events: none;
+  overflow-wrap: anywhere;
+}
