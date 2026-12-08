@@ -14,7 +14,7 @@
         dialog.append(host);
         const root=host.attachShadow({mode:'open'});
         root.append(document.querySelector('#parking-board-template').content.cloneNode(true));
-        board=import('./board.js?v=payment-add-first').then(({initBoard})=>initBoard(root,()=>dialog.close()));
+        board=import('./board.js?v=orders-shared-dialogs').then(({initBoard})=>initBoard(root,()=>dialog.close()));
       }
       await board;
     };

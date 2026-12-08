@@ -49,8 +49,6 @@ export function initBoard(root, closeBoard) {
   const canvasSpace=root.querySelector('#canvas-space');
   const flowPicker = root.querySelector('.flow-picker');
   const flowURL = new URL(location.href);
-  const publishedFlows = new Set(['parking', 'quick-order', 'poi-cards']);
-  if (!publishedFlows.has(flowURL.searchParams.get('flow'))) flowURL.searchParams.delete('flow');
   const isQuickOrder = flowURL.searchParams.get('flow') === 'quick-order';
   root.host.classList.toggle('quick-order', isQuickOrder);
   const isPoiCards = flowURL.searchParams.get('flow') === 'poi-cards';
@@ -223,14 +221,28 @@ export function initBoard(root, closeBoard) {
   }
   function loadPage(frame, card, fragment = false) {
     if (isOrders) {
-      const url = new URL((card.dataset.scene || card.id) + '.html', location.href);
+      const scene=card.dataset.scene||card.id;
+      const monthly=scene==='order-monthly';
+      const url = new URL((card.dataset.gallery ? 'orders-states' : monthly?'order-detail':scene) + '.html', location.href);
+      if(monthly && !card.dataset.gallery)url.searchParams.set('order','monthly');
+      if(card.dataset.gallery){
+        url.searchParams.set('page',card.dataset.gallery);
+        url.searchParams.set('device',card.dataset.device);
+      }
       url.searchParams.set('revision', String(performance.timeOrigin));
       if (frame.id !== 'live-preview') url.searchParams.set('artboard', '1');
       frame.src = url;
       return;
     }
-    if (isPoiDetail) {
-      frame.src = 'parking-poi-detail.html?artboard=1';
+    if (activeChoice.dataset.previewSrc) {
+      const url = new URL(activeChoice.dataset.previewSrc, location.href);
+      const lot = flowURL.searchParams.get('lot');
+      if (isPoiDetail && lot !== null) url.searchParams.set('lot', lot);
+      if (frame === player) {
+        url.searchParams.delete('artboard');
+        url.searchParams.set('player', '1');
+      }
+      frame.src = url;
       return;
     }
     if (isPoiCards) {
@@ -367,7 +379,7 @@ export function initBoard(root, closeBoard) {
     setMode(true);
   }
   const pageGroups = isOrders
-    ? [['Orders', [['orders','停车订单列表']]], ['订单详情', [['order-detail','订单详情与入场码']]], ['账号页 · 卡', [['account-cards','账号与支付卡管理']]]]
+    ? [['Orders', [['orders','停车订单列表']]], ['日付订单详情', [['order-detail','日付订单与入场码']]], ['月付订单详情', [['order-monthly','月付订阅与账期']]], ['账号页 · 卡', [['account-cards','账号与支付卡管理']]]]
     : isPoiDetail
     ? [['Parking POI 详情页', [['parking-poi-detail', '场地信息与在线预订']]]]
     : isPoiCards
@@ -422,7 +434,7 @@ export function initBoard(root, closeBoard) {
       const row=document.createElement('div'),label=document.createElement('h2'),pages=document.createElement('div');
       row.className='device-row';pages.className='device-pages';label.textContent=title;
       row.append(label,pages);section.append(row);
-      return {type,width,height,pages};
+      return {type,title,width,height,pages};
     });
     for(const [id,label,width,height] of items){
       if(!label){addStateGroup(id);continue}
@@ -484,6 +496,23 @@ export function initBoard(root, closeBoard) {
           }
         });
         observer.observe(card);
+      }
+    }
+    if(isOrders){
+      const layouts=[['Web',web],...devices.map(device=>[device.title,device.pages.parentElement])];
+      for(const [device,parent] of layouts){
+        if(device==='iPad' && items[0][0]!=='orders')continue;
+        const group=document.createElement('div');
+        group.className='state-board order-state-board';
+        const card=document.createElement('article');
+        card.id=items[0][0]+'-states-'+device.toLowerCase();
+        card.dataset.gallery=items[0][0];
+        card.dataset.device=device;
+        card.innerHTML='<header><h3></h3></header><div class="surface"></div>';
+        const label=name+' · '+device+' 组件状态';
+        card.querySelector('h3').textContent=label;
+        addPage(card,label,group);
+        parent.append(group);
       }
     }
   }

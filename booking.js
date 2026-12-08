@@ -222,7 +222,7 @@ function mountParkingBooking(landing, list) {
     showStep(0);
     footer.classList.add('reservation-summary');
     nextButton.firstChild.textContent='RESERVE NOW';
-    nextButton.onclick=openVehicles;
+    nextButton.onclick = openVehicles;
   }
   function openVehicles() {
     paymentMain.replaceChildren(); paymentMain.hidden=true; nextButton.hidden=false;
@@ -370,7 +370,7 @@ function mountParkingBooking(landing, list) {
     if(!order.cancelled){
       page.classList.add('receipt-booked');
       syncReceiptHeader();
-      showRoutingOffer(order);
+      if (showAppOffer) showRoutingOffer(order);
       el('.receipt-email').textContent=order.sent;
       el('.receipt-email').hidden=false;
       celebrateReceipt();
@@ -445,34 +445,8 @@ function mountParkingBooking(landing, list) {
     el('.receipt-plan').hidden=!order.monthly;
     el('[data-plan-status]').textContent=order.subscriptionStatus;
     const cancel=el('[data-cancel]'),confirm=el('.receipt-cancel');
-    confirm.dataset.refund=order.refundKind;
-    if(order.refundKind!=='full') el('[data-fee-label]').textContent='Late Cancellation Fee';
-    if(order.monthly){
-      confirm.classList.add('subscription-cancel');
-      cancel.textContent='Cancel Subscription';
-      cancel.hidden=!!order.renewalStopped;
-      el('#cancel-title').textContent='Cancel Subscription?';
-      el('[data-keep]').textContent='Keep My Subscription';
-      el('.cancel-breakdown').hidden=true;
-      el('.subscription-summary').hidden=order.subscriptionStarted;
-      el('[data-initial-label]').textContent=order.initialLabel;
-      if(order.subscriptionStarted)el('#cancel-description').textContent='You’ll keep access to your monthly parking until the end of your current billing period. After that, your subscription will not renew.';
-    }
-    function showCancelError(failed){
-      el('[data-cancel-review]').hidden=failed;
-      el('[data-cancel-error]').hidden=!failed;
-      confirm.setAttribute('aria-labelledby',failed?'cancel-failed-title':'cancel-title');
-      confirm.setAttribute('aria-describedby',failed?'cancel-failed-description':'cancel-description');
-    }
-    cancel.onclick=()=>{showCancelError(false);confirm.showModal()};
-    el('[data-keep]').onclick=()=>confirm.close();
-    el('.cancel-error-close').onclick=()=>confirm.close();
-    async function confirmCancellation(){
-      if(confirm.hasAttribute('aria-busy'))return;
-      confirm.setAttribute('aria-busy','true');
-      try{
+    bindReceiptCancellation(cancel,confirm,order,async ()=>{
         await window.parkingBookingProfile?.cancelOrder?.(order.number);
-        confirm.close();
         if(order.monthly && order.subscriptionStarted){
           order.renewalStopped=true;
           order.subscriptionStatus='Renewal canceled';
@@ -483,15 +457,7 @@ function mountParkingBooking(landing, list) {
         order.canceledAt=new Date().toLocaleString('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',year:'numeric',hour:'numeric',minute:'2-digit',timeZoneName:'short'});
         order.cancelled=true;
         renderReceipt(order);
-      }catch{
-        showCancelError(true);
-        el('[data-retry-cancel]').focus();
-      }finally{
-        confirm.removeAttribute('aria-busy');
-      }
-    }
-    confirm.addEventListener('cancel',event=>{if(confirm.hasAttribute('aria-busy'))event.preventDefault()});
-    for(const btn of confirm.querySelectorAll('[data-confirm-cancel],[data-retry-cancel]'))btn.onclick=confirmCancellation;
+    });
   }
   function showOrders() {
     receiptShell('Orders');
@@ -534,7 +500,8 @@ function mountParkingBooking(landing, list) {
     <p class="trial-plans">Prefer to pay yearly? <a href="https://truckerpath.com/pricing">See Plans</a></p>
     <small>Start with a 7-day free trial, then $29.99 per month. By continuing, you agree to the <a href="https://truckerpath.com/privacy-policy">Privacy Policy</a> and <a href="https://truckerpath.com/terms-of-service">Terms of Service</a>.</small>
     </div>`;
-  (landing ? el('.booking-scroll') : focusMap).append(promo);
+  const showAppOffer = landing?.showAppOffer !== false && !new URLSearchParams(location.search).has('returnToPoi');
+  if (showAppOffer) (landing ? el('.booking-scroll') : focusMap).append(promo);
   function showRoutingOffer(order) {
     promo.hidden=!!order.promoDismissed;
     promo.querySelector('[data-destination]').textContent=(order.city ? order.city+'. ' : '')+'Truck-safe routes around low bridges and weight limits, all the way to the gate.';
@@ -648,6 +615,15 @@ function mountParkingBooking(landing, list) {
   };
   dismiss.onclick = () => {
     if (landing) {landing.close();return;}
+    const returnQuery=new URLSearchParams(location.search).get('returnToPoi');
+    const detail=new URL('parking-poi-detail.html',location.href);
+    const source=document.referrer ? new URL(document.referrer) : null;
+    const fromDetail=source?.origin===detail.origin && source.pathname===detail.pathname;
+    if(returnQuery!==null || fromDetail){
+      detail.search=returnQuery ?? source.search;
+      location.replace(detail.href);
+      return;
+    }
     if(history.state?.fromParking) history.back();
     else {const url = new URL(location.href); url.searchParams.delete('booking'); url.searchParams.delete('scene'); history.replaceState(null,'',url); transitionRoute()}
   };

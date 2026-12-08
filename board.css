@@ -88,7 +88,11 @@ article>header{display:flex;align-items:center;justify-content:space-between;gap
 
 .luna-state-board iframe { display: block; width: 100%; height: 1450px; border: 0; border-radius: 12px; pointer-events: none; }
 
-/* Account pages have independent content heights, including each device view.
-   Do not stretch all three columns to the tallest page's subgrid rows. */
-:host(.orders) #canvas{display:flex;align-items:flex-start;gap:56px}
-:host(.orders) #canvas>section{display:flex;flex-direction:column;gap:80px}
+/* Use the same three shared device rows as the Parking results flow. */
+:host(.orders) .order-state-board{padding:28px}
+:host(.orders) .order-state-board .step-page,
+:host(.orders) .order-state-board .surface,
+:host(.orders) .order-state-board iframe{width:100%}
+:host(.orders) .order-state-board .surface{background:transparent;outline:none}
+
+:host(.orders) #viewport{overflow-anchor:none}

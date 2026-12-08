@@ -91,3 +91,46 @@ document.currentScript.insertAdjacentHTML('beforebegin', String.raw`<template id
     </div>
   </dialog>
 </template>`);
+
+// Shared by the reservation receipt and the Account order preview.
+function bindReceiptCancellation(cancel,confirm,order,onConfirm){
+  const el=selector=>confirm.querySelector(selector);
+  for(const field of confirm.querySelectorAll('[data-field]'))field.textContent=order[field.dataset.field]??'';
+    confirm.dataset.refund=order.refundKind;
+    if(order.refundKind!=='full') el('[data-fee-label]').textContent='Late Cancellation Fee';
+    if(order.monthly){
+      confirm.classList.add('subscription-cancel');
+      cancel.textContent='Cancel Subscription';
+      cancel.hidden=!!order.renewalStopped;
+      el('#cancel-title').textContent='Cancel Subscription?';
+      el('[data-keep]').textContent='Keep My Subscription';
+      el('.cancel-breakdown').hidden=true;
+      el('.subscription-summary').hidden=order.subscriptionStarted;
+      el('[data-initial-label]').textContent=order.initialLabel;
+      if(order.subscriptionStarted)el('#cancel-description').textContent='You’ll keep access to your monthly parking until the end of your current billing period. After that, your subscription will not renew.';
+    }
+    function showCancelError(failed){
+      el('[data-cancel-review]').hidden=failed;
+      el('[data-cancel-error]').hidden=!failed;
+      confirm.setAttribute('aria-labelledby',failed?'cancel-failed-title':'cancel-title');
+      confirm.setAttribute('aria-describedby',failed?'cancel-failed-description':'cancel-description');
+    }
+    cancel.onclick=()=>{showCancelError(false);confirm.showModal()};
+    el('[data-keep]').onclick=()=>confirm.close();
+    el('.cancel-error-close').onclick=()=>confirm.close();
+    async function confirmCancellation(){
+      if(confirm.hasAttribute('aria-busy'))return;
+      confirm.setAttribute('aria-busy','true');
+      try{
+        await onConfirm();
+        confirm.close();
+      }catch{
+        showCancelError(true);
+        el('[data-retry-cancel]').focus();
+      }finally{
+        confirm.removeAttribute('aria-busy');
+      }
+    }
+    confirm.addEventListener('cancel',event=>{if(confirm.hasAttribute('aria-busy'))event.preventDefault()});
+    for(const btn of confirm.querySelectorAll('[data-confirm-cancel],[data-retry-cancel]'))btn.onclick=confirmCancellation;
+}

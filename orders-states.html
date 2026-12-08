@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Orders · 状态展示</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:24px;color:#011932;background:#f8fafb;font:14px/1.5 system-ui,sans-serif}
+h1{margin:0 0 24px;font-size:24px}main{display:flex;align-items:flex-start;align-content:flex-start;flex-wrap:wrap;gap:28px}
+figure{margin:0;max-width:100%}figcaption{margin:0 0 8px;color:#44536a;font-weight:600}
+.fragment{position:relative;overflow:hidden;max-width:100%;background:white;border-radius:8px}
+iframe{position:absolute;left:0;top:0;border:0;pointer-events:none;visibility:hidden}
+@media(max-width:600px){body{padding:14px}main{gap:20px}}
+</style></head>
+<body><h1></h1><main></main>
+<script>
+const params=new URLSearchParams(location.search);
+if(params.has('artboard')){document.querySelector('h1').hidden=true;document.body.style.padding='0'}
+const groups={
+ 'orders':['Orders',[
+  ...['已预约','已入场','已完成','已退款','已取消','月付到期'].map((name,index)=>[name,'','.oa-orders-table tbody tr:nth-child('+(index+1)+')']),['空列表','state=empty','#orders-unbooked'],
+  ['分页 · 首页','samplePages=1','.oa-list-foot'],['分页 · 末页','samplePages=1','.oa-list-foot','next']
+ ]],
+ 'order-detail':['日付订单详情',[
+  ['已预约','order=book','#order-status'],['取消确认 · 全额退款','order=book','#cancel-section','cancel-order'],
+  ['临近入场 · 扣除取消费','order=book&cancelExample=late','#cancel-section','cancel-order'],
+  ['超过入场时间 · 无退款','order=book&cancelExample=past','#cancel-section','cancel-order'],
+  ['取消失败 · 可重试','order=book&cancelExample=error','#cancel-section','cancelled'],
+  ['已取消','order=canceled','#order-status'],['已退款','order=refunded','#refund-summary'],
+  ['已入场','order=checked-in','#order-status'],['已完成','order=completed','#order-status'],
+  ['停车场展开','order=book','.oa-location-card','poi'],
+  ['取消后退款','order=book','#refund-summary','cancelled'],
+  ['入场码','order=book','#gate-card'],['已取消 · 门禁失效','order=canceled','#gate-card'],
+  ['停车场收起','order=book','.oa-location-card']
+ ]],
+ 'order-monthly':['月付订单详情',[
+  ['已生效','order=monthly','#plan-details'],['取消续订确认','order=monthly','#cancel-section','cancel-order'],
+  ['已取消续订','order=monthly','#plan-details','cancelled'],['尚未开始','order=monthly-upcoming','#plan-details'],
+  ['首月按比例退款','order=monthly-upcoming','#cancel-section','cancel-order'],
+  ['取消后退款','order=monthly-upcoming','#refund-summary','cancelled'],
+  ['月付已过期','order=fail','#payment-failed'],['重试付款','order=fail','#payment-failed','retry-payment'],
+  ['续费成功','order=fail','#plan-details','renewed'],['多车订单','order=monthly','#driver-details']
+ ]],
+ 'account-cards':['账号与支付卡',[
+  ['默认卡','','.oa-payment-card:first-child'],['备用卡','','.oa-payment-card:last-child'],['添加卡','','#payment','add-card'],
+  ['卡号校验','','#payment','invalid-card'],['添加成功','','#payment-cards','added'],
+  ['更换默认卡','','#payment-cards','default-card'],['移除确认','','#payment-cards','remove-card'],
+  ['移除后','','#payment-cards','removed'],['月付异常提醒','','#payment .oa-alert'],['无已保存银行卡','state=no-cards','#payment-cards'],['正常支付方式','state=current','#payment-cards']
+ ]]
+};
+const page=Object.hasOwn(groups,params.get('page'))?params.get('page'):'order-detail';
+const sourcePage=page==='order-monthly'?'order-detail':page;
+const [title,states]=groups[page];
+const [width,height]={Web:[1920,1080],iPad:[1024,768],APP:[390,844]}[params.get('device')]||[1920,1080];
+document.querySelector('h1').textContent=title+' · 组件状态';
+async function renderSample(figure,[name,query,selector,action]){
+ const clip=figure.querySelector('.fragment');
+ const frame=document.createElement('iframe');
+ frame.title=name;frame.tabIndex=-1;frame.setAttribute('inert','');
+ frame.style.width=width+'px';frame.style.height=height+'px';
+ frame.onload=async ()=>{
+  const doc=frame.contentDocument;
+  if(!doc?.body.matches('[data-page="'+sourcePage+'"]'))return;
+  if(page==='account-cards' && !doc.querySelector('#payment-cards[data-ready]')){
+   await new Promise(resolve=>{
+    const mount=new MutationObserver(()=>{
+     if(doc.querySelector('#payment-cards[data-ready]')){mount.disconnect();resolve()}
+    });
+    mount.observe(doc.body,{subtree:true,childList:true,attributes:true,attributeFilter:['data-ready']});
+   });
+   if(frame.contentDocument!==doc)return;
+  }
+  const click=key=>doc.querySelector('[data-action="'+key+'"]:not(:disabled)')?.click();
+  const target=doc.querySelector(selector);
+  const showCardSheet = page==='account-cards' && params.get('device')==='APP'
+    && (action==='add-card' || action==='invalid-card');
+  if(showCardSheet)target.scrollIntoView({block:'start',behavior:'instant'});
+  if(action==='next')doc.querySelector('[data-step="1"]').click();
+  else if(action==='poi')target.querySelector('details').open=true;
+  else if(action==='renewed'){click('retry-payment');click('confirm-retry')}
+  else if(action==='cancelled'){click('cancel-order');doc.querySelector('[data-confirm-cancel]').click();await Promise.resolve()}
+  else if(action==='removed'){click('remove-card');click('confirm-remove')}
+  else if(action==='invalid-card'||action==='added'){
+   click('add-card');
+   const form=doc.querySelector('#booking dialog[open] form');
+   form.elements.number.value=action==='added'?'4242424242424242':'123';
+   form.elements.expiry.value='09 / 29';form.elements.cvc.value='123';
+   form.elements.street.value='39900 Balentine Dr, Newark, CA';
+   for(const [field,value] of [['state','California'],['city','Newark']]){
+    form.elements[field].add(new Option(value,value,true,true));
+   }
+   form.elements.zip.value='94560';form.requestSubmit();
+  }else if(action)click(action);
+  const component=doc.querySelector('dialog[open]')||target;
+  await doc.fonts.ready;
+  // A sheet needs the phone viewport and backdrop to show where it opens.
+  if(showCardSheet){
+   const fitSheet=()=>{
+    const scale=Math.min(1,document.querySelector('main').clientWidth/width);
+    clip.style.width=Math.ceil(width*scale)+'px';
+    clip.style.height=Math.ceil(height*scale)+'px';
+    frame.style.transformOrigin='top left';
+    frame.style.transform='scale('+scale+')';
+    frame.style.visibility='visible';
+    figure.dataset.ready='';
+   };
+   fitSheet();
+   new ResizeObserver(fitSheet).observe(document.querySelector('main'));
+   return;
+  }
+  // Keep the actual responsive component and its layout ancestors. Only its bounds are visible.
+  const style=doc.createElement('style');
+  style.textContent='html{overflow:hidden!important;scroll-behavior:auto!important}body *{visibility:hidden!important}[data-sample],[data-sample] *{visibility:visible!important}dialog::backdrop{background:transparent!important}';
+  doc.head.append(style);
+  component.dataset.sample='';
+  const bounds=component.getBoundingClientRect();
+  frame.style.height=Math.max(height,Math.ceil(bounds.height)+40)+'px';
+  const view=frame.contentWindow;
+  view.scrollTo(0,view.scrollY+component.getBoundingClientRect().top-(view.innerHeight-bounds.height)/2);
+  function fit(){
+   const rect=component.getBoundingClientRect();
+   if(!rect.width||!rect.height)return;
+   const scale=Math.min(1,document.querySelector('main').clientWidth/rect.width);
+   clip.style.width=Math.ceil(rect.width*scale)+'px';
+   clip.style.height=Math.ceil(rect.height*scale)+'px';
+   frame.style.transformOrigin='0 0';
+   frame.style.transform='scale('+scale+') translate('+(-rect.left)+'px,'+(-rect.top)+'px)';
+   frame.style.visibility='visible';
+   figure.dataset.ready='';
+  }
+  fit();
+  new ResizeObserver(fit).observe(component);
+  window.addEventListener('resize',fit);
+ };
+ const source=new URL(sourcePage+'.html?'+query,location.href);
+ source.searchParams.set('revision',params.get('revision')||String(performance.timeOrigin));
+ frame.src=source.href;
+ clip.append(frame);
+}
+states.forEach((state,index)=>{
+ const figure=document.createElement('figure'),label=document.createElement('figcaption'),clip=document.createElement('div');
+ figure.id='state-'+index;label.textContent=state[0];clip.className='fragment';
+ clip.style.width=Math.min(width,480)+'px';clip.style.height='120px';
+ figure.append(label,clip);document.querySelector('main').append(figure);
+ renderSample(figure,state);
+});
+</script></body></html>

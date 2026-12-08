@@ -1,0 +1,870 @@
+/*
+ * The signed-in account pages: /account, /account/saved, /account/qa.
+ *
+ * LAYERS (docs/design-system.md). The shared Foundation owns the tokens, the
+ * type family, the 1200px rail (.tp-site-container), Button (.tp-site-button)
+ * and form controls (.tp-site-input). This file owns only the account pages'
+ * own composition, and every selector in it sits under `.tp-account` — that
+ * class is a containment boundary, so this bundle's stylesheet (which /login
+ * and /checkout also load) cannot restyle them, and the site chrome around
+ * the page cannot be restyled by it.
+ *
+ * Colours are `--tpl-*` tokens from locations.css `:root`, loaded by
+ * resources/views/account/account-shell.blade.php. Font sizes are the
+ * approved integer-pixel roles. No `transition: all`, and no decorative
+ * motion: the only state changes here are colour swaps.
+ *
+ * Unlayered on purpose: the bundle's scoped preflight lives in `@layer base`,
+ * so anything declared here wins over it without a specificity contest.
+ *
+ * Source: the Account board of design-review/cmo-93-phase2, measured in the
+ * running preview at 1280 and 390. What deviates, and why, is recorded in
+ * docs/account-pages-fidelity.md.
+ */
+
+.tp-account {
+  /*
+   * 🔴 FIVE VALUES THE PALETTE DOES NOT HAVE YET — pending promotion.
+   *
+   * PRD §25.5b names the three gold tokens and says they must be added to the
+   * design system rather than written where they are used; the two plan-card
+   * values come from the design's membership card. Promoting a token to
+   * locations.css `:root` is a shared-palette change that needs its owner's
+   * sign-off, so until then they are declared once, here, under the names the
+   * PRD gives them — moving them later is deleting this block.
+   */
+  --tp-gold: #e0a520;
+  --tp-gold-dark: #a8760b;
+  --tp-gold-light: #fff7e6;
+  --tp-account-plan-ink: #382874;
+  --tp-account-plan-wash: #edeeff;
+
+  /* The account pages' greys and ink as the design draws them (#5f6980, #011932); the site-wide tokens are
+     #6b7280 and #0b1b33 and are left alone: this scope only covers /account/*. */
+  --border: #e2e6e9;
+  --muted-foreground: #5f6980;
+  --foreground: #011932;
+
+  min-height: 65vh;
+  /* The site header is fixed; every page under it reserves its height. */
+  padding-top: calc(var(--tp-site-announcement-height, 0px) + var(--tp-site-header-height, 72px));
+  background: var(--tpl-surface-alt);
+  color: var(--tpl-ink);
+  font-family: var(--tpl-font-body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.tp-account *,
+.tp-account *::before,
+.tp-account *::after {
+  box-sizing: border-box;
+}
+
+/* `:where()` keeps this at zero specificity: a default, which every
+   component rule below is free to override. */
+:where(.tp-account) button:not(.tp-site-button) {
+  font: inherit;
+  cursor: pointer;
+}
+
+.tp-account :is(a, button, input):focus-visible {
+  outline: 2px solid var(--tpl-blue);
+  outline-offset: 2px;
+}
+
+.tp-account .tp-account-icon {
+  display: block;
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* ── Content frame ──────────────────────────────────────────────────────────
+   The rail, the identity block and the page links are NOT drawn from this file any more:
+   the one frame for the three account pages is `layout/account-layout.tsx` (Tailwind). What
+   is left here is the wrapper (`.tp-account`), the signed-out screen's container, the white
+   content card the Account page is drawn for, and the page content styles. The old rail
+   rules (`__layout`, `__rail`, `__identity`, `__nav`, `__nav-row`) were removed on
+   2026-11-18 when the two frames were merged; nothing referenced them. */
+
+.tp-account .tp-account__container {
+  padding-top: 40px;
+  padding-bottom: 64px;
+}
+
+.tp-account .tp-account__content {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 12px;
+  background: var(--tpl-white);
+  box-shadow:
+    0 1px 3px color-mix(in srgb, var(--tpl-ink) 4%, transparent),
+    0 6px 20px color-mix(in srgb, var(--tpl-ink) 3%, transparent);
+}
+
+.tp-account .tp-account__heading {
+  margin-bottom: 24px;
+}
+
+.tp-account .tp-account__heading h1,
+.tp-account .tp-account__empty h1 {
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+
+.tp-account .tp-account__heading p {
+  margin: 8px 0 0;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+/* Signed out, or the account could not be loaded: one centred message. */
+.tp-account .tp-account__empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  min-height: 380px;
+  padding: 56px 24px;
+  text-align: center;
+}
+
+.tp-account .tp-account__empty h1 {
+  font-size: 32px;
+}
+
+.tp-account .tp-account__empty p {
+  max-width: 380px;
+  margin: 0;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tp-account .tp-account__empty a:not(.tp-site-button) {
+  color: var(--tpl-blue-strong);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+/* ── Avatar and the membership mark (PRD §25.5b) ───────────────────────── */
+
+.tp-account .tp-account-avatar {
+  position: relative;
+  display: inline-flex;
+  flex: none;
+  width: var(--tp-account-avatar-size);
+  height: var(--tp-account-avatar-size);
+  vertical-align: middle;
+  isolation: isolate;
+}
+
+.tp-account .tp-account-avatar__face {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 50%;
+}
+
+.tp-account .tp-account-avatar__face img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+}
+
+.tp-account .tp-account-avatar__face svg {
+  width: 100%;
+  height: 100%;
+  fill: currentColor;
+}
+
+/* A free account's default portrait is neutral; the brand blue is kept for
+   members, so the blue disc, the ring and the crown read together. */
+.tp-account .tp-account-avatar_free .tp-account-avatar__face {
+  color: var(--tpl-ink-faint);
+}
+
+.tp-account .tp-account-avatar_free .tp-account-avatar__person {
+  fill: var(--tpl-white);
+}
+
+.tp-account .tp-account-avatar_member .tp-account-avatar__face {
+  color: var(--tpl-blue);
+}
+
+.tp-account .tp-account-avatar_member .tp-account-avatar__person {
+  fill: var(--tpl-blue-wash);
+}
+
+/* The ring is drawn as a ring only — masked to its outer 2px, 1px clear of
+   the face — so the gap is whatever the avatar sits on. */
+.tp-account .tp-account-avatar_member::before {
+  position: absolute;
+  z-index: -1;
+  inset: -3px;
+  border-radius: 50%;
+  background: var(--tp-gold);
+  content: "";
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 1.5px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 2px), black calc(100% - 1.5px));
+}
+
+.tp-account .tp-account-avatar__badge {
+  position: absolute;
+  z-index: 1;
+  top: -8px;
+  right: -7px;
+  display: grid;
+  width: var(--tp-account-avatar-crown);
+  height: var(--tp-account-avatar-crown);
+  place-items: center;
+  color: var(--tp-gold);
+  line-height: 1;
+}
+
+.tp-account .tp-account-avatar_free .tp-account-avatar__badge {
+  color: var(--tpl-ink-faint);
+}
+
+.tp-account .tp-account-avatar__crown {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  stroke: var(--tpl-white);
+  stroke-linejoin: round;
+  stroke-width: 2;
+}
+
+/* The grey crown is a link, and a 19px target is not one: the hit area is
+   44px, the drawing stays where the member's crown sits. */
+.tp-account .tp-account-avatar__badge_link {
+  top: -14px;
+  right: calc(var(--tp-account-avatar-crown) - 45px);
+  display: block;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+}
+
+.tp-account .tp-account-avatar__badge_link .tp-account-avatar__crown {
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  width: var(--tp-account-avatar-crown);
+  height: var(--tp-account-avatar-crown);
+  pointer-events: none;
+}
+
+/* ── Sections ──────────────────────────────────────────────────────────── */
+
+.tp-account .tp-account__section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--tpl-line);
+}
+
+.tp-account .tp-account__section h2 {
+  margin: 0 0 20px;
+  color: var(--tpl-ink);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tp-account .tp-account__meta {
+  margin: 0;
+  color: var(--tpl-ink-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tp-account .tp-account__success {
+  margin: 12px 0 0;
+  color: var(--tpl-go-text);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.tp-account .tp-account__error {
+  margin: 8px 0 0;
+  color: var(--tpl-danger-text);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tp-account .tp-account__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-account .tp-account__text-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--tpl-blue-strong);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.tp-account .tp-account__inline-link {
+  color: var(--tpl-blue-strong);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tp-account .tp-account__inline-link:hover {
+  color: var(--tpl-blue);
+}
+
+/* ── Your plan ─────────────────────────────────────────────────────────── */
+
+.tp-account .tp-account__section_plan {
+  padding-top: 0;
+  padding-bottom: 4px;
+  border-bottom: 0;
+}
+
+.tp-account .tp-account__section_plan h2 {
+  margin-bottom: 0;
+}
+
+.tp-account .tp-account__promise {
+  margin: 0;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tp-account .tp-account__upgrade {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 144px;
+  align-items: center;
+  gap: 20px;
+  margin-top: 16px;
+  padding: 16px 20px;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line-soft);
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--tpl-surface) 0%,
+    var(--tpl-surface-alt) 48%,
+    color-mix(in srgb, var(--tpl-blue) 7%, var(--tpl-white)) 100%
+  );
+}
+
+.tp-account .tp-account__upgrade h3 {
+  width: fit-content;
+  margin: 0;
+  color: var(--tpl-ink);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.5;
+}
+
+/* The card's own heading treatment, as the design review asked for it. Solid
+   ink is the fallback, and what forced-colours users get. */
+@supports (background-clip: text) {
+  .tp-account .tp-account__upgrade h3 {
+    background: linear-gradient(105deg, var(--tpl-blue-strong), var(--tpl-ink) 85%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+@media (forced-colors: active) {
+  .tp-account .tp-account__upgrade h3 {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+.tp-account .tp-account__upgrade p {
+  max-width: 440px;
+  margin: 8px 0 0;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tp-account .tp-account__offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tp-account .tp-account__offer small {
+  color: var(--tpl-ink-muted);
+  font-size: 12px;
+}
+
+.tp-account .tp-account__upgrade img {
+  width: 100%;
+  height: 96px;
+  object-fit: contain;
+}
+
+.tp-account .tp-account__section_plan h2 + .tp-account__subscription {
+  margin-top: 12px;
+}
+
+.tp-account .tp-account__subscription {
+  position: relative;
+  min-height: 90px;
+  padding: 16px 144px 16px 16px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--tp-account-plan-ink) 16%, var(--tpl-white));
+  border-radius: 12px;
+  background: linear-gradient(to bottom, var(--tp-account-plan-wash), var(--tpl-white));
+  color: var(--tp-account-plan-ink);
+}
+
+.tp-account .tp-account__subscription + .tp-account__subscription {
+  margin-top: 12px;
+}
+
+.tp-account .tp-account__subscription-art {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 128px;
+  height: 70px;
+  max-width: none;
+  pointer-events: none;
+}
+
+.tp-account .tp-account__subscription-copy {
+  position: relative;
+  min-width: 0;
+}
+
+.tp-account .tp-account__subscription-copy strong {
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.tp-account .tp-account__subscription-copy p {
+  margin: 4px 0 0;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tp-account .tp-account__plan-note {
+  margin-top: 12px;
+}
+
+/* ── Your profile ──────────────────────────────────────────────────────── */
+
+.tp-account .tp-account__profile-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.tp-account .tp-account__profile-heading h2 {
+  margin: 0;
+}
+
+.tp-account .tp-account__profile-summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.tp-account .tp-account__profile-summary strong {
+  font-size: 14px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+
+.tp-account .tp-account__profile-summary .tp-account__meta {
+  margin-top: 4px;
+}
+
+.tp-account .tp-account__photo-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.tp-account .tp-account__fields {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* Start-aligned, so an error under one field does not stretch the other. */
+  align-items: start;
+  gap: 20px;
+  margin-bottom: 20px;
+}
+
+/* ── Sign-in & security ────────────────────────────────────────────────── */
+
+.tp-account .tp-account__row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 20px;
+  padding: 16px 0 24px;
+  border-bottom: 1px solid var(--tpl-line);
+}
+
+.tp-account .tp-account__section h2 + .tp-account__row {
+  padding-top: 4px;
+}
+
+.tp-account .tp-account__row:last-child,
+.tp-account .tp-account__row_phone[data-code-open="true"] {
+  border-bottom: 0;
+}
+
+.tp-account .tp-account__row > div {
+  min-width: 0;
+}
+
+/* A row with no action left gives its content the whole width. */
+.tp-account .tp-account__row > div:only-child {
+  grid-column: 1 / -1;
+}
+
+.tp-account .tp-account__row strong {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.tp-account .tp-account__row p:not([class]) {
+  margin: 6px 0 0;
+  overflow-wrap: anywhere;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.tp-account .tp-account__signin {
+  margin: 6px 0 0;
+  color: var(--tpl-ink-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.tp-account .tp-account__row-label {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  min-height: 24px;
+}
+
+.tp-account .tp-account__row-label label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tp-account .tp-account__optional {
+  color: var(--tpl-ink-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.tp-account .tp-account-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--tpl-go-wash);
+  color: var(--tpl-go-text);
+  font-size: 12px;
+  line-height: 20px;
+}
+
+.tp-account .tp-account-status .tp-account-icon {
+  width: 14px;
+  height: 14px;
+}
+
+.tp-account .tp-account-status_pending {
+  background: var(--tpl-caution-wash);
+  color: var(--tpl-caution-text);
+}
+
+.tp-account .tp-account__row-action {
+  display: flex;
+  justify-content: flex-end;
+  align-self: start;
+  min-width: 136px;
+}
+
+.tp-account .tp-account__phone-input {
+  max-width: 360px;
+  margin-top: 12px;
+}
+
+.tp-account .tp-account__phone-actions {
+  margin-top: 12px;
+}
+
+/* The code step belongs to the phone row above it: a quiet panel, in place. */
+.tp-account .tp-account__code,
+.tp-account .tp-account__reset {
+  padding: 20px;
+  border-radius: 8px;
+  background: var(--tpl-surface);
+}
+
+.tp-account .tp-account__code {
+  margin: 0 0 20px;
+}
+
+.tp-account .tp-account__code label {
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.tp-account .tp-account__code-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.tp-account .tp-account__code-input {
+  position: relative;
+  flex: 0 1 320px;
+  min-width: 0;
+}
+
+/* 38px so the field and the two compact buttons beside it share one height. */
+.tp-account .tp-account__code-input .tp-site-input {
+  height: 38px;
+  padding-right: 132px;
+  letter-spacing: 0.2em;
+}
+
+.tp-account .tp-account__resend {
+  position: absolute;
+  top: 0;
+  right: 8px;
+  display: flex;
+  align-items: center;
+  height: 38px;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--tpl-blue-strong);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.tp-account .tp-account__resend:disabled {
+  color: var(--tpl-ink-muted);
+  cursor: default;
+}
+
+/* On the grey panels a secondary button needs its own white, or it reads as
+   part of the panel. A surface treatment, not a new button. */
+.tp-account :is(.tp-account__code, .tp-account__reset) .tp-site-button_variant-secondary {
+  background: var(--tpl-white);
+}
+
+.tp-account .tp-account__reset {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  margin: 12px 0 0;
+}
+
+.tp-account .tp-account__reset > strong {
+  color: var(--tpl-ink);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.tp-account .tp-account__reset > p {
+  margin: 0 0 12px;
+  color: var(--tpl-ink-secondary);
+  font-size: 14px;
+  line-height: 21px;
+}
+
+/* ── Page foot ─────────────────────────────────────────────────────────── */
+
+.tp-account .tp-account__support {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 24px;
+}
+
+/* The address next to `Email support`: selectable text, not part of the link. */
+.tp-account .tp-account__support-address {
+  user-select: text;
+}
+
+/* Phones only: `Log out` leaves the rail and closes the Account page. */
+.tp-account .tp-account__mobile-logout {
+  display: none;
+}
+
+/* ── Phone (< 810px, the site's Phone breakpoint) ──────────────────────── */
+
+@media (max-width: 809px) {
+  .tp-account .tp-account__container {
+    padding-top: 24px;
+    padding-bottom: 48px;
+  }
+
+  .tp-account .tp-account__content {
+    padding: 20px 16px;
+  }
+
+  .tp-account .tp-account__heading h1 {
+    font-size: 24px;
+  }
+
+  .tp-account .tp-account__empty {
+    min-height: 340px;
+    padding: 40px 0;
+  }
+
+  .tp-account .tp-account__empty h1 {
+    font-size: 28px;
+  }
+
+  /* The upgrade card is copy and a button; the button fills the card and the
+     small line sits under it. */
+  .tp-account .tp-account__upgrade {
+    grid-template-columns: 1fr;
+    gap: 8px;
+    padding: 16px;
+  }
+
+  .tp-account .tp-account__upgrade img {
+    display: none;
+  }
+
+  .tp-account .tp-account__offer {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .tp-account .tp-account__fields {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .tp-account .tp-account__photo-row > .tp-account__meta {
+    flex-basis: 100%;
+  }
+
+  /* `Edit profile` leaves the heading row and closes the section, full width. */
+  .tp-account .tp-account__profile {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .tp-account .tp-account__profile > .tp-account__profile-heading {
+    display: contents;
+  }
+
+  .tp-account .tp-account__profile > .tp-account__profile-heading > h2 {
+    margin-bottom: 16px;
+  }
+
+  .tp-account .tp-account__profile > .tp-account__profile-heading > .tp-site-button {
+    order: 3;
+    margin-top: 16px;
+  }
+
+  .tp-account .tp-account__row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .tp-account .tp-account__row-action {
+    justify-content: flex-start;
+    min-width: 0;
+  }
+
+  .tp-account .tp-account__phone-input {
+    max-width: none;
+  }
+
+  /* The code field takes the row; Verify and Cancel share the next one. */
+  .tp-account .tp-account__code {
+    padding: 16px;
+  }
+
+  .tp-account .tp-account__code-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 8px;
+  }
+
+  .tp-account .tp-account__code-input {
+    grid-column: 1 / -1;
+  }
+
+  .tp-account .tp-account__code-input .tp-site-input,
+  .tp-account .tp-account__resend {
+    height: 44px;
+  }
+
+  .tp-account .tp-account__reset {
+    align-items: stretch;
+  }
+
+  /* The page's single actions fill the row. */
+  .tp-account .tp-account__offer > .tp-site-button,
+  .tp-account .tp-account__profile-heading > .tp-site-button,
+  .tp-account .tp-account__row-action > .tp-site-button,
+  .tp-account .tp-account__code-controls > .tp-site-button,
+  .tp-account .tp-account__reset > .tp-site-button,
+  .tp-account .tp-account__empty > .tp-site-button {
+    width: 100%;
+  }
+
+  .tp-account .tp-account__mobile-logout {
+    display: inline-flex;
+    width: 100%;
+    margin-top: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .tp-account .tp-account__subscription {
+    padding-right: 80px;
+  }
+}
+
+/* QA #33: the phone's fixed `See plans` strip (components/plans-strip.tsx) covers the foot of the screen, so the page —
+   site footer included, which is outside this app — ends above it. Phone only: the strip is hidden from 810px. */
+@media (max-width: 809px) {
+  body.tp-account-has-strip {
+    padding-bottom: 80px;
+  }
+}

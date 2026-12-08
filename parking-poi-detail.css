@@ -1,0 +1,251 @@
+/* Parking extends the live provider layout; booking controls remain shared with the drawer. */
+html { scroll-behavior: smooth; scroll-padding-top: 140px; }
+body.poi-detail-preview { margin: 0; color: var(--tpl-ink); background: var(--tpl-surface); font-family: var(--tpl-font-body); }
+.poi-detail-preview * { box-sizing: border-box; }
+.poi-detail-preview [hidden] { display: none !important; }
+.poi-detail-preview .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+.poi-detail-preview button, .poi-detail-preview input, .poi-detail-preview select, .poi-detail-preview textarea { font: inherit; }
+.poi-detail-preview button { cursor: pointer; }
+.poi-detail-preview button:disabled { cursor: default; opacity: .5; }
+.poi-detail-preview svg:not(.tp-site-icon, :where(#booking svg)) { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.poi-detail-preview :focus-visible { outline: 2px solid var(--tpl-blue); outline-offset: 3px; }
+.poi-detail-preview ::selection { color: var(--tpl-ink); background: #cdeaff; }
+.poi-detail-preview input, .poi-detail-preview textarea { caret-color: var(--tpl-blue-strong); }
+.poi-preview-bar { position: relative; z-index: 1200; min-height: 50px; display: flex; align-items: center; gap: 18px; padding: 7px 24px; background: white; border-bottom: 1px solid #dce2e7; font: 12px/1.4 system-ui, sans-serif; }
+.poi-fixture-note { margin-left: auto; color: var(--tpl-ink-secondary); }
+.poi-preview-settings { position: relative; }
+.poi-preview-settings summary { cursor: pointer; white-space: nowrap; color: var(--tpl-link); padding: 8px 0; }
+.poi-preview-settings form { position: absolute; top: 100%; right: 0; width: 280px; padding: 18px; background: white; border: 1px solid #dce2e7; border-radius: 12px; box-shadow: 0 8px 24px #0119321a; display: grid; gap: 14px; }
+.poi-preview-settings label { display: grid; gap: 5px; }
+.poi-preview-settings label:has(input) { display: flex; align-items: center; }
+.poi-preview-settings select { width: 100%; padding: 8px; border: 1px solid var(--tpl-line-strong); border-radius: 6px; background: white; }
+.poi-detail-preview .tp-site-header { position: relative; top: 0; }
+body.poi-detail-preview #tp-main.poi-page { background: var(--tpl-surface); padding-bottom: 40px; }
+.poi-page > .tp-site-container { max-width: 1280px; padding-inline: 40px; margin: 0 auto; }
+.poi-page .tp-services-provider__crumbs-band { max-width: none; margin: 0 0 28px; padding: 0; background: white; border: 0; }
+.poi-page .tp-services-provider__crumbs-band > nav { padding-block: 16px; }
+.poi-page .tp-services-provider__layout { grid-template-columns: minmax(0, 1fr) 430px; gap: 16px; }
+.poi-page .tp-services-provider__main { display: flex; flex-direction: column; gap: inherit; }
+.poi-rating-summary { color: var(--tpl-ink); font: 400 14px/24px var(--tpl-font-body); }
+.poi-rating-summary a { color: inherit; text-decoration: none; }
+.poi-link:not(.tp-site-button_component) { border: 0; background: transparent; padding: 0; color: var(--tpl-link); font-size: var(--tp-type-caption-size); text-decoration: underline; text-underline-offset: 3px; }
+.poi-open { color: #087648; }
+.poi-muted { font-size: 12px; line-height: 1.65; color: var(--tpl-ink-muted); }
+.poi-map { height: 240px; border-radius: 8px; background: #e8edf1; position: relative; z-index: 0; }
+
+.poi-map .leaflet-container { font-family: inherit; }
+.poi-section-head { display: flex; align-items: start; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+.poi-section-head h2 { margin: 6px 0 0 !important; }
+.poi-page textarea, .poi-dialog input { width: 100%; border: 1px solid var(--tpl-line-strong); border-radius: 6px; padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.poi-form-actions { display: flex; gap: 8px; justify-content: flex-end; }
+.poi-question-item { border-top: 1px solid var(--tpl-line); padding: 18px 0 4px; }
+.poi-question-item p { font-size: 13px; }
+.poi-nearby-item { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; text-decoration: none; color: var(--tpl-ink); font-size: 14px; }
+.poi-nearby-item:not(:last-child) { border-bottom: 1px solid #edf0f3; }
+.poi-nearby-item:last-child { padding-bottom: 0; }
+.poi-page .tp-services-provider__section.poi-reservable-nearby { padding-inline: var(--nearby-inset, 24px); padding-bottom: var(--nearby-inset, 24px); }
+@media (max-width: 768px) { .poi-reservable-nearby { --nearby-inset: 16px; } }
+a.poi-nearby-item:hover strong { text-decoration: underline; text-underline-offset: 4px; }
+.poi-nearby-item small { display: block; color: var(--tpl-ink-muted); margin-top: 5px; font-size: 12px; }
+.poi-nearby-item > span:last-child { white-space: nowrap; color: var(--tpl-ink-muted); font-size: 12px; }
+.poi-side-column { display: grid; align-content: start; gap: 16px; min-width: 0; width: 100%; }
+.poi-side-column .tpl-detail-ad { width: 100%; max-width: none; }
+.poi-page .poi-reservation {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 280px;
+  --poi-reservation-max-height: calc(100dvh - var(--poi-rail-top, 24px) - 16px);
+  max-height: var(--poi-reservation-max-height);
+  min-width: 0;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid var(--tpl-line-soft);
+  border-radius: 13px;
+  background: #e6f3fc;
+}
+.poi-page .poi-reservation:has(.booking-payment:not([hidden]) .add-card) { height: var(--poi-reservation-max-height); }
+.poi-reservation .tp-services-lot__ribbon {
+  flex: none;
+  padding-block: 10px 18px;
+  border-radius: 12px 12px 0 0;
+  background: linear-gradient(115deg, rgb(255 255 255 / 66%), rgb(209 234 253 / 78%) 40%, rgb(238 247 255 / 78%) 72%, rgb(255 255 255 / 60%));
+  box-shadow: inset 0 0 0 1.5px rgb(255 255 255 / 95%), inset 0 1px 0 white;
+  color: var(--tpl-blue-strong);
+  line-height: 18px;
+}
+.poi-reservation .review-live { font-size: 12px; }
+.poi-reservation #poi-booking-host {
+  flex: 1 1 auto;
+  position: relative;
+  display: flex;
+  min-height: 0;
+  margin-top: -8px;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 12px 12px 0 0;
+  background: white;
+}
+.poi-reservation:has(.booking-step-one[hidden]) > .tp-services-lot__ribbon { display: none; }
+.poi-reservation:has(.booking-step-one[hidden]) #poi-booking-host { margin-top: 0; }
+.poi-reservation #booking { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; }
+.poi-reservation #booking .booking-scroll { flex: 1 1 auto; }
+.poi-reservation #booking:has(.booking-step-one:not([hidden])) .booking-scroll > header { display: none; }
+.poi-reservation #booking .booking-step-one > .line { flex-wrap: wrap; }
+.poi-site-footer { padding: 40px max(24px, calc((100vw - 1200px)/2)); background: white; font-size: 12px; color: var(--tpl-ink-muted); }
+.poi-site-footer img { width: 190px; }
+.poi-site-footer nav { display: flex; flex-wrap: wrap; gap: 12px 24px; padding: 12px 0 28px; }
+.poi-site-footer a { color: var(--tpl-blue-strong); text-decoration: none; }
+.poi-site-footer a:hover { text-decoration: underline; }
+.poi-mobile-book { display: none; }
+.poi-dialog { color: var(--tpl-ink); border: 0; border-radius: 16px; padding: 32px; max-width: min(480px, calc(100vw - 32px)); box-shadow: 0 12px 48px #01193233; }
+.poi-dialog::backdrop { background: #01193266; }
+.poi-dialog h2 { font-size: 23px; line-height: 1.4; margin: 8px 24px 16px 0; }
+.poi-dialog p { font-size: 14px; line-height: 1.7; }
+.poi-dialog > .poi-button { width: 100%; min-height: 46px; margin-top: 16px; }
+.poi-dialog-close { position: absolute; right: 14px; top: 10px; }
+.poi-photo-dialog { max-width: min(900px,calc(100vw - 32px)); }
+.poi-photo-dialog > img { max-width: 100%; max-height: 70dvh; object-fit: contain; }
+.poi-toast { position: fixed; z-index: 3000; bottom: 24px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 32px); width: max-content; background: #103c5b; color: white; border-radius: 8px; padding: 12px 20px; font-size: 13px; box-shadow: 0 6px 20px #01193220; }
+.poi-detail-preview .tp-site-menu__panel { z-index: 1400; }
+.poi-detail-preview:is([data-artboard], [data-board-player]) .poi-preview-bar { display: none; }
+@media (max-width: 1100px) {
+  .poi-page .tp-services-provider__intro { display: block; }
+  .poi-page .tp-services-provider__intro > .poi-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    margin: 16px 0 0;
+  }
+  .poi-page .poi-actions > button { width: 100%; justify-content: center; }
+
+  .poi-page > .tp-site-container { padding-inline: 24px; }
+  .poi-fixture-note { display: none; }
+  .poi-preview-settings { margin-left: auto; }
+}
+@media (max-width: 768px) {
+  html { scroll-padding-top: 24px; }
+  .poi-preview-bar { padding: 6px 12px; gap: 8px; }
+  .poi-preview-bar .review-views :is(span,a) { font-size: 11px; padding: 5px 7px; }
+  .poi-page > .tp-site-container { padding-inline: 16px; }
+  .poi-page .tp-services-provider__crumbs-band > nav { padding-block: 12px; }
+  .poi-page .tp-services-provider__crumbs-band { margin-bottom: 16px; }
+  .poi-page .tp-services-provider__layout { display: flex; flex-direction: column; }
+  .poi-page .tp-services-provider__main, .poi-page .poi-reservation { width: 100%; }
+  .tp-site-chrome .poi-page .poi-reservation { display: none; }
+  
+  
+  .poi-map { height: 210px; }
+  .poi-section-head { flex-wrap: wrap; }
+  .poi-site-footer { padding-bottom: 120px; }
+  .poi-mobile-book { position: fixed; display: flex; z-index: 1100; bottom: 0; left: 0; right: 0; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px max(12px,env(safe-area-inset-bottom)); background: white; border-top: 1px solid #dce2e7; }
+  .poi-mobile-book .poi-button { width: 100%; min-height: 44px; }
+  .poi-toast { bottom: 100px; }
+  .poi-dialog { padding: 24px; }
+  .poi-dialog h2 { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Shared provider photo strip; a free listing never reserves a top banner. */
+.poi-page .tp-services-provider__banner[hidden] { display: none; }
+.poi-page .tp-services-provider__photo > button { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: transparent; }
+.poi-page .tp-services-provider__photo > button:focus-visible { outline-offset: -3px; }
+
+.poi-photo-navigation { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 14px; }
+.poi-route { width: auto; }
+@media(max-width:768px) {
+  .poi-detail-preview .tp-site-footer { padding-bottom: 120px; }
+}
+
+.poi-page .tp-services-provider__actions .tp-services-provider__share { text-transform: none; }
+.poi-rating-summary { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+.poi-page .poi-amenity-glyph { display: grid; position: relative; place-items: center; }
+.poi-detail-preview svg.poi-amenity-icon { width: 36px; height: 36px; flex: none; stroke: none; color: var(--tpl-ink); }
+.poi-detail-preview svg.poi-amenity-icon[stroke] { fill: none; stroke: currentColor; stroke-width: 1; }
+.poi-amenity-count { position: absolute; top: 0; left: calc(100% + 3px); color: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; }
+
+.tp-services-provider__cap_off .poi-amenity-icon { filter: grayscale(1); }
+
+
+
+
+
+
+
+@media(max-width:768px) {
+  
+  
+  
+  
+  .poi-rating-summary { flex-wrap: wrap; }
+}
+
+/* The same metadata type and rating-mark used by the Parking POI cards. */
+.poi-page .tp-services-provider__intro > .poi-intro-identity { grid-column: 1; grid-row: 1; align-self: start; min-width: 0; }
+.poi-page .tp-services-provider__intro > .poi-actions { align-self: start; }
+.poi-page .poi-intro-identity > .poi-rating-summary { margin: 0 0 6px; gap: 6px; color: var(--tpl-ink); font: 400 14px/24px var(--tpl-font-body); }
+.poi-rating-summary .tp-data-rating { display: inline-flex; align-items: center; gap: 5px; font: 500 14px/24px var(--tpl-font-body); color: var(--tp-data-rating-color, #eb5200); }
+.poi-rating-summary .tp-data-rating__value { order: 1; font: 500 14px/24px var(--tpl-font-body); color: var(--tp-data-rating-color, #eb5200); }
+.poi-rating-summary .poi-rating-count { order: 2; color: var(--tpl-ink-secondary); font-weight: 400; }
+.poi-rating-summary .tp-data-rating__mark { order: 0; width: 16px; height: 16px; }
+.poi-rating-summary .tp-data-rating__mark > .tp-site-icon { display: block; width: 16px; height: 16px; }
+.poi-title-address, .poi-lot-facts { color: var(--tpl-ink-secondary); font: 400 14px/24px var(--tpl-font-body); }
+.poi-title-address { margin: 6px 0 0; }
+.poi-lot-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 2px; }
+.poi-lot-facts .tp-services-row__open { margin: 0; color: inherit; font: inherit; white-space: nowrap; }
+.poi-lot-facts .tp-services-row__open :is(.tp-services-row__open-state, .tp-services-row__open-detail) { color: inherit; font: inherit; }
+.poi-lot-facts .tp-services-row__open_open .tp-services-row__open-state { color: var(--tpl-go-text, #056b40); }
+.poi-address-head { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 12px; margin-bottom: 16px; }
+.poi-address-head h2 { margin: 0 !important; }
+.poi-address-actions .poi-route { white-space: nowrap; }
+.poi-page .poi-address-list { margin-top: 20px; padding: 0; border-radius: 0; background: transparent; }
+.poi-page .tpl-slot-copy { display: inline-flex; align-items: center; text-decoration: none; font-family: inherit; font-size: 12px; font-weight: 600; line-height: 24px; }
+.poi-map .parking-map-controls > button { display: none; }
+.poi-map .parking-map-controls svg { stroke-width: 2; }
+.poi-page .poi-photo-strip { display: flex; flex-wrap: nowrap; gap: 6px; margin: 0; padding: 0; overflow-x: auto; overflow-y: hidden; list-style: none; }
+.poi-page .poi-photo-strip .tp-services-provider__photo { display: block; flex: 0 0 125px; width: 125px; height: 96px; margin: 0; border-radius: 8px; }
+.poi-page .poi-photo-strip .tp-services-provider__photo img { display: block; width: 125px; height: 96px; object-fit: cover; }
+@media (max-width: 480px) {
+  .poi-address-actions .poi-route { padding-inline: 10px; gap: 6px; font-size: 12px; }
+  .poi-address-actions .poi-route .tp-site-icon { width: 16px; height: 16px; }
+}
+
+.poi-preview-settings form { max-height: min(75dvh, 580px); overflow: auto; }
+.poi-map-fallback { padding: 16px 0; }
+.poi-map-fallback p { margin: 0 0 8px; }
+#poi-entry { white-space: pre-line; }
+.poi-question-item summary, #poi-more-questions > summary { cursor: pointer; }
+.poi-question-item summary .poi-muted { display: block; margin: 4px 0 0 17px; }
+#poi-more-questions { margin-top: 12px; }
+.poi-answer-item { padding: 12px 0; border-top: 1px solid var(--tpl-line); }
+.poi-answer-item small { margin-inline-end: 8px; }
+#poi-answer-choices { border: 0; margin: 8px 0; padding: 0; }
+#poi-answer-choices label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
+#poi-answer-context { font-weight: 600; }
+#poi-qa-status:empty { display: none; }
+#poi-review-pages { flex-wrap: wrap; margin: 16px 0; }
+.poi-page .tpl-slot-foot { margin-top: 16px; }
+.poi-page #poi-stay-rows dd { margin: 0; }
+.poi-page .tpl-slot-typelinks { margin-top: 12px; }
+
+#poi-reviews .tpl-slot-reviews__head:has(#poi-review-distribution[hidden]) { grid-template-columns: minmax(0, 1fr); }
+
+.poi-page #poi-stay-rows .tpl-slot-row:last-child { padding-bottom: 0; }
+.poi-page .poi-live-parking { margin: 0; padding-top: 16px; gap: 8px 16px; }
+.poi-page .poi-live-parking p { margin: 0; }
+.poi-page :is(.poi-brand-link, .tpl-qa__action, .tpl-qa__more-summary) { color: var(--tpl-link); }
+.poi-page .tp-services-provider__section.tp-services-provider__section_address {
+  --address-inset: 24px;
+  padding-inline: var(--address-inset);
+  padding-bottom: var(--address-inset);
+}
+.poi-page .poi-address-actions { margin: 0; padding: var(--address-inset) 0 0; }
+@media (max-width: 768px) {
+  .poi-page .tp-services-provider__section.tp-services-provider__section_address { --address-inset: 16px; }
+}
+.poi-page .poi-address-list { border-bottom: 1px solid var(--tpl-line-soft); }
+.poi-page .poi-address-actions .poi-brand-link, .poi-page .poi-live-parking .tp-site-link { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 500; }
+.poi-page :is(.poi-brand-link, .tpl-qa__action, .tpl-qa__more-summary):is(:hover, :focus-visible),
+.poi-preview-settings summary:is(:hover, :focus-visible) { color: var(--tpl-blue-strong); }
+.poi-live-arrow { width: 16px; height: 16px; background: currentColor; mask: url("poi-assets/arrow-right-blue.svg") center / contain no-repeat; }
