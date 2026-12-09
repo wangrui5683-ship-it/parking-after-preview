@@ -57,7 +57,8 @@ export function initBoard(root, closeBoard) {
   root.host.classList.toggle('poi-detail', isPoiDetail);
   const isOrders = flowURL.searchParams.get('flow') === 'orders';
   root.host.classList.toggle('orders', isOrders);
-  const currentFlow = isOrders ? 'orders' : isPoiDetail ? 'poi-detail' : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
+  const photoStudy=flowURL.searchParams.get('flow')==='poi-photo-study';
+  const currentFlow = photoStudy?'poi-photo-study':isOrders ? 'orders' : isPoiDetail ? 'poi-detail' : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
   const choices = [...flowPicker.querySelectorAll('a')];
   const activeChoice = choices.find(link => link.dataset.flow === currentFlow);
   activeChoice.setAttribute('aria-current','page');
@@ -65,6 +66,7 @@ export function initBoard(root, closeBoard) {
   trigger.querySelector('span').textContent = activeChoice.textContent;
   trigger.setAttribute('aria-label','切换画板，当前为'+activeChoice.textContent);
   if (isOrders) root.querySelector('.bar h1').textContent = 'Orders · 订单详情 · 账号页·卡';
+  if(photoStudy)root.querySelector('.bar h1').textContent='Parking POI · 桌面图片方案';
   if (isPoiDetail) root.querySelector('.bar h1').textContent = 'Parking POI 详情页';
   if (isPoiCards) root.querySelector('.bar h1').textContent = 'POI卡片调整';
   flowPicker.addEventListener('keydown',event => {
@@ -106,7 +108,7 @@ export function initBoard(root, closeBoard) {
   previewTab.onclick=()=>{
     if(playing)return;
     if(player.hasAttribute('src') || player.hasAttribute('srcdoc'))setMode(true);
-    else if (isQuickOrder || isPoiDetail || isOrders) play(selected);
+    else if (photoStudy || isQuickOrder || isPoiDetail || isOrders) play(selected);
     else closeBoard();
   };
   boardTab.onclick=()=>{if(playing)setMode(false)};
@@ -220,6 +222,12 @@ export function initBoard(root, closeBoard) {
     return url;
   }
   function loadPage(frame, card, fragment = false) {
+    if(photoStudy){
+      const url=new URL(card.id+'.html',location.href);
+      url.searchParams.set(frame===player?'player':'artboard','1');
+      if(flowURL.searchParams.has('lot'))url.searchParams.set('lot',flowURL.searchParams.get('lot'));
+      frame.src=url;return;
+    }
     if (isOrders) {
       const scene=card.dataset.scene||card.id;
       const monthly=scene==='order-monthly';
@@ -237,6 +245,7 @@ export function initBoard(root, closeBoard) {
     if (activeChoice.dataset.previewSrc) {
       const url = new URL(activeChoice.dataset.previewSrc, location.href);
       const lot = flowURL.searchParams.get('lot');
+      if (isPoiDetail && (card.dataset.scene || card.id) === 'poi-detail-nonreservable') url.searchParams.set('reservable','0');
       if (isPoiDetail && lot !== null) url.searchParams.set('lot', lot);
       if (frame === player) {
         url.searchParams.delete('artboard');
@@ -246,7 +255,8 @@ export function initBoard(root, closeBoard) {
       return;
     }
     if (isPoiCards) {
-      frame.src = card.id === 'poi-types' ? 'poi-card-types.html' : 'poi-card-states.html';
+      const page = card.id === 'poi-types' ? 'poi-card-types.html' : 'poi-card-states.html?v=photo-labels';
+      frame.src = page + (frame === player && card.id === 'poi-states' && flowURL.hash === '#paid-parking-gallery' ? flowURL.hash : '');
       return;
     }
     if (isQuickOrder) {
@@ -283,7 +293,7 @@ export function initBoard(root, closeBoard) {
         doc.fonts.ready.then(measure);
         measure();
       });
-    } else if (isPoiDetail) {
+    } else if (isPoiDetail || photoStudy) {
       frame.addEventListener('load', () => {
         const doc = frame.contentDocument;
         const measure = () => card.style.setProperty('--device-height', Math.ceil(doc.documentElement.scrollHeight) + 'px');
@@ -378,10 +388,17 @@ export function initBoard(root, closeBoard) {
     loadPage(player, card);
     setMode(true);
   }
-  const pageGroups = isOrders
+  const pageGroups = photoStudy
+    ? [
+      ['方案 1',[['parking-poi-option-1','POI 信息内横向图库']]],
+      ['方案 2',[['parking-poi-option-2','预约卡片内图库']]],
+      ['方案 3',[['parking-poi-option-4','POI 卡片上方拼图']]],
+      ['不可预订 Parking',[['parking-poi-nonreservable','场地信息与实时停车']]]
+    ]
+    : isOrders
     ? [['Orders', [['orders','停车订单列表']]], ['日付订单详情', [['order-detail','日付订单与入场码']]], ['月付订单详情', [['order-monthly','月付订阅与账期']]], ['账号页 · 卡', [['account-cards','账号与支付卡管理']]]]
     : isPoiDetail
-    ? [['Parking POI 详情页', [['parking-poi-detail', '场地信息与在线预订']]]]
+    ? [['Parking POI 详情页', [['parking-poi-detail', '可预订 Parking'], ['poi-detail-nonreservable', '不可预订 Parking']]]]
     : isPoiCards
     ? [['全类型', [['poi-types', '相同结构合并 · 19 类 / 10 张代表卡片']]], ['全状态', [['poi-states', '条件分支']]]]
     : isQuickOrder ? [
@@ -399,7 +416,7 @@ export function initBoard(root, closeBoard) {
   for(const [index,[name,items]] of pageGroups.entries()){
     const section=document.createElement('section'), heading=document.createElement('h2');
     if (isOrders) section.style.setProperty('--page-width', '1920px');
-    if (isPoiDetail) section.style.setProperty('--page-width', '1440px');
+    if (isPoiDetail || photoStudy) section.style.setProperty('--page-width', '1440px');
     if (isQuickOrder && items[0][0] === 'reserve-landing') {
       section.style.setProperty('--page-width', '1920px');
     }
@@ -430,7 +447,7 @@ export function initBoard(root, closeBoard) {
       addPlay(card,label);
       parent.append(card);observer.observe(card);
     }
-    const devices=(isPoiCards ? [] : [['tablet','iPad',1024,768],['phone','APP',390,844]]).map(([type,title,width,height])=>{
+    const devices=(isPoiCards || photoStudy ? [] : [['tablet','iPad',1024,768],['phone','APP',390,844]]).map(([type,title,width,height])=>{
       const row=document.createElement('div'),label=document.createElement('h2'),pages=document.createElement('div');
       row.className='device-row';pages.className='device-pages';label.textContent=title;
       row.append(label,pages);section.append(row);
@@ -547,4 +564,5 @@ export function initBoard(root, closeBoard) {
   new ResizeObserver(sizeScrollArea).observe(canvas);
   zoom(Math.min(.48,(viewport.clientWidth-52)/canvas.firstElementChild.offsetWidth,(viewport.clientHeight-170)/1400));
   viewport.scrollTo(0,0);
+  if(isPoiCards && flowURL.hash === '#paid-parking-gallery')play(root.querySelector('#poi-states'));
 }

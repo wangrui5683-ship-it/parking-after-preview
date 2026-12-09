@@ -1,0 +1,96 @@
+#poi-photos{display:none!important}
+.study-gallery{position:relative;min-width:0}
+.study-stage{position:relative;border-radius:12px;overflow:hidden}
+.study-track{display:flex;gap:12px;scrollbar-width:none}
+.study-image{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e0e6ea}
+.study-arrow{position:absolute;top:50%;transform:translateY(-50%);width:34px;height:34px;border:0;border-radius:50%;background:#011932ab;color:#fff;display:grid;place-content:center;padding:0;cursor:pointer}
+.study-arrow .tp-site-icon{width:20px;height:20px;fill:currentColor}
+.study-arrow.prev{left:10px}.study-arrow.next{right:10px}.study-arrow:disabled{opacity:.35;cursor:default}
+.study-count,.study-credit{font:500 12px/1.4 var(--tpl-font-body)}
+.study-count{position:absolute;bottom:12px;right:12px;color:white;background:#011932be;border-radius:16px;padding:4px 10px}
+.study-credit{display:block;margin:6px 0 0;color:var(--tpl-ink-muted)}.study-credit[hidden]{display:none}
+[data-photo-study="1"] .study-gallery{grid-column:1/-1;margin-top:16px;width:100%}
+[data-photo-study="1"] .study-track{overflow-x:auto;scroll-snap-type:x proximity}
+[data-photo-study="1"] .study-image{flex:0 0 calc((100% - 24px)/2.5);min-width:0;width:calc((100% - 24px)/2.5);border-radius:8px;scroll-snap-align:start}
+[data-photo-study="2"] #poi-reservation {background:white}
+[data-photo-study="2"] #poi-booking-host {margin-top:0}
+[data-photo-study="2"] .study-pricing-header .line {width:100%;flex-wrap:wrap}
+[data-photo-study="2"] #booking .booking-step-one > section:first-child,
+[data-photo-study="2"] #booking:has(.booking-step-one[hidden]) .study-pricing-header,
+#poi-reservation[data-overview="false"] > :is(.study-gallery,.study-reserve) {display:none}
+#poi-reservation[data-overview="true"] {max-height:none;min-height:0;padding:16px;gap:16px}
+#poi-reservation[data-overview="true"] #poi-booking-host {border-radius:0}
+#poi-reservation[data-overview="true"] #booking .booking-step-one {padding:0}
+#poi-reservation[data-overview="true"] #booking :is(.study-pricing-header,footer),
+#poi-reservation[data-overview="true"] #booking .booking-step-one > :not([data-control="rates"]) {display:none}
+.study-reserve {width:100%}
+.study-hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);align-items:start;gap:20px 32px;margin-bottom:24px;padding:20px;border-radius:14px;background:white}
+.study-hero .study-gallery{min-width:0}
+.study-hero .tp-services-provider__intro{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:0 24px;box-shadow:none;border:0;border-radius:0;padding:0 20px 20px;margin:0 -20px;border-bottom:1px solid var(--tpl-line,#e2e6e9)}
+.study-hero .poi-actions{grid-column:2;grid-row:1;justify-self:end;margin:0}
+.study-hero .poi-lot-facts{grid-column:1;grid-row:2}
+.study-hero #poi-reservation{max-height:none;border:0;border-radius:0;background:transparent;box-shadow:none}
+.study-thumbs{display:flex;gap:10px;margin-top:12px}
+.study-thumb{border:2px solid transparent;background:white;border-radius:8px;padding:2px;width:23%;cursor:pointer}
+.study-thumb img{border-radius:4px}.study-thumb[aria-pressed="true"]{border-color:var(--tpl-blue,#1688ca)}
+
+.study-hero #poi-reservation #poi-booking-host{margin-top:0;border-radius:0}
+.study-hero #booking .booking-step-one > section:first-child{display:none}
+.study-hero #poi-reservation #booking :is(.booking-step-one,footer){padding-inline:0}
+
+.study-hero #poi-reservation #booking .booking-step-one{padding-top:0}
+
+[data-photo-study="4"] .study-gallery {
+  display:grid;
+  grid-template-columns:2fr 1fr;
+  grid-template-rows:repeat(2,minmax(0,1fr));
+  aspect-ratio:2 / 1;
+  gap:6px;
+  overflow:hidden;
+  border-radius:14px;
+}
+[data-photo-study="4"] .study-image {height:100%;min-height:0;min-width:0}
+[data-photo-study="4"] .study-image:first-child {grid-row:span 2}
+
+.study-gallery-heading{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:10px}
+.study-gallery-heading h2{margin:0;font:600 14px/20px var(--tpl-font-body);color:var(--tpl-ink)}
+.study-gallery-heading .study-all-photos{background:transparent;border:0;padding:0;font:500 13px/20px var(--tpl-font-body);color:var(--tpl-blue,#1688ca);cursor:pointer}
+.study-all-photos:hover{text-decoration:underline}
+.study-lightbox[open]{position:fixed;inset:0;display:grid;place-items:center;width:100%;height:100%;max-width:none;max-height:none;box-sizing:border-box;margin:0;border:0;border-radius:0;padding:56px clamp(12px,6vw,100px);background:transparent;overflow:hidden}
+.study-lightbox::backdrop{background:rgb(0 0 0 / 60%)}
+html:has(.study-lightbox[open]){overflow:hidden}
+.study-lightbox-image{display:contents}
+[data-photo-study] .study-lightbox-image .study-image{width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 112px);object-fit:contain;aspect-ratio:auto;border-radius:0;background:transparent}
+.study-lightbox .study-lightbox-control{position:absolute;display:grid;place-items:center;width:44px;height:44px;border:0;border-radius:50%;padding:0;color:white;background:rgb(40 48 57 / 80%);cursor:pointer}
+.study-lightbox-control .tp-site-icon{width:24px;height:24px;fill:currentColor}
+.study-lightbox-control:is(.prev,.next){top:50%;transform:translateY(-50%)}
+.study-lightbox-control.prev{left:12px}
+.study-lightbox-control.next{right:12px}
+.study-lightbox .study-lightbox-control.close{top:12px;right:12px;background:transparent}
+.study-lightbox-control:focus-visible{outline:2px solid white;outline-offset:2px}
+
+
+@media (min-width: 1200px) {
+  [data-study-column-width] .poi-page .tp-services-provider__layout {
+    grid-template-columns: minmax(0, 1fr) 350px;
+  }
+}
+
+@media (min-width: 769px) {
+  [data-business-photos] .poi-page .tp-services-provider__intro {padding:24px}
+}
+
+[data-after-gallery] .study-gallery {
+  border-top:1px solid var(--tpl-line-soft,#f0f3f4);
+  padding-top:16px;
+}
+[data-after-gallery] .study-track {
+  column-gap:max(0px,calc(12.32px - 1.333333%));
+}
+@media (min-width: 769px) {
+  [data-after-gallery] .study-track {column-gap:8px}
+}
+[data-after-gallery] .study-track .study-image {
+  flex-basis:calc(44% - 10.56px);
+  width:calc(44% - 10.56px);
+}

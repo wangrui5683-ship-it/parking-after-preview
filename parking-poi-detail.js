@@ -5,6 +5,7 @@
   if (params.has('artboard')) document.body.dataset.artboard = '';
   if (params.has('player')) document.body.dataset.boardPlayer = '';
   const form = $('#preview-settings');
+  const reservable = !!$('#poi-reservation');
   const lots = window.parkingPoiLots;
   const requested = Number(params.get('lot') || 0);
   let index = [0,1,2,3,4,5].includes(requested) ? requested : 0;
@@ -53,20 +54,25 @@
       siteButton(button,secondary?'secondary':'primary',button.matches('button.poi-link')?'tp-site-button_context-data-action':'');
     });
   }
+  let reviewViewerPhotos=null;
+  const viewerPhotos=()=>reviewViewerPhotos ?? photoURLs;
+  $('#poi-photo-viewer').addEventListener('close',()=>{reviewViewerPhotos=null});
   function showPhoto(i) {
     $('#poi-photo-error').hidden=true;$('#poi-full-photo').hidden=false;
     photoIndex=i;
-    const entrance=photoURLs[i]===entrancePhoto;
-    $('#poi-full-photo').src=photoURLs[i];$('#poi-full-photo').alt=photoLot.n+' · '+(entrance?'Entrance':'Photo '+(i+1));
-    $('#poi-photo-heading').textContent=photoLot.n+' · '+(entrance?'Entrance photo':'Lot photos');
-    $('#poi-photo-position').textContent=(i+1)+' / '+photoURLs.length;
-    $('[data-photo-prev]').disabled=i===0;$('[data-photo-next]').disabled=i===photoURLs.length-1;
+    const urls=viewerPhotos();
+    const entrance=!reviewViewerPhotos && urls[i]===entrancePhoto;
+    const title=reviewViewerPhotos?'Photos from drivers':photoLot.n+' · '+(entrance?'Entrance photo':'Lot photos');
+    $('#poi-full-photo').src=urls[i];$('#poi-full-photo').alt=title+' · '+(i+1);
+    $('#poi-photo-heading').textContent=title;
+    $('#poi-photo-position').textContent=(i+1)+' / '+urls.length;
+    $('[data-photo-prev]').disabled=i===0;$('[data-photo-next]').disabled=i===urls.length-1;
   }
   $('#poi-full-photo').onerror=()=>{$('#poi-full-photo').hidden=true;$('#poi-photo-error').hidden=false};
   $('#poi-photo-retry').onclick=()=>showPhoto(photoIndex);
   $('#poi-photo-viewer').addEventListener('keydown',e=>{
     if(e.key==='ArrowLeft' && photoIndex>0){e.preventDefault();showPhoto(photoIndex-1)}
-    if(e.key==='ArrowRight' && photoIndex+1<photoURLs.length){e.preventDefault();showPhoto(photoIndex+1)}
+    if(e.key==='ArrowRight' && photoIndex+1<viewerPhotos().length){e.preventDefault();showPhoto(photoIndex+1)}
   });
   function paintGallery() {
     const example=index===0 && !lot.entryPhoto && !lot.galleryImageUrls?.length;
@@ -89,7 +95,7 @@
   $('[data-photo-prev]').innerHTML=siteIcon('chevron-left');
   $('[data-photo-next]').innerHTML=siteIcon('chevron-right');
   $('[data-photo-prev]').onclick=()=>showPhoto(Math.max(0,photoIndex-1));
-  $('[data-photo-next]').onclick=()=>showPhoto(Math.min(photoURLs.length-1,photoIndex+1));
+  $('[data-photo-next]').onclick=()=>showPhoto(Math.min(viewerPhotos().length-1,photoIndex+1));
   function paintAmenities() {
     const preview = form.elements.amenities.value;
     const data = lot.moduleData.amenities || {status:'none'};
@@ -137,6 +143,21 @@
     const demo=mode==='pages';
     const count=demo?23:feedback.count || 0;
     const list=$('#poi-review-list'), pager=$('#poi-review-pages');
+    const gallery=$('#poi-review-photos');
+    if(gallery){
+      const photos=mode==='lot'?[...new Set(records.flatMap(review=>review.photos || []))]:[];
+      gallery.hidden=!photos.length;
+      gallery.querySelector('.study-all-photos').textContent='All '+photos.length+(photos.length===1?' photo':' photos');
+      gallery.querySelector('.poi-review-thumbnails').replaceChildren(...photos.map((src,i)=>{
+        const button=document.createElement('button'), image=document.createElement('img');
+        button.type='button';
+        button.setAttribute('aria-label','View driver photo '+(i+1)+' of '+photos.length);
+        image.src=src;image.alt='';image.loading='lazy';
+        button.append(image);
+        button.onclick=()=>{reviewViewerPhotos=photos;showPhoto(i);$('#poi-photo-viewer').showModal()};
+        return button;
+      }));
+    }
     pager.hidden=true;
     paintHeaderMeta(feedback);
     $('#poi-review-disclosure').textContent=demo?'Pagination example · sample entries for this preview.':
@@ -209,7 +230,7 @@
     const features=items.filter(i=>i.available===true && labels[i.key]).map(i=>labels[i.key]);
     const parking=[data.totalSpaces!=null?data.totalSpaces+' total spaces':'',...features].filter(Boolean).join(' · ');
     $('#poi-stay-rows').innerHTML=parking?`<div class="tpl-slot-row"><dt>${siteIcon('local-parking')}<span>Truck parking</span></dt><dd>${escape(parking)}</dd></div>`:'';
-    const gateLabel={gate_code:'Gate code provided after booking',staff:'Check in with the on-site staff'}[data.accessMode];
+    const gateLabel=reservable && {gate_code:'Gate code provided after booking',staff:'Check in with the on-site staff'}[data.accessMode];
     $('[data-gate-row]').hidden=!gateLabel;$('#poi-gate').textContent=gateLabel || '';
     $('[data-entry-row]').hidden=!data.checkInInstructions;$('#poi-entry').textContent=data.checkInInstructions || '';
   }
@@ -378,7 +399,7 @@
     }
     map.setView([lot.lat,lot.lng],14);
     marker?.remove();
-    marker=L.marker([lot.lat,lot.lng],{icon:L.icon({iconUrl:'assets/web/services/truck-landing/map/pin-reservable.svg',iconSize:[32,40],iconAnchor:[16,40]}),title:lot.n,alt:lot.n}).addTo(map);
+    marker=L.marker([lot.lat,lot.lng],{icon:L.icon({iconUrl:reservable?'assets/web/services/truck-landing/map/pin-reservable.svg':'assets/pin-parking-onsite.svg',iconSize:[32,40],iconAnchor:[16,40]}),title:lot.n,alt:lot.n}).addTo(map);
   }
   $('#poi-map-retry').onclick=()=>{
     if(map){map.remove();map=null;marker=null;}
@@ -422,6 +443,7 @@
   }
   let bookingObserver;
   function mountBooking() {
+    if(!reservable)return;
     bookingObserver?.disconnect();disposeBooking?.();
     $('#poi-booking-host').replaceChildren();
     const row=document.createElement('article');
@@ -450,9 +472,11 @@
   function paintLot() {
     lot=lots[index];
     const reserveLink=$('#poi-mobile-reserve');
-    const bookingURL=new URL(reserveLink.href);
-    bookingURL.searchParams.set('returnToPoi',location.search || '?lot='+index);
-    reserveLink.href=bookingURL.href;
+    if(reserveLink){
+      const bookingURL=new URL(reserveLink.href);
+      bookingURL.searchParams.set('returnToPoi',location.search || '?lot='+index);
+      reserveLink.href=bookingURL.href;
+    }
     document.body.dataset.listingTier=lot.listingTier || 'free';
     window.parkingBookingTimeZone=timeZone();
     document.title=lot.n+' · Parking POI 详情页 | After';
@@ -596,7 +620,7 @@
   // Keep the rail footer in view while the header and breadcrumb scroll away.
   const rail=$('#poi-reservation');
   function fitReservationRail() {
-    if(!matchMedia('(min-width: 769px)').matches)return;
+    if(!rail || !matchMedia('(min-width: 769px)').matches)return;
     const top=Math.max(24,Math.round(rail.getBoundingClientRect().top + window.scrollY));
     rail.style.setProperty('--poi-rail-top',top+'px');
   }

@@ -14,21 +14,25 @@ window.ParkingPoiPrototype = {
       {"stars": 2, "count": 1},
       {"stars": 1, "count": 0}
     ],
+    // Local parking photos stand in for review attachments in this design preview.
     "reviews": [
       {
         "name": "Marcus R.",
+        "photos": ["poi-assets/lot-photos/albany-1.webp"],
         "score": 5,
         "date": "2 weeks ago",
         "text": "Gate code worked first try at 2am. Lot is paved and lit, no potholes. Plenty of room to swing a 53."
       },
       {
         "name": "D. Whitfield",
+        "photos": ["poi-assets/lot-photos/albany-2.webp"],
         "score": 4,
         "date": "1 month ago",
         "text": "Easy in and out from the 10. No showers on site, so plan for that. Quiet overnight."
       },
       {
         "name": "R. Okafor",
+        "photos": ["poi-assets/lot-photos/albany-3.webp"],
         "score": 4,
         "date": "1 month ago",
         "text": "Tight turn coming in off Santa Fe but once you’re in there’s room. Gate held open behind me once — watch that."

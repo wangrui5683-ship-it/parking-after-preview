@@ -1,22 +1,23 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-photo-study="1" data-business-photos data-after-gallery>
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Parking POI 详情页 · After | Trucker Path</title>
-  <link rel="stylesheet" href="assets/fonts/type-16be0bde8a.css">
-  <link rel="stylesheet" href="live-assets/chrome.css">
-  <link rel="stylesheet" href="live-assets/design.css">
-  <link rel="stylesheet" href="live-assets/locations.css">
-  <link rel="stylesheet" href="live-assets/services.css">
-  <link rel="stylesheet" href="live-assets/data.css">
-  <link rel="stylesheet" href="parking-provider-reference.css">
-  <link rel="stylesheet" href="booking-controls.css">
-  <link rel="stylesheet" href="booking.css">
-  <link rel="stylesheet" href="assets/reserve-map/leaflet.css">
-  <link rel="stylesheet" href="map-controls.css">
-  <link rel="stylesheet" href="review-views.css">
-  <link rel="stylesheet" href="parking-poi-detail.css?v=poi-add-card-28">
+  <link rel="stylesheet" href="assets/fonts/type-16be0bde8a.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="live-assets/chrome.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="live-assets/design.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="live-assets/locations.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="live-assets/services.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="live-assets/data.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="parking-provider-reference.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="booking-controls.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="booking.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="assets/reserve-map/leaflet.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="map-controls.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="review-views.css?release=after-gallery-1209">
+  <link rel="stylesheet" href="parking-poi-detail.css?v=driver-gallery&amp;release=after-gallery-1209">
+  <link rel="stylesheet" href="poi-photo-study.css?v=photo-backdrop-60&amp;release=after-gallery-1209">
 </head>
 <body class="tp-site-chrome poi-detail-preview">
   <div class="poi-preview-bar">
@@ -106,6 +107,13 @@
           <section class="tp-services-provider__section" id="poi-reviews" aria-labelledby="poi-reviews-heading">
             <h2 class="tp-services-provider__h2" id="poi-reviews-heading">What do drivers say?</h2>
             <div class="tpl-slot-reviews__head"><div><div id="poi-review-summary"></div><p class="tpl-slot-reviews__disclosure" id="poi-review-disclosure"></p></div><div id="poi-review-distribution" hidden></div></div>
+            <section class="poi-review-photos" id="poi-review-photos" aria-labelledby="poi-review-photos-heading" hidden>
+              <div class="study-gallery-heading">
+                <h3 class="tpl-slot-reviews__barstitle" id="poi-review-photos-heading">Photos from drivers</h3>
+                <button type="button" class="study-all-photos" aria-haspopup="dialog"></button>
+              </div>
+              <div class="poi-review-thumbnails"></div>
+            </section>
             <div id="poi-review-list"></div>
             <nav class="tp-site-pagination" aria-label="Review pages" id="poi-review-pages" hidden>
               <button type="button" class="poi-secondary" data-tp-page-direction="prev">Previous</button>
@@ -146,18 +154,30 @@
   <dialog class="poi-dialog poi-photo-dialog" id="poi-photo-viewer" aria-labelledby="poi-photo-heading"><button type="button" class="poi-dialog-close" aria-label="Close photos" data-close-dialog>×</button><h2 id="poi-photo-heading">Entrance photo</h2><img alt="Parking lot entrance" id="poi-full-photo"><div id="poi-photo-error" hidden><p role="status">Photo unavailable.</p><button id="poi-photo-retry" class="poi-secondary" type="button">Try again</button></div><div class="poi-photo-navigation"><button type="button" data-photo-prev aria-label="Previous photo"></button><span id="poi-photo-position" class="poi-muted"></span><button type="button" data-photo-next aria-label="Next photo"></button></div></dialog>
   <dialog class="poi-dialog" id="poi-share-dialog" aria-labelledby="poi-share-heading"><button type="button" class="poi-dialog-close" aria-label="Close share" data-close-dialog>×</button><h2 id="poi-share-heading">Share this lot</h2><label for="poi-share-url">Page link</label><input id="poi-share-url" readonly><button class="poi-button" id="poi-copy-link" type="button">Copy link</button></dialog>
   <div class="poi-toast" role="status" hidden></div>
-  <script src="parking-site-components.js"></script>
-  <script src="parking-poi-data.js"></script>
-  <script src="parking-poi-directory.js"></script>
-  <script src="assets/reserve-site/assets/site-design/site-pagination.min.js"></script>
-  <script src="parking-poi-modules.js"></script>
-  <script src="parking-poi-prototype.js?v=parking-ratings-19"></script>
-  <script src="parking-amenities.js"></script>
-  <script src="booking-controls.js"></script>
-  <script src="booking-receipts.js"></script>
-  <script src="parking-auth.js?v=poi-account-23"></script><script src="booking.js?v=poi-receipt-26"></script>
-  <script src="assets/reserve-map/leaflet.js"></script>
-  <script src="map-controls.js"></script>
-  <script src="parking-poi-detail.js?v=poi-receipt-26"></script>
+  <script src="parking-site-components.js?release=after-gallery-1209"></script>
+  <script src="parking-poi-data.js?v=paid-gallery&amp;release=after-gallery-1209"></script>
+  <script src="parking-poi-directory.js?release=after-gallery-1209"></script>
+  <script src="assets/reserve-site/assets/site-design/site-pagination.min.js?release=after-gallery-1209"></script>
+  <script src="parking-poi-modules.js?release=after-gallery-1209"></script>
+  <script src="parking-poi-prototype.js?v=review-photos&amp;release=after-gallery-1209"></script>
+  <script src="parking-amenities.js?release=after-gallery-1209"></script>
+  <script src="booking-controls.js?release=after-gallery-1209"></script>
+  <script src="booking-receipts.js?release=after-gallery-1209"></script>
+  <script src="parking-auth.js?v=poi-account-23&amp;release=after-gallery-1209"></script><script src="booking.js?v=poi-receipt-26&amp;release=after-gallery-1209"></script>
+  <script src="assets/reserve-map/leaflet.js?release=after-gallery-1209"></script>
+  <script src="map-controls.js?release=after-gallery-1209"></script>
+  <script>
+    const nonReservableLot = new URLSearchParams(location.search).get('reservable') === '0';
+    if (nonReservableLot) {
+      document.querySelector('#poi-reservation').remove();
+      document.querySelector('.poi-mobile-book').remove();
+      document.querySelector('[name="stock"]').closest('label').remove();
+      document.querySelector('.poi-side-column').setAttribute('aria-label', 'Trucker Path');
+    } else {
+      document.querySelector('.poi-live-parking').remove();
+    }
+  </script>
+  <script src="parking-poi-detail.js?v=driver-gallery&amp;release=after-gallery-1209"></script>
+  <script src="poi-photo-study.js?v=soft-trees&amp;release=after-gallery-1209"></script>
 </body>
 </html>

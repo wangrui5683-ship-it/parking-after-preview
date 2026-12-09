@@ -224,6 +224,14 @@ a.poi-nearby-item:hover strong { text-decoration: underline; text-underline-offs
 #poi-answer-choices label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
 #poi-answer-context { font-weight: 600; }
 #poi-qa-status:empty { display: none; }
+.tpl-slot-reviews__head:has(+ .poi-review-photos:not([hidden])) {margin-bottom:0}
+.poi-review-photos {margin:0;padding-block:16px;border-bottom:1px solid var(--tpl-line-soft)}
+.poi-review-photos .study-gallery-heading {margin-bottom:8px}
+.poi-review-photos h3 {margin:0}
+.poi-review-thumbnails {display:flex;gap:8px;overflow-x:auto}
+.poi-review-thumbnails button {flex:none;padding:0;border:0;border-radius:8px;background:transparent;cursor:zoom-in}
+.poi-review-thumbnails img {display:block;width:88px;height:66px;border-radius:inherit;object-fit:cover}
+.poi-review-thumbnails button:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:-2px}
 #poi-review-pages { flex-wrap: wrap; margin: 16px 0; }
 .poi-page .tpl-slot-foot { margin-top: 16px; }
 .poi-page #poi-stay-rows dd { margin: 0; }

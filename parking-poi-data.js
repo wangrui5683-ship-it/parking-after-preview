@@ -1,6 +1,6 @@
 // Local prototype fixture, shared lot schema from reserve-quick-flow.html.
 window.parkingPoiLots = [
-    {n:'Aligned Pathways Parking', detailPath:'/locations/truck-parking-near-me/california/los-angeles/aligned-pathways-parking-11274444/',
+    {n:'Aligned Pathways Parking', listingTier:'paid', galleryCover:'poi-assets/lot-photos/cottondale-aerial.png', detailPath:'/locations/truck-parking-near-me/california/los-angeles/aligned-pathways-parking-11274444/',
      feedback:{"score":1.0,"count":0,"reviews":[],"disclosure":"Only drivers who checked in at this stop in the Trucker Path app can leave a review. Nothing here is edited or removed on request from the business."}, facilities:['Lit at night'], addr:'1942 S Santa Fe Ave, Los Angeles, CA 90021', lat:34.0310, lng:-118.2652, m:'I-110 · I-10 · Los Angeles, CA · 1.7 mi', left:169, tz:'PST', tzn:'Pacific', pp:'I-110 \u00b7 I-10 \u00b7 1.7 mi from you now.',
      vt:[{k:'TRUCK_TRAILER',l:'Truck + Trailer',d:20,m:199},
          {k:'TRAILER_ONLY', l:'Trailer Only',  d:17,m:169},

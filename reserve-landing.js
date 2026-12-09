@@ -268,7 +268,7 @@ function parkingHours(text) {
       img.src = lot.entryPhoto;
       img.alt = 'Entry to ' + lot.n;
       const count = document.createElement('span');
-      count.textContent = '1 Entry Photo';
+      count.textContent = '1 Photo';
       const media = document.createElement('div');
       img.onerror = () => media.remove();
       photo.append(img, count);
