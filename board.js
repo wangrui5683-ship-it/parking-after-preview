@@ -53,12 +53,13 @@ export function initBoard(root, closeBoard) {
   root.host.classList.toggle('quick-order', isQuickOrder);
   const isPoiCards = flowURL.searchParams.get('flow') === 'poi-cards';
   root.host.classList.toggle('poi-cards', isPoiCards);
-  const isPoiDetail = flowURL.searchParams.get('flow') === 'poi-detail';
+  const detailSummary = flowURL.searchParams.get('flow') === 'poi-details-summary';
+  const isPoiDetail = detailSummary || flowURL.searchParams.get('flow') === 'poi-detail';
   root.host.classList.toggle('poi-detail', isPoiDetail);
   const isOrders = flowURL.searchParams.get('flow') === 'orders';
   root.host.classList.toggle('orders', isOrders);
   const photoStudy=flowURL.searchParams.get('flow')==='poi-photo-study';
-  const currentFlow = photoStudy?'poi-photo-study':isOrders ? 'orders' : isPoiDetail ? 'poi-detail' : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
+  const currentFlow = photoStudy?'poi-photo-study':isOrders ? 'orders' : isPoiDetail ? flowURL.searchParams.get('flow') : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
   const choices = [...flowPicker.querySelectorAll('a')];
   const activeChoice = choices.find(link => link.dataset.flow === currentFlow);
   activeChoice.setAttribute('aria-current','page');
@@ -67,7 +68,7 @@ export function initBoard(root, closeBoard) {
   trigger.setAttribute('aria-label','切换画板，当前为'+activeChoice.textContent);
   if (isOrders) root.querySelector('.bar h1').textContent = 'Orders · 订单详情 · 账号页·卡';
   if(photoStudy)root.querySelector('.bar h1').textContent='Parking POI · 桌面图片方案';
-  if (isPoiDetail) root.querySelector('.bar h1').textContent = 'Parking POI 详情页';
+  if (isPoiDetail) root.querySelector('.bar h1').textContent = detailSummary ? activeChoice.textContent : 'Parking POI 详情页';
   if (isPoiCards) root.querySelector('.bar h1').textContent = 'POI卡片调整';
   flowPicker.addEventListener('keydown',event => {
     if (event.key === 'Escape' && flowPicker.open) {
