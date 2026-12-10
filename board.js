@@ -49,6 +49,10 @@ export function initBoard(root, closeBoard) {
   const canvasSpace=root.querySelector('#canvas-space');
   const flowPicker = root.querySelector('.flow-picker');
   const flowURL = new URL(location.href);
+  if (flowURL.searchParams.get('flow') === 'poi-photo-study') {
+    flowURL.searchParams.set('flow', 'poi-detail');
+    history.replaceState(history.state, '', flowURL);
+  }
   const isQuickOrder = flowURL.searchParams.get('flow') === 'quick-order';
   root.host.classList.toggle('quick-order', isQuickOrder);
   const isPoiCards = flowURL.searchParams.get('flow') === 'poi-cards';

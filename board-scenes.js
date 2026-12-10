@@ -14,7 +14,7 @@
         dialog.append(host);
         const root=host.attachShadow({mode:'open'});
         root.append(document.querySelector('#parking-board-template').content.cloneNode(true));
-        board=import('./board.js?v=poi-summary').then(({initBoard})=>initBoard(root,()=>dialog.close()));
+        board=import('./board.js?v=hide-photo-study').then(({initBoard})=>initBoard(root,()=>dialog.close()));
       }
       await board;
     };
