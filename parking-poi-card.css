@@ -302,9 +302,10 @@ body .tp-services-page .tp-services-lot .tp-services-lot__actions > .parking-car
   width: 38px;
   padding: 0;
 }
-.tp-services-lot__actions > .parking-card-directions svg {
-  width: 20px;
-  height: 20px;
+body .tp-services-page .tp-services-lot .tp-services-lot__actions > .parking-card-directions.tp-site-button > svg.tp-site-icon {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
 }
 .tp-services-lot__body { container-type: inline-size; }
 body[data-review-mode] .tp-services-page .tp-services-lot .tp-services-lot__actions > .parking-card-directions { padding: 0; }

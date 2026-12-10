@@ -186,9 +186,9 @@ a.poi-nearby-item:hover strong { text-decoration: underline; text-underline-offs
 .poi-page .tp-services-provider__intro > .poi-actions { align-self: start; }
 .poi-page .poi-intro-identity > .poi-rating-summary { margin: 0 0 6px; gap: 6px; color: var(--tpl-ink); font: 400 14px/24px var(--tpl-font-body); }
 .poi-rating-summary .tp-data-rating { display: inline-flex; align-items: center; gap: 5px; font: 500 14px/24px var(--tpl-font-body); color: var(--tp-data-rating-color, #eb5200); }
-.poi-rating-summary .tp-data-rating__value { order: 1; font: 500 14px/24px var(--tpl-font-body); color: var(--tp-data-rating-color, #eb5200); }
-.poi-rating-summary .poi-rating-count { order: 2; color: var(--tpl-ink-secondary); font-weight: 400; }
-.poi-rating-summary .tp-data-rating__mark { order: 0; width: 16px; height: 16px; }
+.poi-rating-summary .tp-data-rating__value { font: 500 14px/24px var(--tpl-font-body); color: var(--tp-data-rating-color, #eb5200); }
+.poi-rating-summary .poi-rating-count { color: var(--tpl-ink-secondary); font-weight: 400; }
+.poi-rating-summary .tp-data-rating__mark { width: 16px; height: 16px; }
 .poi-rating-summary .tp-data-rating__mark > .tp-site-icon { display: block; width: 16px; height: 16px; }
 .poi-title-address, .poi-lot-facts { color: var(--tpl-ink-secondary); font: 400 14px/24px var(--tpl-font-body); }
 .poi-title-address { margin: 6px 0 0; }
@@ -224,6 +224,8 @@ a.poi-nearby-item:hover strong { text-decoration: underline; text-underline-offs
 #poi-answer-choices label { display: inline-flex; align-items: center; gap: 4px; margin-right: 12px; }
 #poi-answer-context { font-weight: 600; }
 #poi-qa-status:empty { display: none; }
+#poi-review-summary .tpl-slot-reviews__outof { margin-top: 6px; font-size: 14px; line-height: 20px; }
+#poi-review-summary .tpl-slot-reviews__outof + .tpl-slot-reviews__outof { margin-top: 2px; }
 .tpl-slot-reviews__head:has(+ .poi-review-photos:not([hidden])) {margin-bottom:0}
 .poi-review-photos {margin:0;padding-block:16px;border-bottom:1px solid var(--tpl-line-soft)}
 .poi-review-photos .study-gallery-heading {margin-bottom:8px}

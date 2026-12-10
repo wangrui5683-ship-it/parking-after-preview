@@ -49,7 +49,7 @@ export function initBoard(root, closeBoard) {
   const canvasSpace=root.querySelector('#canvas-space');
   const flowPicker = root.querySelector('.flow-picker');
   const flowURL = new URL(location.href);
-  if (flowURL.searchParams.get('flow') === 'poi-photo-study') {
+  if (['poi-photo-study', 'poi-details-summary'].includes(flowURL.searchParams.get('flow'))) {
     flowURL.searchParams.set('flow', 'poi-detail');
     history.replaceState(history.state, '', flowURL);
   }
@@ -57,13 +57,12 @@ export function initBoard(root, closeBoard) {
   root.host.classList.toggle('quick-order', isQuickOrder);
   const isPoiCards = flowURL.searchParams.get('flow') === 'poi-cards';
   root.host.classList.toggle('poi-cards', isPoiCards);
-  const detailSummary = flowURL.searchParams.get('flow') === 'poi-details-summary';
-  const isPoiDetail = detailSummary || flowURL.searchParams.get('flow') === 'poi-detail';
+  const isPoiDetail = flowURL.searchParams.get('flow') === 'poi-detail';
   root.host.classList.toggle('poi-detail', isPoiDetail);
   const isOrders = flowURL.searchParams.get('flow') === 'orders';
   root.host.classList.toggle('orders', isOrders);
   const photoStudy=flowURL.searchParams.get('flow')==='poi-photo-study';
-  const currentFlow = photoStudy?'poi-photo-study':isOrders ? 'orders' : isPoiDetail ? flowURL.searchParams.get('flow') : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
+  const currentFlow = photoStudy?'poi-photo-study':isOrders ? 'orders' : isPoiDetail ? 'poi-detail' : isPoiCards ? 'poi-cards' : isQuickOrder ? 'quick-order' : 'parking';
   const choices = [...flowPicker.querySelectorAll('a')];
   const activeChoice = choices.find(link => link.dataset.flow === currentFlow);
   activeChoice.setAttribute('aria-current','page');
@@ -72,7 +71,7 @@ export function initBoard(root, closeBoard) {
   trigger.setAttribute('aria-label','切换画板，当前为'+activeChoice.textContent);
   if (isOrders) root.querySelector('.bar h1').textContent = 'Orders · 订单详情 · 账号页·卡';
   if(photoStudy)root.querySelector('.bar h1').textContent='Parking POI · 桌面图片方案';
-  if (isPoiDetail) root.querySelector('.bar h1').textContent = detailSummary ? activeChoice.textContent : 'Parking POI 详情页';
+  if (isPoiDetail) root.querySelector('.bar h1').textContent = 'Parking POI 详情页';
   if (isPoiCards) root.querySelector('.bar h1').textContent = 'POI卡片调整';
   flowPicker.addEventListener('keydown',event => {
     if (event.key === 'Escape' && flowPicker.open) {
@@ -260,7 +259,7 @@ export function initBoard(root, closeBoard) {
       return;
     }
     if (isPoiCards) {
-      const page = card.id === 'poi-types' ? 'poi-card-types.html' : 'poi-card-states.html?v=photo-labels';
+      const page = card.id === 'poi-types' ? 'poi-card-types.html?v=route-arrow-16' : 'poi-card-states.html?v=route-arrow-16';
       frame.src = page + (frame === player && card.id === 'poi-states' && flowURL.hash === '#paid-parking-gallery' ? flowURL.hash : '');
       return;
     }
@@ -541,7 +540,7 @@ export function initBoard(root, closeBoard) {
   select(canvas.querySelector('article'));
   let drag=null;
   viewport.addEventListener('pointerdown',event=>{
-    if(playing || event.pointerType!=='mouse' || event.button!==0 || event.target.closest('button'))return;
+    if(playing || event.pointerType!=='mouse' || event.button!==0 || event.target.closest('button, summary'))return;
     drag={x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,card:event.target.closest('article')};
     viewport.setPointerCapture(event.pointerId);
   });
@@ -561,7 +560,7 @@ export function initBoard(root, closeBoard) {
   });
   viewport.addEventListener('scroll',()=>{
     if(playing)return;
-    const edge=viewport.getBoundingClientRect().left+(canvas.firstElementChild.offsetLeft+1)*scale;
+    const edge=viewport.getBoundingClientRect().left+canvas.firstElementChild.offsetLeft*scale+1;
     const current=[...canvas.children].findLastIndex(s=>s.getBoundingClientRect().left<=edge);
     const section=canvas.children[Math.max(0,current)];
     if(selected?.closest('section')!==section)select(section.querySelector('.step-page'));

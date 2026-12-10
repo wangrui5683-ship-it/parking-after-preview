@@ -99,42 +99,77 @@
   function paintAmenities() {
     const preview = form.elements.amenities.value;
     const data = lot.moduleData.amenities || {status:'none'};
-    const state = preview === 'lot' ? data.status : preview === 'example' ? 'ok' : preview;
+    const state = preview === 'lot' ? data.status : preview;
+    const host = $('#poi-amenities');
+    const section = host.closest('section');
+    host.replaceChildren();
+    section.hidden = false;
     if (state === 'unavailable') {
-      $('#poi-amenities').innerHTML = `<p class="poi-muted" role="status">${state === 'none' ? 'No amenities listed' : 'Unavailable right now'}</p>`;
-      if (state === 'unavailable') {
-        const retry = document.createElement('button');
-        retry.type='button'; retry.className='poi-link'; retry.textContent='Try again';
-        retry.onclick=()=>{form.elements.amenities.value='lot';paintAmenities()};
-        $('#poi-amenities').append(retry);systemButtons($('#poi-amenities'));
-      }
+      host.innerHTML = '<p class="poi-muted" role="status">Unavailable right now</p><button type="button" class="poi-link">Try again</button>';
+      host.querySelector('button').onclick = () => { form.elements.amenities.value = 'lot'; paintAmenities(); };
+      systemButtons(host);
       return;
     }
-    const items = window.ParkingAmenitySchema.map(def => {
-      const item = state==='none'?null:data.items?.find(item => item.key === def.key);
-      return {...def, available:preview==='example' ? true : item?.available ?? null,
-        count:preview==='example' ? (def.kind==='count' ? def.key==='atm' ? 1 : 2 : null) : item?.count ?? null};
+    const confirmed = state === 'ok' ? (data.items || []).filter(item => item.available === true) : [];
+    const items = window.ParkingAmenitySchema.flatMap(def => {
+      const item = confirmed.find(item => item.key === def.key);
+      return item && (def.kind !== 'count' || item.count == null || item.count > 0) ? [{...def, count:item.count}] : [];
     });
-    $('#poi-amenities').innerHTML = (state==='none'?'<p class="poi-muted" role="status">No amenities listed</p>':preview==='example'?'<p class="poi-muted">Full amenity example · illustrative states and counts</p>':'')+'<ul class="tp-services-provider__caps" id="poi-amenity-list">' + items.map((item,i) => {
-      const available=item.available===true;
-      const status=available?'Available':item.available===false?'Not available':'Not listed';
-      return `<li class="tp-services-provider__cap ${available?'':'tp-services-provider__cap_off'}" data-amenity="${item.key}" data-available="${item.available??'unknown'}" title="${escape(item.label)} · ${status}"><span class="poi-amenity-glyph">${window.ParkingAmenityIcons[item.key]}${item.count!=null?`<span class="poi-amenity-count">×${item.count}</span>`:''}</span><span>${escape(item.label)}<span class="sr-only">${item.count!=null?', '+item.count:''}, ${status.toLowerCase()}</span></span></li>`;
+    section.hidden = !items.length;
+    if (!items.length) return;
+    host.innerHTML = '<ul class="tp-services-provider__caps" id="poi-amenity-list">' + items.map(item => {
+      const count = item.count == null ? '' : `<span class="poi-amenity-count">×${escape(item.count)}</span>`;
+      return `<li class="tp-services-provider__cap" data-amenity="${item.key}" data-available="true"><span class="poi-amenity-glyph">${window.ParkingAmenityIcons[item.key]}${count}</span><span>${escape(item.label)}</span></li>`;
     }).join('') + '</ul>';
   }
-  function paintHeaderMeta(feedback) {
-    const hours=hoursInfo(),count=feedback.count||0;
-    const rating=$('#poi-rating-summary');
-    rating.hidden=!count || feedback.score==null;
-    rating.innerHTML=rating.hidden?'':`<a class="tp-data-rating" href="#poi-reviews" aria-label="${Number(feedback.score).toFixed(1)} out of 5 · ${count} driver reviews"><span class="tp-data-rating__mark">${siteIcon('rating-mark')}</span><span class="tp-data-rating__value">${Number(feedback.score).toFixed(1)}</span><span class="poi-rating-count">${count} driver ${count===1?'rating':'ratings'}</span></a>`;
+
+  function averageReviewScore(feedback) {
+    if (!feedback.count) return null;
+    const bars = feedback.distribution || [];
+    const total = bars.reduce((n, bar) => n + bar.count, 0);
+    const mean = total === feedback.count
+      ? bars.reduce((sum, bar) => sum + bar.stars * bar.count, 0) / total
+      : feedback.score;
+    return Number.isFinite(mean) ? Number(mean.toFixed(1)) : null;
+  }
+
+  function paintPageMetadata(feedback, score) {
+    const {city, state} = lot.moduleData;
+    const category = directory.categories['truck-parking-near-me'].label;
+    const includesCity = lot.n.toLowerCase().includes(city.toLowerCase());
+    const title = `${lot.n} | ${category}${includesCity ? '' : ' in ' + city + ', ' + state} | Trucker Path`;
+    const description = [lot.introFact, lot.addr].filter(Boolean).join(' ');
+    document.title = title;
+    setText('[data-lot-description]', description);
+    for (const meta of document.querySelectorAll('meta[name="description"], meta[property="og:description"]')) meta.content = description;
+    const ogTitle = $('meta[property="og:title"]');
+    if (ogTitle) ogTitle.content = title;
+    const schema = $('#poi-structured-data');
+    if (schema) {
+      const place = {'@context':'https://schema.org', '@type':'ParkingFacility', name:lot.n, address:lot.addr, description};
+      if (lot.moduleData.alwaysOpen && form.elements.hours.value === 'lot') place.openingHours = 'Mo-Su 00:00-23:59';
+      if (score !== null) place.aggregateRating = {'@type':'AggregateRating', ratingValue:score, reviewCount:feedback.count};
+      schema.textContent = JSON.stringify(place);
+    }
+  }
+
+  function paintHeaderMeta(feedback, score) {
+    const hours = hoursInfo();
+    const rating = $('#poi-rating-summary');
+    const countLabel = feedback.count === 1 ? '1 review' : feedback.count + ' reviews';
+    rating.hidden = score === null;
+    rating.innerHTML = rating.hidden ? '' : `<a class="tp-data-rating" href="#poi-reviews" aria-label="${score} out of 5 · ${countLabel}"><span class="tp-data-rating__value">${score}</span><span class="tp-data-rating__mark">${siteIcon('rating-mark')}</span><span class="tp-services-provider__dot" aria-hidden="true">·</span><span class="poi-rating-count">${countLabel}</span></a>`;
+    const facts = $('#poi-lot-facts');
     const parts=[];
-    if(hours.status!=='Hours unavailable')parts.push(`<span class="tp-services-row__open ${hours.status==='Open'?'tp-services-row__open_open':'tp-services-row__open_closed'}"><span class="tp-services-row__open-state">${hours.status}</span>${hours.today!=='Closed'?` <span class="tp-services-row__open-detail">${escape(hours.today.replace(/^Open /,''))}</span>`:''}</span>`);
-    parts.push(`<span>${escape(lot.moduleData.city)}, ${escape(lot.moduleData.state)}</span>`);
+    if (hours.status === 'Posted') parts.push(`<span>Posted ${escape(hours.today.toLowerCase())}</span>`);
+    if (facts.classList.contains('tp-services-provider__status') && lot.addr) {
+      parts.push(`<span class="tp-services-provider__status-where">${siteIcon('location-on-outlined')}<span>${escape(lot.addr)}</span></span>`);
+    }
     const highway=[lot.moduleData.highway,lot.moduleData.exit?'Exit '+lot.moduleData.exit:null].filter(Boolean).join(' · ');
     if(highway)parts.push(`<span>${escape(highway)}</span>`);
     const distance=lot.moduleData.source==='product-prototype-snapshot'?lot.m.match(/\b\d+(?:\.\d+)?\s*mi\b/)?.[0]:null;
     if(distance)parts.push(`<span>${escape(distance)}</span>`);
-    (lot.facilities||[]).forEach(label=>parts.push(`<span>${escape(label)}</span>`));
-    $('#poi-lot-facts').innerHTML=parts.join('<span class="tp-services-row__dot" aria-hidden="true"></span>');
+    facts.innerHTML=parts.join('<span class="tp-services-provider__dot" aria-hidden="true">·</span>');
   }
   function paintReviews() {
     const mode=form.elements.reviews.value;
@@ -159,18 +194,33 @@
       }));
     }
     pager.hidden=true;
-    paintHeaderMeta(feedback);
-    $('#poi-review-disclosure').textContent=demo?'Pagination example · sample entries for this preview.':
-      feedback.disclosure || 'Only drivers who checked in at this stop in the Trucker Path app can leave a review. Nothing here is edited or removed on request from the business.';
-    $('#poi-review-summary').innerHTML=count && feedback.score!=null ?
-      `<div class="tpl-slot-reviews__score">${Number(feedback.score).toFixed(1)}</div><div class="tpl-slot-reviews__outof">out of 5 · ${count} driver ${count===1?'review':'reviews'}</div>`:
-      (count?`<p>${count} driver reviews</p>`:'<p>No driver reviews yet.</p>');
+    const score = averageReviewScore(feedback);
+    paintHeaderMeta(feedback, score);
+    paintPageMetadata(feedback, score);
+    $('#poi-review-disclosure').textContent = 'Only drivers with a verified visit can leave a review.';
+    const summary = $('#poi-review-summary');
+    const countLabel = feedback.count === 1 ? '1 review' : feedback.count + ' reviews';
+    const latestDate = records[0]?.date;
+    summary.innerHTML = score !== null
+      ? `<div class="tpl-slot-reviews__score">${score}</div><div class="tpl-slot-reviews__outof">from ${countLabel}</div>`
+      : feedback.count ? `<p>${countLabel}</p>` : '<p>No driver reviews yet.</p>';
+    if (feedback.count && latestDate) {
+      const caption = summary.lastElementChild;
+      if (feedback.count === 1) {
+        caption.append(', ', latestDate);
+      } else {
+        const latest = document.createElement('div');
+        latest.className = 'tpl-slot-reviews__outof';
+        latest.textContent = 'Latest review · ' + latestDate;
+        summary.append(latest);
+      }
+    }
     const breakdown=$('#poi-review-distribution');
     const bars=demo?[]:feedback.distribution || [];
     breakdown.hidden=!bars.length;
     breakdown.innerHTML=bars.length?
       '<h3 class="tpl-slot-reviews__barstitle">Overall rating</h3><div class="tpl-slot-reviews__bars">'+bars.map(r=>
-        `<div class="tpl-slot-reviews__bar"><span class="tpl-slot-reviews__barstar">${r.stars}</span><span class="tpl-slot-reviews__track" aria-hidden="true"><span class="tpl-slot-reviews__fill" style="width:${r.width ?? 100*r.count/Math.max(1,count)}%"></span></span><span class="tpl-slot-reviews__barn">${r.count}</span></div>`).join('')+'</div>':'';
+        `<div class="tpl-slot-reviews__bar"><span class="tpl-slot-reviews__barstar">${r.stars}</span><span class="tpl-slot-reviews__track" aria-hidden="true"><span class="tpl-slot-reviews__fill" style="width:${100*r.count/Math.max(1,feedback.count)}%"></span></span><span class="tpl-slot-reviews__barn">${r.count}</span></div>`).join('')+'</div>':'';
     if(mode==='loading'){list.innerHTML='<p role="status">Loading reviews…</p>';return;}
     const problem={unavailable:'Reviews are temporarily unavailable.',expired:'Your session expired. Sign in again to read reviews.',throttled:'Too many requests. Please try again later.'}[mode];
     if(problem){
@@ -246,15 +296,12 @@
   const weekdays=['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
   function hoursInfo() {
     const data={...lot.moduleData,operatingHours:operatingHours(),alwaysOpen:form.elements.hours.value==='lot'&&lot.moduleData.alwaysOpen};
-    const local=new Intl.DateTimeFormat('en-US',{timeZone:timeZone(),weekday:'long',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date());
-    const part=key=>local.find(p=>p.type===key)?.value;
-    const day=part('weekday'), hour=Number(part('hour'));
+    const day = new Intl.DateTimeFormat('en-US', {timeZone:timeZone(), weekday:'long'}).format(new Date());
     // Parking API schedules use Sunday=0; the displayed week starts on Monday.
     const rangesFor=i=>data.alwaysOpen?[[0,23]]:data.operatingHours?.[(i+1)%7];
-    const label=ranges=>!ranges?'Hours unavailable':!ranges.length?'Closed':ranges.some(r=>r[0]===0&&r[1]===23)?'Open 24 hours':ranges.map(([start,end])=>`${String(start).padStart(2,'0')}:00–${String(end).padStart(2,'0')}:59`).join(', ');
+    const label=ranges=>!ranges?'Hours unavailable':!ranges.length?'Closed':ranges.some(r=>r[0]===0&&r[1]===23)?'24 hours':ranges.map(([start,end])=>`${String(start).padStart(2,'0')}:00–${String(end).padStart(2,'0')}:59`).join(', ');
     const ranges=rangesFor(weekdays.indexOf(day));
-    const open=ranges?.some(([start,end])=>hour>=start&&hour<=end);
-    return {day,today:label(ranges),status:open===undefined?'Hours unavailable':open?'Open':'Closed',week:weekdays.map((d,i)=>[d,label(rangesFor(i))])};
+    return {day,today:label(ranges),status:ranges ? 'Posted' : 'Hours unavailable',week:weekdays.map((d,i)=>[d,label(rangesFor(i))])};
   }
   function paintLotInfo() {
     const data=lot.moduleData;
@@ -379,7 +426,7 @@
     $('#poi-map').hidden=blocked || unavailable;
     const fallback=$('.poi-map-fallback');
     fallback.hidden=!blocked && !unavailable;
-    fallback.querySelector('p').textContent=blocked?'Allow map tiles from OpenStreetMap to view the lot.':'Map unavailable. The address and truck route are still available.';
+    fallback.querySelector('p').textContent=blocked?'You allow cookies to load the lot map.':'Map unavailable. The address and truck route are still available.';
     $('#poi-map-retry').textContent=blocked?'Allow map':'Retry map';
     if(blocked || unavailable){
       if(map){map.remove();map=null;marker=null;}
@@ -479,7 +526,13 @@
     }
     document.body.dataset.listingTier=lot.listingTier || 'free';
     window.parkingBookingTimeZone=timeZone();
-    document.title=lot.n+' · Parking POI 详情页 | After';
+    const claim = $('[data-claim-location]');
+    if (claim) {
+      claim.hidden = !(lot.isClaimed === false && lot.listingTier !== 'paid' && lot.claimUrl);
+      const link = claim.querySelector('a');
+      if (claim.hidden) link.removeAttribute('href');
+      else link.href = lot.claimUrl;
+    }
     setText('[data-name]',lot.n);setText('[data-address]',lot.addr);
     setText('[data-coordinates]',`${lot.lat.toFixed(4)}, ${lot.lng.toFixed(4)}`);
     const city=lot.moduleData.city;
