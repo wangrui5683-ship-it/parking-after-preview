@@ -294,3 +294,25 @@ body.parking-poi-surface .tp-review-tooltip {
   pointer-events: none;
   overflow-wrap: anywhere;
 }
+
+/* Keep both icon actions square while the text actions share the remaining width. */
+body .tp-services-page .tp-services-lot .tp-services-lot__actions > .parking-card-directions {
+  flex: 0 0 38px;
+  min-width: 38px;
+  width: 38px;
+  padding: 0;
+}
+.tp-services-lot__actions > .parking-card-directions svg {
+  width: 20px;
+  height: 20px;
+}
+.tp-services-lot__body { container-type: inline-size; }
+body[data-review-mode] .tp-services-page .tp-services-lot .tp-services-lot__actions > .parking-card-directions { padding: 0; }
+@container (max-width: 309px) {
+  .tp-services-page .tp-services-lot .tp-services-lot__actions:has(> :nth-child(4)) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) 38px 38px;
+  }
+  .tp-services-lot__actions:has(> :nth-child(4)) > :first-child { grid-column: 1 / -1; }
+  .tp-services-lot__actions:has(> :nth-child(4)) > :nth-child(2) { grid-column: span 2; }
+}

@@ -226,7 +226,9 @@ function parkingHours(text) {
     content.querySelector('.tp-services-lot__actions').remove();
     summary.append(content);
     const actions = card.querySelector('.tp-services-lot__actions').cloneNode(true);
-    const [reserve, secondary] = actions.querySelectorAll('a');
+    actions.querySelector('.parking-card-directions')?.remove();
+    const secondary = actions.querySelector('[data-open]');
+    const reserve = actions.querySelector('[data-drw]') || secondary.cloneNode(false);
     const location = new URL(lot.detailPath, 'https://truckerpath.com');
     const directions = secondary.cloneNode(true);
     directions.removeAttribute('data-open');
