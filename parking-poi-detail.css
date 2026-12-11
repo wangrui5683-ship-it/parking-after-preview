@@ -165,7 +165,8 @@ a.poi-nearby-item:hover strong { text-decoration: underline; text-underline-offs
 .poi-detail-preview svg.poi-amenity-icon[stroke] { fill: none; stroke: currentColor; stroke-width: 1; }
 .poi-amenity-count { position: absolute; top: 0; left: calc(100% + 3px); color: inherit; font-size: 12px; font-weight: 600; white-space: nowrap; }
 
-.tp-services-provider__cap_off .poi-amenity-icon { filter: grayscale(1); }
+#poi-amenity-list .tp-services-provider__cap_off { color: var(--tpl-ink-muted); opacity: 1; }
+#poi-amenity-list .tp-services-provider__cap_off .poi-amenity-icon { color: inherit; filter: grayscale(1); opacity: .65; }
 
 
 

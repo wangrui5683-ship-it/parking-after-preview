@@ -110,16 +110,16 @@
       systemButtons(host);
       return;
     }
-    const confirmed = state === 'ok' ? (data.items || []).filter(item => item.available === true) : [];
-    const items = window.ParkingAmenitySchema.flatMap(def => {
-      const item = confirmed.find(item => item.key === def.key);
-      return item && (def.kind !== 'count' || item.count == null || item.count > 0) ? [{...def, count:item.count}] : [];
-    });
-    section.hidden = !items.length;
-    if (!items.length) return;
-    host.innerHTML = '<ul class="tp-services-provider__caps" id="poi-amenity-list">' + items.map(item => {
-      const count = item.count == null ? '' : `<span class="poi-amenity-count">×${escape(item.count)}</span>`;
-      return `<li class="tp-services-provider__cap" data-amenity="${item.key}" data-available="true"><span class="poi-amenity-glyph">${window.ParkingAmenityIcons[item.key]}${count}</span><span>${escape(item.label)}</span></li>`;
+    const records = state === 'ok' ? data.items || [] : [];
+    const reported = new Map(records.map(item => [item.key, item]));
+    host.innerHTML = '<ul class="tp-services-provider__caps" id="poi-amenity-list">' + window.ParkingAmenitySchema.map(def => {
+      const item = reported.get(def.key);
+      const count = def.kind === 'count' ? item?.count : null;
+      const available = count === 0 ? false : item?.available;
+      const status = available === true ? 'Available' : available === false ? 'Not offered' : 'Not reported';
+      const muted = available === true ? '' : ' tp-services-provider__cap_off';
+      const badge = available === true && count > 0 ? `<span class="poi-amenity-count">×${escape(count)}</span>` : '';
+      return `<li class="tp-services-provider__cap${muted}" data-amenity="${def.key}" data-available="${available ?? 'unknown'}" title="${escape(def.label)} · ${status}"><span class="poi-amenity-glyph">${window.ParkingAmenityIcons[def.key]}${badge}</span><span>${escape(def.label)}<span class="sr-only">, ${status}</span></span></li>`;
     }).join('') + '</ul>';
   }
 
