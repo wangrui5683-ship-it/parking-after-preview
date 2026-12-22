@@ -1,0 +1,222 @@
+/* Parking Demo • Q&A shares the Services glass surface. */
+#tp-main :is(#poi-qa,.qa-specimen) {
+  --qa-indent: 32px;
+  --qa-ring: 0 0 0 3px rgb(22 136 202 / 12%);
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__head {margin-bottom:12px}
+#tp-main #poi-ask {
+  padding:5px 0;
+  gap:6px;
+  font:600 14px/22px var(--tpl-font-body);
+  color:var(--tpl-blue);
+  text-decoration:none;
+}
+#tp-main #poi-ask::before {font:400 21px/1 var(--tpl-font-body)}
+#tp-main #poi-ask:is(:hover,:focus-visible,[aria-expanded=true]) {color:var(--tpl-blue-strong)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__list {gap:0}
+#tp-main .atlas-reading :is(#poi-qa,.qa-specimen) .tpl-qa__item + .tpl-qa__item {border-top:1px solid var(--tpl-line)}
+#tp-main .atlas-reading :is(#poi-qa,.qa-specimen) .tpl-qa__q:has(summary:hover) {background:transparent}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__summary {
+  align-items:flex-start;
+  padding:20px 0;
+  gap:12px;
+  border-radius:6px;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__item:last-child .tpl-qa__q:not([open]) > summary {padding-bottom:4px}
+#tp-main :is(#poi-qa,.qa-specimen) :is(.qa-bubble,.qa-pen) {
+  width:20px; height:20px;
+  flex:none;
+  fill:none;
+  stroke:currentColor;
+  stroke-linecap:round;
+  stroke-linejoin:round;
+  stroke-width:1.85;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .qa-bubble {margin-top:2px;color:var(--tpl-blue)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__text {gap:4px}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__question {font:600 15px/24px var(--tpl-font-body)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__count_answered {color:var(--tpl-blue-strong);font-weight:500}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__chevron {
+  margin:5px 0 0;
+  width:30px; height:30px;
+  padding:5px;
+  box-sizing:border-box;
+  border-radius:50%;
+  color:var(--tpl-ink-secondary);
+  background:rgb(1 25 50 / 4%);
+  transform:rotate(90deg);
+}
+#tp-main :is(#poi-qa,.qa-specimen) :is(summary:hover,summary:focus-visible,.tpl-qa__q[open]) .tpl-qa__chevron {
+  color:var(--tpl-blue-strong);
+  background:var(--tpl-blue-wash-strong);
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__q[open] .tpl-qa__chevron {transform:rotate(-90deg)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__summary:hover .tpl-qa__question {color:var(--tpl-blue-strong)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__answers {padding-left:var(--qa-indent)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__answer {padding:0 0 12px}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__answer-body > p {white-space:pre-wrap}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__q > .tpl-qa__note {
+  margin:0; padding:0 0 12px var(--qa-indent);
+  color:var(--tpl-ink-secondary);
+  font:400 14px/22px var(--tpl-font-body);
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__reply {padding:0 0 20px var(--qa-indent)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__item:last-child .tpl-qa__reply {padding-bottom:0}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__write {
+  display:inline-flex; align-items:center; gap:7px;
+  min-height:32px; height:auto; padding:0; margin:0;
+  border:0; background:transparent; color:var(--tpl-blue);
+  text-transform:none; font:600 14px/22px var(--tpl-font-body);
+  box-shadow:none;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__write:is(:hover,:focus-visible) {color:var(--tpl-blue-strong)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__write .qa-pen {width:16px;height:16px}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__reply:has(form:not([hidden])) > .tpl-qa__write {display:none}
+
+/* The question is already visible in the summary. */
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-context,
+#tp-main :is(#poi-qa,.qa-specimen) .qa-answer-panel #poi-answer-choices legend,
+html:not([data-demo-gallery="regular"]) #tp-main #poi-qa .tpl-qa__compose:not(.tpl-qa__compose_edit) label[for="poi-answer"] {
+  position:absolute; overflow:hidden; clip-path:inset(50%); width:1px; height:1px;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose {
+  margin:6px 0 0;
+  padding:14px;
+  border:1px solid var(--tpl-line-strong); border-radius:10px;
+  background:rgb(255 255 255 / 82%);
+}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-question-form {margin:20px 0 8px}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose:hover {border-color:var(--tpl-blue)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose:focus-within {border-color:var(--tpl-blue);box-shadow:var(--qa-ring)}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose textarea {
+  margin:0; padding:0;
+  min-height:66px;
+  border:0; border-radius:0; outline:0; background:none;
+  resize:vertical;
+  font:400 14px/22px var(--tpl-font-body);
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose textarea::placeholder {color:var(--tpl-ink-muted)}
+@supports (field-sizing:content) {
+  #tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose textarea {field-sizing:content; max-height:220px; resize:none}
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions {align-items:center; gap:10px; margin-top:12px}
+#tp-main :is(#poi-qa,.qa-specimen) .qa-counter {
+  margin-right:auto;
+  color:var(--tpl-ink-muted); font:400 12px/18px var(--tpl-font-body);
+  font-variant-numeric:tabular-nums;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions button {
+  height:38px; min-height:38px;
+  border-radius:var(--tpl-radius-sm);
+  border:1px solid var(--tpl-line); padding:0 16px;
+  background:transparent; color:var(--tpl-ink);
+  font:600 14px/22px var(--tpl-font-body); text-transform:none;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions .poi-secondary:is(:hover,:focus-visible) {
+  border-color:var(--tpl-blue); color:var(--tpl-blue-strong); background:var(--tpl-blue-wash);
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions .poi-button {
+  border-color:transparent; background:var(--tpl-blue); color:white;
+}
+#tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions .poi-button:is(:hover,:focus-visible) {background:var(--tpl-blue-strong)}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-choices {margin:0 0 12px}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-choices legend,
+#tp-main :is(#poi-qa,.qa-specimen) label[for="poi-question"] {font:600 14px/22px var(--tpl-font-body);margin:0 0 8px;padding:0}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-choices label {
+  margin:0 6px 0 0; gap:7px; padding:6px 14px;
+  border:1px solid var(--tpl-line-strong);border-radius:6px;cursor:pointer;
+}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-choices input {margin:0;accent-color:var(--tpl-blue)}
+#tp-main :is(#poi-qa,.qa-specimen) #poi-answer-choices label:is(:hover,:has(:checked)) {
+  border-color:var(--tpl-blue);color:var(--tpl-blue-strong);background:var(--tpl-blue-wash);
+}
+@media (prefers-reduced-motion:no-preference) {
+  #tp-main :is(#poi-qa,.qa-specimen) :is(.tpl-qa__chevron,.tpl-qa__question,.tpl-qa__compose) {
+    transition:transform .18s ease, color .15s ease, background-color .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+}
+@media (max-width:600px) {
+  #tp-main :is(#poi-qa,.qa-specimen) {--qa-indent:0px}
+  #tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__summary {gap:8px}
+  #tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__compose {padding:12px}
+  #tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions {flex-wrap:wrap;gap:8px;justify-content:flex-end}
+  #tp-main :is(#poi-qa,.qa-specimen) .tpl-qa__actions button {padding:0 10px;font-size:13px}
+}
+@media (max-width:359px) {
+  #tp-main :is(#poi-qa,.qa-specimen) .qa-counter {flex-basis:100%}
+}
+
+html[data-demo-gallery="regular"] #tp-main .services-details :is(#poi-qa,.qa-specimen) {
+  & .tpl-qa__question, & .tpl-qa__answer-body > p:first-child {
+    font:500 15px/24px var(--tpl-font-body);
+  }
+}
+
+/* One surface per expanded thread, including empty and read-only answers. */
+html[data-demo-gallery="regular"] #tp-main .services-details :is(#poi-qa,.qa-specimen) .tpl-qa__q[open] {
+  --qa-inner-gutter:calc(var(--qa-gutter) - 1px);
+  padding-inline:var(--qa-inner-gutter);
+  padding-bottom:0;
+  overflow:clip;
+  border:1px solid var(--qa-outline,var(--tpl-line));
+  box-shadow:0 1px 3px rgb(1 25 50 / 4%),0 5px 16px rgb(1 25 50 / 6%);
+  & .qa-answer-panel {
+    --qa-answer-space:16px;
+    margin-inline:calc(0px - var(--qa-inner-gutter));
+    padding:var(--qa-answer-space) var(--qa-inner-gutter) var(--qa-answer-space) calc(var(--qa-inner-gutter) + var(--qa-indent));
+    background:var(--tpl-white,#fff);
+    border-radius:12px 12px 11px 11px;
+    box-shadow:0 -2px 5px rgb(1 25 50 / 1%),0 -6px 18px rgb(1 25 50 / 1.25%);
+    & .tpl-qa__answers, & .tpl-qa__answer, & .tpl-qa__note, & .tpl-qa__reply {
+      padding:0;margin:0;
+    }
+    & .tpl-qa__answer {
+      padding-bottom:var(--qa-answer-space);
+      border-bottom:1px solid var(--tpl-line-soft);
+    }
+    & .tpl-qa__answer + .tpl-qa__answer {padding-top:var(--qa-answer-space)}
+    &:not(:has(> .tpl-qa__reply:not([hidden]))) .tpl-qa__answer:last-child,
+    &:has(.tpl-qa__compose_edit:not([hidden])) .tpl-qa__answer:last-child {padding-bottom:0;border-bottom:0}
+    & .tpl-qa__note {font:400 14px/22px var(--tpl-font-body);color:var(--tpl-ink-secondary)}
+    & .tpl-qa__answers:empty {display:none}
+    & > :not(:empty) + :is(.tpl-qa__reply,.tpl-qa__note) {margin-top:var(--qa-answer-space)}
+    /* Keep the choices and actions outside the text field. */
+    & .tpl-qa__compose:not([hidden]) {
+      display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;
+      margin:0;padding:0;border:0;background:none;box-shadow:none;
+      & > label {order:-2;margin:0;font:600 15px/24px var(--tpl-font-body)}
+      & :is(.tpl-qa__choices,#poi-answer-choices):not([hidden]) {
+        order:-1;display:flex;align-items:center;gap:20px;margin:0;padding:0;border:0;
+        & :is(.tpl-qa__choice,label) {
+          display:inline-flex;align-items:center;gap:8px;
+          width:auto;min-width:0;height:auto;min-height:30px;margin:0;padding:0;
+          border:0;background:none;box-shadow:none;cursor:pointer;
+          color:var(--tpl-ink);font:500 14px/22px var(--tpl-font-body);text-transform:none;
+          &:is(:hover,[aria-pressed=true],:has(:checked)) {color:var(--tpl-blue-strong)}
+        }
+        & .tpl-qa__choice::before, & input {
+          content:"";box-sizing:border-box;appearance:none;width:16px;height:16px;margin:0;
+          border-radius:50%;border:1.5px solid #98aabb;background:white;cursor:pointer;
+        }
+        & .tpl-qa__choice[aria-pressed=true]::before, & input:checked {border:5px solid var(--tpl-blue)}
+        & :is(.tpl-qa__choice,input):focus-visible {outline:2px solid var(--tpl-blue);outline-offset:3px}
+      }
+      & textarea {
+        flex:0 0 100%;min-width:0;min-height:92px;
+        padding:11px 13px;border:1px solid var(--tpl-line-strong);border-radius:8px;
+        background:var(--tpl-white,#fff);color:var(--tpl-ink);
+        &:hover {border-color:var(--tpl-blue)}
+        &:focus {border-color:var(--tpl-blue);box-shadow:var(--qa-ring)}
+      }
+      & .tpl-qa__error {width:100%;margin:-4px 0 0}
+      & .qa-choice-error {order:-1;width:auto;margin:0}
+      & .tpl-qa__actions {width:100%;margin:0;justify-content:flex-end}
+      & .qa-counter {flex-basis:auto;white-space:nowrap}
+    }
+  }
+  /* Keep answer counts and partial-list notices while composing a reply. */
+  &:not(:has(.tpl-qa__count_answered)):has(.tpl-qa__reply > form:not([hidden])) {
+    & .qa-answer-panel > .tpl-qa__note {display:none}
+    & .qa-answer-panel > .tpl-qa__reply {margin-top:0}
+  }
+}

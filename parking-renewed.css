@@ -1,0 +1,161 @@
+/* Shared detail sections for the light gallery and dark booking pages. */
+html {
+  --compare-radius: 16px; --compare-button: 10px;
+  --compare-line: #dfe7ef; --compare-muted: #53667a;
+  --second-gap: clamp(36px,3.35vw,52px);
+  --lot-blue: var(--tpl-blue);
+  scroll-padding-top: 26px;
+}
+body.poi-detail-preview #tp-main.parking-renewed {overflow: visible}
+#tp-main .second-toolbar {padding-block: 16px 20px}
+#tp-main .second-toolbar :is(li,a) {color: var(--compare-muted)}
+#tp-main .second-toolbar [aria-current=page], #tp-main .second-toolbar a:hover {color: var(--compare-ink)}
+#tp-main .second-tools .poi-actions {gap: 6px}
+#tp-main .second-tools .poi-actions button {
+  font-weight: 550; border-radius: 9px; min-height: 36px; padding: 8px 12px;
+}
+#tp-main .second-tools .poi-actions button svg {width: 19px; height: 19px}
+#tp-main .lot-identity {
+  display: flex; align-items: center; flex-wrap: wrap;
+  gap: 12px 24px; min-width: 0;
+}
+#tp-main .lot-identity h1 {letter-spacing: -.038em; line-height: 1.17}
+#tp-main .lot-identity #poi-rating-summary {margin: 0; align-self: center}
+#tp-main .lot-identity .tp-data-rating {gap: 6px}
+#tp-main .lot-identity .tp-services-provider__dot {display:none}
+#tp-main .lot-identity .poi-rating-count {margin-left: 3px; text-decoration-color: #8798aab3}
+#tp-main .lot-identity .tp-data-rating:hover .poi-rating-count {text-decoration-color: currentColor}
+#tp-main #poi-lot-facts {margin-top: 14px; gap: 8px 20px; line-height: 1.55}
+#tp-main #poi-lot-facts > span {order: 0; flex-basis: auto; gap: 6px}
+#tp-main #poi-lot-facts .tp-services-provider__status-where {order: -1}
+#tp-main #poi-lot-facts :is(.lot-highway,.lot-distance)::before {display:none}
+#tp-main #poi-lot-facts .lot-distance {margin-left: -10px}
+#tp-main #poi-lot-facts .lot-distance::before {display: inline-block; margin: 0 3px 0 0}
+#tp-main #poi-lot-facts .lot-hours::before {background-color: transparent}
+#tp-main .guide-filmstrip {--photo-gap: 10px; isolation: isolate}
+#tp-main .guide-photo-grid:not([hidden]) {grid-auto-rows: minmax(0,1fr)}
+#tp-main .guide-photo-grid button {border-radius: 12px}
+#tp-main .guide-photo-grid[data-count="1"] {grid-template-columns: 1fr; grid-template-rows: 1fr}
+#tp-main .guide-photo-grid[data-count="2"] {grid-template-columns: 1fr 1fr; grid-template-rows: 1fr}
+#tp-main .guide-photo-grid[data-count="3"] {grid-template-columns: 1.8fr 1fr; grid-template-rows: 1fr 1fr}
+#tp-main .guide-photo-grid[data-count="3"] button:first-child {grid-row: span 2}
+#tp-main .guide-photo-tools {position: absolute; bottom: 14px; right: 14px}
+#tp-main .guide-photo-tools .study-all-photos {
+  font: 580 13px/1.4 var(--second-font); color: #11263c;
+  background: #fffffff5; border: 0; padding: 9px 14px; gap: 8px;
+  box-shadow: 0 2px 9px #0d223a25; border-radius: 9px;
+}
+#tp-main .guide-photo-tools .study-all-photos:is(:hover,:focus-visible) {color: var(--compare-link); background: white}
+#tp-main .guide-photo-tools .study-all-photos svg {width: 16px; height: 16px}
+#tp-main :is(.tp-services-provider__h2,#poi-qa-heading) {letter-spacing: -.032em; margin-bottom: 22px}
+#tp-main .lot-overview {min-width: 0}
+#tp-main .lot-overview #poi-stay-heading {display:none}
+#tp-main .lot-overview #poi-stay-rows:empty {display:none}
+#tp-main .lot-overview #poi-stay-rows dt {display:none}
+#tp-main .lot-overview #poi-stay-rows:not(:empty) {margin-bottom: 16px}
+#tp-main .lot-overview:has(.facility-group li) #poi-stay-rows:not(:has(.voyage-capacity)),
+#tp-main .lot-overview:has(.facility-group li) #poi-stay-rows dd > span:not(.voyage-capacity) {display:none}
+#tp-main .lot-overview [data-lot-description] {font:440 16px/1.65 var(--second-font); color:var(--compare-muted)}
+#tp-main .lot-overview #poi-amenities:not(:has(> .facility-group li)) > .facility-group {display:none}
+#tp-main #poi-amenities .facility-group > h3 {font:620 15px/1.45 var(--second-font); margin-bottom: 15px; letter-spacing: -.012em}
+#tp-main #poi-amenities > .facility-group ul {display: grid; gap: 12px}
+#tp-main #poi-amenities > .facility-group li {font-size: 15px; color: var(--compare-muted); font-weight: 470}
+#tp-main #poi-amenities > .facility-group .poi-amenity-icon {width: 24px; height: 24px; color: var(--compare-link)}
+#tp-main .facility-disclosure[open] .facility-muted {padding: 16px 20px; border-radius: 12px; background: var(--compare-panel)}
+#tp-main .facility-disclosure .facility-muted h3 {font-size: 14px}
+#tp-main .second-directions {display: grid; align-items: stretch}
+#tp-main .second-contact {min-width: 0}
+#tp-main .second-contact .tpl-slot-row:first-child {padding-top: 0}
+#tp-main .second-contact .tpl-slot-row {grid-template-columns: 116px minmax(0,1fr); column-gap: 12px}
+#tp-main .second-contact .poi-address-actions {padding: 0}
+#tp-main .second-directions .guide-map #poi-map {height: 100%; min-height: 294px}
+#tp-main .lot-feedback {display: grid; align-items: start}
+#tp-main :is(.lot-scores,.lot-entries) {min-width: 0}
+#tp-main .lot-scores .tpl-slot-reviews__head {display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); padding: 0; background: none; align-items: center}
+#tp-main .lot-scores #poi-review-distribution {min-width:0}
+#tp-main .lot-scores #poi-review-summary .tpl-slot-reviews__score {font-size: 48px; line-height: 1.12}
+#tp-main .lot-scores .tpl-slot-reviews__disclosure {line-height: 1.55; margin-top: 8px}
+#tp-main .lot-scores .poi-review-photos {padding: 24px 0 0; border: none}
+#tp-main .lot-scores .poi-review-thumbnails {gap: 10px; overflow: hidden}
+#tp-main .lot-scores .poi-review-thumbnails button {min-width: 0; flex: 1 1 0}
+#tp-main .lot-scores .poi-review-thumbnails img {width: 100%; height: auto; aspect-ratio: 1.52; object-fit: cover}
+#tp-main .lot-entries .tpl-slot-reviews__list {margin:0}
+#tp-main .lot-entries .tpl-slot-reviews__list > li:first-child {border: 0; padding-top:0}
+#tp-main .tpl-slot-reviews__app {margin-top: 30px; padding-bottom:0}
+#tp-main .tpl-qa__head #poi-qa-heading {margin:0}
+#tp-main .tpl-qa__head {margin-bottom: 16px}
+#tp-main .lot-discovery {
+  display: grid; align-items: start; grid-template-columns: minmax(0,1fr) clamp(196px,18.5vw,242px);
+  gap: clamp(32px,6vw,84px); border-top: 1px solid var(--compare-line); padding-block:var(--second-gap)
+}
+#tp-main .lot-discovery .compare-ads {grid-template-columns: 1fr; gap:22px}
+#tp-main .lot-discovery .compare-nearby > section:first-child {border:0; padding:0 0 34px}
+#tp-main .lot-discovery .compare-nearby > section:last-child {padding:34px 0 0}
+#tp-main #poi-nearby[data-layout="local"] {display:block; padding:0; margin:0}
+#tp-main .lot-discovery .poi-nearby-item {
+  display:flex; align-items:center; justify-content:space-between; gap: 14px;
+  padding: 20px 0; margin:0; border:0; border-radius:0; background: none; box-shadow:none;
+  color:var(--compare-ink); text-decoration:none;
+}
+#tp-main .lot-discovery .poi-nearby-item + .poi-nearby-item {border-top:1px solid var(--compare-line)}
+#tp-main .lot-discovery .poi-nearby-item strong {display:block; font:610 17px/1.4 var(--second-font); letter-spacing:-.015em}
+#tp-main .lot-discovery .poi-nearby-item small {display:block; margin-top:5px; color:var(--compare-muted); font:450 14px/1.6 var(--second-font)}
+#tp-main .lot-discovery .poi-nearby-item .nearby-link {display:flex; align-items:center; gap:4px; flex:none; color:var(--compare-link); font:570 14px/1.4 var(--second-font)}
+#tp-main .lot-discovery .poi-nearby-item:hover strong {color:var(--compare-link); text-decoration:underline; text-underline-offset:4px}
+#tp-main .lot-discovery #poi-nearby-heading {margin-bottom:8px}
+#tp-main .lot-discovery #poi-type-links {gap:20px 18px}
+#tp-main .lot-quick-book {
+  display:none; border:none; align-items:center; padding:0; gap:16px;
+  font: 610 15px/1.4 var(--second-font); color: var(--compare-ink); background:transparent;
+}
+#tp-main .lot-quick-book strong {font-size:16px; font-weight:620}
+#tp-main .lot-quick-book span {background:var(--lot-blue); color:white; padding:11px 20px; white-space:nowrap; border-radius:10px}
+#tp-main .lot-quick-book:hover span {background:var(--tpl-blue-strong)}
+#tp-main .lot-quick-book:disabled span, #tp-main .second-booking-entry button.second-reserve:disabled {
+  background:#e3eaf1; color:#51677b; box-shadow:none; cursor:not-allowed;
+}
+#tp-main .second-booking-entry [hidden] {display:none!important}
+#tp-main .second-entry-slot:has(.second-booking-entry[hidden]) {display:none}
+#tp-main .second-booking-layer #poi-reservation {display:flex}
+#tp-main .second-booking-layer #second-booking-drawer {min-height:0}
+@media(max-width:1050px) {
+  html {--second-pad: 30px}
+  #tp-main .lot-scores .tpl-slot-reviews__head {gap:16px}
+  #tp-main .lot-bottom .tpl-slot-appband__row {flex-wrap:wrap; gap:20px}
+}
+@media(max-width:768px) {
+  html {--second-gap:32px; --second-pad:20px}
+  #tp-main .second-entry-slot {display:block}
+  #tp-main .second-toolbar {padding-block:12px 16px}
+  #tp-main .guide-filmstrip {--photo-gap:6px}
+  #tp-main .guide-photo-grid button {border-radius:8px}
+  #tp-main .guide-photo-tools {bottom:8px; right:8px}
+  #tp-main .guide-photo-tools .study-all-photos {padding:6px 9px; font-size:12px; min-height:32px}
+  #tp-main #poi-lot-facts {gap:7px 14px; font-size:13px}
+  #tp-main #poi-lot-facts .tp-services-provider__status-where {flex-basis:100%}
+  #tp-main .lot-identity {gap:10px 16px}
+  #tp-main .lot-identity h1 {font-size:28px}
+  #tp-main .lot-discovery {grid-template-columns:minmax(0,1fr)}
+  #tp-main .lot-discovery .compare-ads {grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; max-width:466px; margin:auto}
+  #tp-main .lot-discovery .poi-nearby-item {align-items:start; flex-direction:column; gap:10px}
+  #tp-main .lot-quick-book.is-visible {
+    position:fixed; inset:auto 0 0; z-index:1100; background:white; padding:12px 20px max(12px,env(safe-area-inset-bottom));
+    border-top:1px solid var(--compare-line); display:flex; justify-content:space-between; width:100%;
+  }
+}
+@media(max-width:490px) {
+  #tp-main .lot-scores .tpl-slot-reviews__head {grid-template-columns:1fr}
+  #tp-main .second-contact .tpl-slot-row {grid-template-columns:91px minmax(0,1fr); gap:8px}
+  #tp-main .second-contact :is(dt,dd) {font-size:14px}
+  #tp-main .lot-identity h1 {font-size:26px}
+  #tp-main .second-booking-layer #booking .booking-step-one:not([hidden]) {grid-template-columns:minmax(0,1fr) 115px; padding-inline:16px}
+  #tp-main .second-booking-layer #booking .vehicle-types {flex-wrap:wrap}
+}
+@media(max-width:360px) {
+  .tp-site-chrome .tp-site-header .tp-site-header__cta_link {font-size:12px}
+  #tp-main #poi-lot-facts .lot-distance::before {display:none}
+  #tp-main .tp-services-provider__intro #poi-lot-facts .lot-distance {margin-left:0}
+}
+
+/* Match the navigation divider above the breadcrumb. */
+.poi-detail-preview #tp-main .services-lead > .second-toolbar {border-bottom-color: #f0f3f4}

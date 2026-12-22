@@ -1,0 +1,27 @@
+/* Isolated comparison sheets. Keep the gallery's type scale and spacing. */
+html[data-specimen] #tp-main .services-plan .extra-sheet {
+  gap:72px 64px;
+  color:var(--tpl-ink);
+  font:var(--field-value);
+  & .fact-example :is(.inside-head,.pdr-heading) h2 {margin:0!important}
+  & .extra-submit-error {font:var(--field-label);color:#b2342b}
+  & .pdr-dialog .pdr-footer:has(.extra-submit-error) {flex-wrap:wrap}
+  & .pdr-dialog .extra-submit-error {order:-1;flex-basis:100%}
+  & .fact-example .poi-header-caption {margin-bottom:28px}
+  & .fact-example .poi-header-caption > strong {font:600 17px/1.5 system-ui,sans-serif}
+  & .fact-example :is(.demo-inside,.pdr-section:first-child) {border:0;padding:0}
+  & .extra-omitted {
+    display:grid;gap:8px;padding:24px;background:var(--tpl-surface);
+    border-radius:12px;color:var(--tpl-ink-secondary);font:400 14px/1.6 system-ui,sans-serif;
+    & strong {color:var(--tpl-ink);font-weight:600}
+    & p {margin:0}
+  }
+  & .extra-back {display:inline-block;margin-top:18px;font:var(--field-value);color:var(--tpl-blue);text-decoration:none}
+  & .extra-back:hover {color:var(--tpl-blue-strong)}
+  & .pdr-pair .pdr-heading h2 {font:var(--compare-heading);margin:0;letter-spacing:normal}
+  & .pdr-content {gap:30px}
+  & .pdr-section {padding-top:28px}
+}
+@media(max-width:700px){
+  html[data-specimen] #tp-main .services-plan .extra-sheet {gap:48px}
+}

@@ -1,0 +1,82 @@
+/* The full-width masthead and photo spread belong only to the Parking study. */
+.poi-page {
+  --tpl-ink: #202722;
+  --tpl-ink-secondary: #566058;
+  --tpl-font-body: Poppins, Arial, sans-serif;
+  color: var(--tpl-ink);
+  background: #fff;
+}
+.poi-page .tp-site-container {max-width: 1320px; margin-inline: auto}
+.poi-page .tp-services-provider__crumbs-band {background: white; border: 0}
+html[data-business-photos] .poi-page .tp-services-provider__intro {
+  display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: end;
+  gap: 8px 24px; padding: 16px 0 32px; margin: 0;
+  background: white; box-shadow: none; border: 0; border-radius: 0;
+}
+.poi-page .tp-services-provider__intro h1 {
+  grid-column: 1; grid-row: 1; padding: 0; margin: 0;
+  font: 600 clamp(34px,3.4vw,50px)/1.12 var(--tpl-font-body);
+  letter-spacing: -.045em; color: #202722;
+}
+.poi-page .tp-services-provider__intro > :is(#poi-rating-summary,#poi-lot-facts,[data-lot-description]) {grid-column: 1; grid-row: auto; margin: 0}
+.poi-page .tp-services-provider__intro > .poi-actions {grid-column: 2; grid-row: 1 / 4; align-self: center}
+.poi-page .poi-actions > button {border-radius: 999px; border: 0; background: #f0f2ef; color: #233029}
+.poi-page .study-gallery {padding: 0; border: 0}
+.poi-page .study-gallery-heading h2 {color:#424c45;font:500 15px/1.4 var(--tpl-font-body)}
+.poi-page .study-gallery-heading .study-all-photos {color:#1e5944}
+.poi-page .study-stage {border-radius: 18px}
+@media (min-width: 769px) {
+  .poi-page .study-track {
+    display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: repeat(2,minmax(0,1fr));
+    gap: 8px; height: clamp(280px,29vw,410px); grid-auto-flow: column; grid-auto-columns: 32%;
+  }
+  html[data-after-gallery] .poi-page .study-track .study-image {
+    width: 100%; height: 100%; object-fit: cover; border-radius: 6px; min-height: 0;
+  }
+  .poi-page .study-track .study-image:first-child {grid-row: span 2}
+  .poi-page .study-arrow:disabled {visibility: hidden}
+  .poi-page .tp-services-provider__layout {gap: 40px}
+}
+.poi-page .tp-services-provider__main > section {
+  border: 0; border-top: 1px solid #dce2da; border-radius: 0;
+  padding: 26px 0; background: white; box-shadow: none;
+}
+.poi-page .tp-services-provider__main section > h2,
+.poi-page .tp-services-provider__h2,.poi-page #poi-qa-heading {
+  font: 600 clamp(22px,2vw,28px)/1.25 var(--tpl-font-body); letter-spacing: -.035em; color: #253028;
+}
+.poi-page #poi-reservation {border: 1px solid #dfe4dc; border-radius: 18px; background: #f2f5ef; box-shadow:none}
+.poi-page #poi-reservation .tp-services-lot__ribbon {background:#edf2ea;color:#31543c}
+.poi-page #poi-reservation .tp-site-button_variant-primary {background:#244d3b;border-radius:999px}
+@media(max-width:768px) {
+  html[data-business-photos] .poi-page .tp-services-provider__intro {display:flex;flex-direction:column;align-items:stretch;padding:16px 0 24px}
+  .poi-page .tp-services-provider__intro h1 {order:-1}
+}
+
+body.poi-detail-preview #tp-main.poi-page {background: #fff}
+.poi-page .tp-services-provider__main {gap: 32px}
+.poi-page .tp-services-provider__main > section {
+  padding: 0; border: 0; background: transparent;
+}
+.poi-page .tp-services-provider__main > section[aria-labelledby="poi-stay-heading"],
+.poi-page .tp-services-provider__main > .tp-services-provider__section_address {
+  padding: clamp(18px,2vw,28px); border-radius: 18px; background: #f4f6f3;
+}
+.poi-page #poi-map {height: clamp(220px,22vw,300px); border-radius: 12px; overflow: hidden}
+.poi-page .poi-address-list .tpl-slot-row {border-color: #dce2de}
+.poi-page #poi-amenity-list {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(110px,100%),1fr)); gap: 10px;
+}
+.poi-page #poi-amenity-list > li {
+  display: flex; flex-direction: column; justify-content: flex-start; align-items: flex-start;
+  gap: 12px; padding: 15px; border: 1px solid #dfe4df; border-radius: 12px; background: white;
+}
+.poi-page #poi-qa .tpl-qa__body {border: 0; border-radius: 0; padding: 0; background: transparent; box-shadow: none}
+.poi-page #poi-reviews > .tpl-slot-reviews__head {
+  margin-block: 16px 20px; padding: 20px; background: #f4f6f3; border-radius: 14px;
+}
+.poi-page .tp-services-provider__main > .poi-reservable-nearby {
+  border-top: 1px solid #e1e5e1; padding: 24px 0 0;
+}
+.poi-page #poi-reservation {background: white; box-shadow: 0 4px 20px rgb(32 39 34 / 5%)}
+.poi-page #poi-reservation .tp-services-lot__ribbon {box-shadow: none}

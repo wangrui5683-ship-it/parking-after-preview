@@ -1,0 +1,83 @@
+/* Shared product spacing. Board captions and the reservation flow have their own layout. */
+html[data-demo-gallery] #tp-main {
+  --poi-text-gap:4px;
+  --poi-item-gap:12px;
+  --poi-row-gap:16px;
+  --heading-gap:24px;
+  --poi-subsection-gap:32px;
+  --section-space:40px;
+
+  /* The adjoining section supplies the other half of each divider. */
+  & .services-content {padding-bottom:var(--section-space)}
+  & .services-content .poi-top {
+    & .services-heading, & .poi-top-offer, & .tp-services-provider__status {row-gap:var(--poi-text-gap)}
+    & .tp-services-provider__intro > :is(#poi-lot-facts,.tp-services-provider__status) {margin-top:0}
+    & .tp-services-provider__intro > :is([data-lot-description]:not(.poi-top-headline),.poi-top-offer) {
+      margin-top:calc(var(--poi-row-gap) - var(--poi-text-gap));
+    }
+  }
+
+  & .services-plan .services-details {
+    & .demo-claim h2 + p {margin-top:var(--poi-description-gap)}
+    /* Access, address and facilities share the same label/value layout. */
+    & .poi-facts > .tp-services-provider__h2 {margin-bottom:var(--heading-gap)!important}
+    & :is(.poi-facts,.second-contact) .poi-address-list.tpl-slot-rows {row-gap:var(--poi-row-gap)}
+    & .second-contact .poi-address-list.tpl-slot-rows .tpl-slot-row dd.tpl-slot-inline {
+      column-gap:var(--poi-item-gap);
+    }
+    & .address-key {margin-top:var(--poi-row-gap)}
+    & .poi-facts .poi-history {
+      margin-top:calc(var(--poi-row-gap) - var(--poi-text-gap));
+      &:has(.history-actions), & .history-disclosure summary {row-gap:var(--poi-text-gap)}
+      & > h3 + p:not(.history-prompt) {margin-top:var(--poi-text-gap)}
+    }
+    & :is(#poi-amenities,.fact-work):has(> .facility-group,> .facility-disclosure) {
+      row-gap:var(--heading-gap);
+      & > .facility-group ul:not(:empty) {row-gap:var(--poi-item-gap)}
+    }
+    & .qa-specimen .tpl-qa__answer-meta-row {margin-top:var(--poi-text-gap)}
+  }
+
+  & .services-plan :is(.services-more,.poi-fact-comparison) .review-example {
+    & .review-latest {margin-top:var(--poi-text-gap)}
+    & .review-total + .review-copy {margin-top:var(--poi-description-gap)}
+    & .review-chart h3 {margin-bottom:var(--poi-row-gap)}
+    & .review-section {margin-top:var(--poi-subsection-gap);padding-top:var(--poi-subsection-gap)}
+    & .review-section:has(.review-topics) + .review-entries {padding-top:0}
+    & :is(.review-strip,.review-topics) {margin-top:var(--poi-row-gap);gap:var(--poi-item-gap)}
+    & .review-lines li + li {margin-top:var(--poi-row-gap);padding-top:var(--poi-row-gap)}
+    & .review-lines p, & .tpl-slot-reviews__app p {margin-top:var(--poi-text-gap)}
+    & .review-entries > .review-lines + .review-link {margin-top:var(--poi-row-gap)}
+  }
+
+  & .services-plan .services-rail .compare-ads {margin-top:var(--poi-subsection-gap)}
+  & .services-plan :is(.services-rail,.poi-fact-comparison) .rail-stack {
+    row-gap:var(--poi-item-gap);
+    & :is(.rail-directions,.rail-contact) {row-gap:var(--poi-row-gap)}
+    & .rail-download .tp-site-button {margin-top:var(--poi-row-gap)}
+  }
+
+  & .services-plan :is(.detail-discovery,.poi-fact-comparison) .discover-example {
+    & .discover-types {margin-top:var(--heading-gap)}
+    & .nearby-reason + .discover-tiles {margin-top:var(--poi-row-gap)}
+    & .discover-band {--inset:clamp(20px,5cqi,var(--poi-subsection-gap))}
+    & .discover-copy ul {margin-block:var(--heading-gap) var(--poi-row-gap);gap:var(--poi-item-gap)}
+    & :is(.discover-actions,.discover-trust) {margin-top:var(--poi-row-gap)}
+  }
+
+  & .services-plan .demo-inside {
+    & > p {margin-bottom:var(--poi-row-gap)}
+    & .demo-places {gap:var(--poi-item-gap)}
+    & .demo-places small {margin-top:var(--poi-text-gap)}
+    & .inside-add {margin-top:var(--poi-item-gap)}
+    & .extra-back {margin-top:var(--poi-row-gap)}
+  }
+  & .services-plan .lot-bottom .dealer-related + .tpl-slot-footnote {padding-top:var(--section-space)}
+  & .services-plan .pdr-pair .pdr-content {
+    gap:var(--section-space);
+    & .pdr-section + .pdr-section {padding-top:var(--section-space)}
+    & :is(.pdr-site-list,.pdr-payment-list,.pdr-job-list) {row-gap:var(--poi-row-gap)}
+    & .pdr-values ul {row-gap:var(--poi-item-gap)}
+    & .pdr-pay-group + .pdr-pay-group {margin-top:var(--poi-row-gap)}
+  }
+}

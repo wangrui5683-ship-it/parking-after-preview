@@ -1,0 +1,272 @@
+/* Three peer sections in the reading column. On-site and payment share one editor. */
+.pdr-pair,.pdr-pair .pdr-content {
+  display:grid;min-width:0;gap:var(--section-space);
+}
+.pdr-pair {color:var(--tpl-ink);font:var(--field-value)}
+.pdr-pair .pdr-card {min-width:0;container:report / inline-size}
+.pdr-pair .pdr-section {
+  min-width:0;border-top:var(--page-rule);padding-top:var(--section-space);
+}
+.pdr-pair .pdr-card :is(h2,h4,p,ul,li) {margin:0;padding:0;list-style:none}
+.pdr-pair .pdr-heading {
+  display:flex;align-items:center;gap:16px;margin-bottom:var(--heading-gap);
+}
+#tp-main .pdr-heading :is(#pdr-onsite-heading,#pdr-payment-heading,#pdr-job-heading,[id^="report-case-"]) {margin:0}
+.pdr-pair button:not(.tp-site-button) {
+  appearance:none;min-width:0;letter-spacing:normal;
+  text-decoration:none;text-transform:none;color:inherit;font:inherit;
+  background:none;border:0;border-radius:4px;padding:0;
+}
+.pdr-card :is(button,input):focus-visible {outline:2px solid var(--tpl-blue);outline-offset:2px}
+.pdr-card svg {display:block;flex:none}
+.pdr-pair .pdr-card :is(.pdr-note,.pdr-meta,.pdr-source,.pdr-progress,.pdr-count) {
+  color:var(--tpl-ink-secondary);font:var(--field-label);
+}
+.pdr-pair .pdr-card .pdr-link {
+  display:inline-flex;align-items:center;min-height:36px;margin-block:-6px;
+  font:var(--field-value);color:var(--tpl-blue);
+}
+.pdr-pair .pdr-card .pdr-link:is(:hover,:focus-visible) {color:var(--tpl-blue-strong)}
+.pdr-pair .pdr-card .pdr-compose {
+  display:inline-grid;flex:none;justify-items:end;min-height:40px;margin-block:-8px;margin-inline-start:auto;
+  cursor:pointer;
+}
+.pdr-compose > span {grid-area:1/1;display:flex;gap:4px;align-items:center}
+.pdr-compose:has(.pdr-receipt:not(:empty)) .pdr-entry-label {visibility:hidden}
+.pdr-pair .pdr-card .pdr-compose svg {width:17px;height:17px}
+/* Use the Parking & Access field grid and type scale for shop details. */
+.pdr-card :is(.pdr-site-list,.pdr-payment-list,.pdr-job-list) {
+  display:grid;grid-template-columns:minmax(0,1fr);row-gap:18px;
+}
+.pdr-card .pdr-state-row {
+  display:grid;grid-template-columns:var(--field-columns);align-items:start;gap:6px 18px;
+}
+.pdr-pair .pdr-state-row > h4 {
+  display:flex;align-items:center;gap:7px;
+  color:var(--tpl-ink-secondary);font:var(--field-label);
+}
+#tp-main .pdr-card .pdr-state-row > h4 svg {width:16px;height:16px;flex:0 0 16px;color:var(--tpl-ink-disabled);stroke-width:1.6}
+.pdr-values {min-width:0}
+.pdr-values ul {font:var(--field-value);color:var(--tpl-ink)}
+.pdr-state-row.is-unknown ul {color:var(--tpl-ink-secondary);font:var(--field-label)}
+.pdr-job-list .pdr-values ul {display:grid;grid-template-columns:minmax(0,1fr);row-gap:12px}
+/* Only available on-site services have item icons. Keep the status column intact. */
+.pdr-card[data-report="onsite"] .pdr-values {
+  & ul {display:flex;flex-wrap:wrap;align-items:flex-start;gap:10px 20px;font:var(--field-label)}
+  & li {max-width:100%;overflow-wrap:anywhere}
+  & .pdr-count-inline {color:var(--tpl-ink-secondary);white-space:nowrap}
+}
+.pdr-card[data-report="onsite"] :is(.pdr-payment-list,.pdr-site-list .is-negative) .pdr-values ul {
+  display:block;
+  & li {display:inline-block;vertical-align:top}
+  & .pdr-comma {font-size:1.1em;line-height:0;font-weight:600}
+  &:has(+ .pdr-disclosure:not([open])) li:last-child .pdr-comma {display:none}
+}
+#tp-main :is(.pdr-site-list .is-positive,.pdr-job-list .is-feedback) .pdr-values {
+  & li {display:flex;align-items:flex-start;gap:10px;font:500 14px/24px var(--tpl-font-body)}
+  & .poi-amenity-icon {
+    width:24px;height:24px;flex:none;color:color-mix(in srgb,var(--tpl-ink) 70%,var(--tpl-ink-secondary));
+    fill:none;stroke:currentColor;stroke-width:1.35;
+  }
+  & .poi-amenity-icon path[fill="currentColor"] {stroke-width:.47;stroke-linejoin:round}
+}
+.pdr-card .pdr-job-list .is-feedback .pdr-values {
+  & ul {row-gap:10px}
+  & .pdr-count-inline {color:var(--tpl-ink-secondary);white-space:nowrap;font:var(--field-label)}
+}
+.pdr-card[data-report="onsite"] :is(.is-negative,.is-unknown) .pdr-values {
+  & ul,& .pdr-source {color:color-mix(in srgb,var(--tpl-ink-secondary) 60%,var(--tpl-ink-soft))}
+}
+.pdr-pair .pdr-card .pdr-values .pdr-source {display:block;margin-top:4px}
+.pdr-disclosure summary {
+  display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;
+  color:var(--tpl-blue);font:var(--field-value);width:fit-content;min-height:29px;
+}
+.pdr-values .pdr-disclosure summary {min-height:21px}
+.pdr-disclosure summary::-webkit-details-marker {display:none}
+.pdr-disclosure summary:hover {color:var(--tpl-blue-strong)}
+.pdr-disclosure summary:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:2px}
+.pdr-disclosure summary svg {transform:rotate(90deg);width:17px;height:17px}
+.pdr-disclosure[open] > summary svg {transform:rotate(-90deg)}
+.pdr-disclosure[open] > summary .pdr-show,.pdr-disclosure:not([open]) > summary .pdr-hide {display:none}
+.pdr-disclosure[open] > :nth-child(2) {margin-top:12px}
+.pdr-values ul + .pdr-disclosure {margin-top:4px}
+.pdr-values ul + .pdr-disclosure[open] {display:flex;flex-direction:column;gap:8px}
+.pdr-values ul + .pdr-disclosure[open] summary {order:1}
+.pdr-values ul + .pdr-disclosure[open] ul {margin-top:2px}
+.pdr-values .pdr-pay-group + .pdr-pay-group {margin-top:18px}
+.pdr-pair .pdr-values .pdr-pay-group h4 {
+  color:var(--tpl-ink);margin-bottom:9px;
+}
+.pdr-dialog .pdr-disclosure {border-top:1px solid var(--tpl-line);padding-top:12px;margin-top:18px}
+.pdr-dialog .pdr-payment-list {margin-top:16px}
+@container report (max-width:560px) {
+  .pdr-card .pdr-state-row {grid-template-columns:1fr}
+}
+.pdr-receipt:empty {display:none}
+.pdr-receipt {color:var(--tpl-go-text)}
+.pdr-receipt svg {stroke-width:2.3}
+[data-poi-sample="shop"] #tp-main .tpl-slot-copy.is-copied .tp-site-icon_check {color:var(--tpl-go-text)}
+@container report (max-width:480px) {
+  .pdr-pair .pdr-heading {align-items:flex-start;gap:12px}
+  .pdr-pair .pdr-card .pdr-compose {margin-top:-6px}
+}
+@container report (max-width:360px) {
+  .pdr-compose .pdr-subject {display:none}
+}
+
+/* The dialog belongs to the card, but the scrollport is the preview window. */
+html:has(.pdr-dialog[open]) {overflow:hidden}
+.pdr-card .pdr-dialog {
+  --inset:26px;
+  width:min(var(--report-width,638px),100vw - 40px);max-width:none;
+  max-height:calc(100dvh - 40px);overflow:hidden;
+  padding:0;margin:auto;border:0;border-radius:16px;
+  background:white;color:var(--tpl-ink);font:var(--field-value);
+  box-shadow:0 18px 72px rgb(1 25 50 / 20%),0 2px 6px rgb(1 25 50 / 7%);
+}
+.pdr-card .pdr-dialog[open] {display:flex;flex-direction:column}
+.pdr-card[data-report="onsite"] .pdr-dialog {--report-width:724px;height:728px}
+.pdr-card .pdr-dialog::backdrop {background:rgb(1 25 50 / 39%);backdrop-filter:blur(2px)}
+.pdr-dialog .pdr-head {
+  flex:none;display:flex;align-items:flex-start;justify-content:space-between;
+  gap:16px;padding:22px var(--inset) 16px;
+}
+.pdr-pair .pdr-head h2 {font:600 21px/1.35 var(--tpl-font-head);letter-spacing:-.3px}
+.pdr-pair .pdr-head .pdr-location {margin-top:4px}
+.pdr-dialog .pdr-head .pdr-close {
+  display:grid;place-items:center;flex:none;width:36px;height:36px;
+  color:var(--tpl-ink-secondary);margin:-4px -6px 0 0;border-radius:50%;
+}
+.pdr-dialog .pdr-head .pdr-close:hover {background:var(--tpl-surface);color:var(--tpl-ink)}
+.pdr-dialog .pdr-tabs {
+  flex:none;display:flex;gap:24px;padding-inline:var(--inset);border-bottom:1px solid var(--tpl-line);
+}
+.pdr-dialog .pdr-tabs button {
+  display:flex;align-items:center;gap:6px;min-height:44px;border-radius:0;
+  color:var(--tpl-ink-secondary);position:relative;
+}
+.pdr-dialog .pdr-tabs button[aria-selected=true],.pdr-dialog .pdr-tabs button:hover {color:var(--tpl-blue-strong)}
+.pdr-dialog .pdr-tabs button[aria-selected=true]::after {
+  content:"";position:absolute;inset:auto 0 -1px;height:3px;background:var(--tpl-blue);border-radius:3px 3px 0 0;
+}
+.pdr-tabs span {
+  min-width:20px;padding:0 5px;border-radius:10px;
+  color:var(--tpl-blue-strong);font:600 12px/20px var(--tpl-font-body);background:var(--tpl-blue-wash-strong);
+}
+.pdr-dialog .pdr-body {
+  flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+  padding:18px var(--inset) 20px;scroll-padding:10px;
+}
+.pdr-card[data-report="job"] .pdr-body {padding-top:0}
+.pdr-dialog .pdr-body .pdr-questions {margin-top:12px}
+.pdr-pair .pdr-questions .pdr-item {
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:8px 18px;padding:8px 0;min-height:52px;
+}
+.pdr-item + .pdr-item {border-top:1px solid var(--tpl-line-soft)}
+.pdr-dialog .pdr-prompt {min-width:0;line-height:21px}
+.pdr-prompt .pdr-meta {display:block;margin-top:2px}
+.pdr-card .pdr-sent {
+  display:inline-flex;align-items:center;gap:3px;white-space:nowrap;
+  font:500 12px/18px var(--tpl-font-body);color:var(--tpl-go-text);
+}
+.pdr-prompt .pdr-sent {margin-inline-start:8px;vertical-align:middle}
+.pdr-prompt .pdr-sent svg {width:15px;height:15px;stroke-width:2.3}
+.pdr-dialog .pdr-answers {display:flex;gap:8px;justify-self:end}
+.pdr-dialog .pdr-answers button {
+  min-width:68px;min-height:36px;padding:6px 10px;
+  border:1px solid var(--tpl-line);border-radius:6px;color:var(--tpl-ink-secondary);
+}
+.pdr-dialog .pdr-answers button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  border-color:var(--tpl-blue);color:var(--tpl-blue-strong);background:var(--tpl-blue-wash);
+}
+.pdr-dialog .pdr-answers button[aria-pressed=true] {background:var(--tpl-blue);color:white}
+.pdr-item .pdr-count {
+  grid-column:1/-1;display:flex;align-items:center;flex-wrap:wrap;
+  gap:6px 14px;justify-content:space-between;
+}
+.pdr-count input {
+  width:144px;height:38px;border:1px solid var(--tpl-line-strong);border-radius:6px;
+  color:var(--tpl-ink);background:white;font:var(--field-value);padding-inline:10px;
+}
+.pdr-count input:focus {border-color:var(--tpl-blue);outline:3px solid var(--tpl-blue-wash-strong)}
+.pdr-count input:invalid {border-color:#c34032}
+.pdr-count [role=alert] {color:#b2342b;flex-basis:100%}
+.pdr-dialog .pdr-questions .pdr-existing {
+  background:var(--tpl-surface);border:0;border-radius:10px;
+  padding:12px 14px;margin-top:10px;
+}
+.pdr-existing .pdr-edit {justify-self:end}
+.pdr-existing .pdr-edit[aria-expanded=true] {grid-area:2/1;justify-self:start}
+.pdr-existing .pdr-answers {grid-area:1/2}
+.pdr-dialog .pdr-pay-group {margin-top:14px}
+.pdr-pair .pdr-pay-group h4 {font:600 14px/20px var(--tpl-font-head);margin-bottom:6px}
+.pdr-dialog .pdr-methods {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 12px}
+.pdr-dialog .pdr-methods .pdr-method {
+  display:flex;align-items:center;gap:8px;min-height:38px;height:100%;padding:6px 8px;
+  font:var(--field-label);color:#5f6980;border-radius:6px;
+}
+.pdr-method {cursor:pointer}
+.pdr-method input {
+  appearance:none;display:grid;place-items:center;margin:0;flex:none;
+  width:17px;height:17px;border:1px solid #a8b7c4;border-radius:4px;background:white;cursor:inherit;
+}
+.pdr-method:hover input:enabled:not(:checked) {border-color:var(--tpl-blue)}
+.pdr-method input:checked {background:var(--tpl-blue);border-color:var(--tpl-blue);color:white}
+.pdr-method input:checked::before {
+  content:"";width:9px;height:5px;border:solid currentColor;border-width:0 0 2px 2px;
+  transform:translateY(-1px) rotate(-45deg);
+}
+.pdr-method input:checked:disabled {
+  opacity:1;border-color:transparent;border-radius:50%;
+  background:var(--tpl-go-wash);color:var(--tpl-chip-go-text);
+}
+@media (forced-colors:active) {.pdr-method input {appearance:auto}}
+.pdr-method:has(input:enabled):hover {background:var(--tpl-surface)}
+.pdr-dialog .pdr-methods .pdr-method:has(input:checked:enabled) {color:var(--tpl-ink);background:var(--tpl-surface)}
+.pdr-method:has(input:disabled) {cursor:default}
+.pdr-method .pdr-sent {flex:none}
+.pdr-dialog .pdr-footer {
+  flex:none;display:flex;gap:12px;align-items:center;justify-content:flex-end;
+  border-top:1px solid var(--tpl-line);padding:16px var(--inset);background:white;
+}
+.pdr-dialog .pdr-status {display:flex;align-items:center;gap:4px 14px;flex-wrap:wrap;min-height:24px;margin-right:auto}
+.pdr-dialog .pdr-footer .tp-site-button {min-height:42px;white-space:nowrap;justify-content:center}
+.pdr-dialog .pdr-footer .pdr-submit:disabled {opacity:1;background:var(--tpl-surface);color:#818d9a;border-color:var(--tpl-line)}
+@media(max-width:739px) {
+  .pdr-dialog .pdr-methods {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px) {
+  .pdr-card .pdr-dialog {--inset:18px;width:calc(100vw - 24px);max-height:calc(100dvh - 24px)}
+  .pdr-dialog .pdr-methods .pdr-method {padding:2px;gap:6px;min-height:44px}
+  .pdr-dialog .pdr-answers {gap:6px}
+  .pdr-dialog .pdr-answers button {min-width:54px;min-height:40px}
+  .pdr-dialog .pdr-count input {width:114px}
+  .pdr-pair .pdr-questions .pdr-item {column-gap:10px}
+  .pdr-dialog .pdr-footer {gap:10px;padding-block:12px;flex-wrap:wrap}
+  .pdr-dialog .pdr-footer .tp-site-button {flex:1;padding-inline:10px}
+  .pdr-dialog .pdr-status {flex:1 0 100%;justify-content:space-between}
+  .pdr-dialog .pdr-tabs {gap:18px}
+  .pdr-pair .pdr-questions .pdr-existing {display:flex;flex-wrap:wrap;justify-content:space-between}
+  .pdr-existing .pdr-prompt {flex:1 0 100%}
+  .pdr-existing .pdr-edit[aria-expanded=true] {order:2}
+}
+@media(max-width:360px) {
+  .pdr-card .pdr-dialog {--inset:14px}
+  .pdr-dialog .pdr-tabs {gap:12px}
+  .pdr-dialog .pdr-tabs button {gap:3px;font-size:13px}
+  .pdr-dialog .pdr-answers button {min-width:48px}
+  .pdr-dialog .pdr-methods {grid-template-columns:1fr}
+}
+@media(max-height:530px) {
+  .pdr-dialog .pdr-head {padding-block:10px}
+  .pdr-dialog .pdr-head .pdr-location {display:none}
+  .pdr-dialog .pdr-body {padding-block:10px}
+  .pdr-dialog .pdr-footer {padding-block:10px}
+}
+@media(prefers-reduced-motion:no-preference) {
+  .pdr-card :is(button,.pdr-method) {transition:color .15s,background-color .15s,border-color .15s}
+  .pdr-dialog[open] {animation:pdr-reveal .16s ease-out}
+  @keyframes pdr-reveal {from {opacity:0;transform:translateY(6px)}}
+}

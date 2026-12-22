@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 192 68">
+  <defs>
+    <linearGradient id="west">
+      <stop stop-color="#fff"/>
+      <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="south" x2="0" y2="1">
+      <stop offset=".45" stop-color="#fff" stop-opacity="0"/>
+      <stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+  </defs>
+  <path fill="#e8f4fc" d="M0 0h192v68H0z"/>
+  <g transform="rotate(-14 120 30)">
+    <path fill="#cee7fa" d="M49 4h32v21H49zM123 38h29v22h-29zM168-9h27v34h-27z"/>
+    <path stroke="white" stroke-width="3" fill="none" d="M0 4h212M0 25h212M0 38h212M0 60h212M49-24v116M81-24v116M105-24v116M123-24v116M152-24v116M168-24v116M195-24v116"/>
+    <path stroke="#fff" stroke-width="6" fill="none" d="M0 38h212M105-24v116"/>
+    <path stroke="#0a8acf" stroke-width="3" fill="none" stroke-linecap="round" d="M66 25h34q5 0 5 5v3q0 5 5 5h42"/>
+    <circle cx="66" cy="25" r="4.5" fill="white" stroke="#0a8acf" stroke-width="2.5"/>
+  </g>
+  <path fill="url(#west)" d="M0 0h192v68H0z"/>
+  <path fill="url(#south)" d="M0 0h192v68H0z"/>
+  <path fill="#087dc0" stroke="#fff" stroke-width="1.6" d="M153 39c-2-2-11-11-11-18a11 11 0 1 1 22 0c0 7-9 16-11 18Z"/>
+  <circle cx="153" cy="21" r="4" fill="#fff"/>
+</svg>

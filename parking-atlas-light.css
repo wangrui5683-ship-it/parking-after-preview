@@ -1,0 +1,246 @@
+@font-face {
+  font-family: Inter;
+  src: url("assets/fonts/inter-latin.woff2") format("woff2");
+  font-weight: 100 900; font-display: swap;
+}
+html {
+  --second-font: Inter, system-ui, sans-serif;
+  --compare-ink: #122435;
+  --compare-heading: 620 clamp(23px,1.9vw,28px)/1.3 var(--second-font);
+  scroll-padding-top: 78px;
+}
+/* The two groups follow the gallery's main image and secondary images. */
+#tp-main .atlas-hero {
+  --atlas-columns:minmax(0,2.55fr) repeat(2,minmax(0,1fr));
+  --atlas-gutter:12px;
+}
+#tp-main .atlas-hero .second-toolbar {padding-block:15px 31px}
+#tp-main .atlas-hero .second-toolbar .poi-actions {gap:10px}
+#tp-main .atlas-hero .second-tools .poi-actions button {color:#30475e; padding-inline:10px}
+#tp-main .atlas-hero .second-tools .poi-actions button:is(:hover,:focus-visible,[aria-pressed=true]) {background:#edf7ff; color:var(--compare-link)}
+#tp-main .atlas-heading {
+  --atlas-meta-size:14px;
+  display:grid; grid-template-columns:var(--atlas-columns); gap:var(--atlas-gutter);
+  align-items:center; margin-bottom:25px;
+}
+#tp-main .atlas-heading:has(.second-booking-entry[hidden]) {grid-template-columns:1fr}
+#tp-main .atlas-heading .tp-services-provider__intro {gap:10px; padding-right:16px}
+#tp-main .atlas-heading h1 {
+  color:var(--compare-ink); font-size:clamp(28px,2.5vw,32px); line-height:1.25;
+  font-weight:600; letter-spacing:-.035em;
+}
+#tp-main .atlas-heading .lot-identity {
+  width:100%; gap:12px 24px; font:400 var(--atlas-meta-size)/1.5 var(--second-font); color:var(--compare-muted)
+}
+#tp-main .atlas-heading #poi-lot-facts {display:contents; font:inherit; color:inherit}
+#tp-main .atlas-heading #poi-lot-facts .atlas-location {
+  order:-2; flex-basis:100%; flex-wrap:wrap; gap:4px 11px;
+}
+#tp-main .atlas-heading #poi-lot-facts .tp-services-provider__status-where {
+  display:inline-flex; align-items:center; flex:0 1 auto; min-width:0; gap:6px; color:#344e66;
+}
+#tp-main .atlas-heading #poi-lot-facts .lot-distance {
+  display:inline-flex; align-items:center; gap:11px; white-space:nowrap;
+  margin:0; color:var(--compare-muted);
+}
+#tp-main .atlas-heading #poi-lot-facts .lot-distance::before {margin:0}
+#tp-main .atlas-heading #poi-lot-facts .lot-distance svg {display:none}
+#tp-main .atlas-heading #poi-lot-facts .lot-distance:only-child::before {display:none}
+#tp-main .atlas-heading #poi-lot-facts svg,
+#tp-main .atlas-heading #poi-lot-facts .lot-hours::before,
+#tp-main .atlas-availability svg {color:var(--tpl-ink-soft)}
+#tp-main .atlas-heading #poi-rating-summary {order:-1}
+#tp-main .atlas-heading .tp-data-rating {font:400 var(--atlas-meta-size)/1.5 var(--second-font)}
+#tp-main .atlas-heading .tp-data-rating__value {font:inherit; font-weight:600}
+#tp-main .atlas-heading .tp-data-rating__mark :is(img,svg) {width:16px; height:16px}
+#tp-main .atlas-heading .lot-identity .poi-rating-count {font:inherit}
+#tp-main .atlas-heading .second-entry-slot {grid-column:2/-1}
+#tp-main .atlas-heading .second-booking-entry {
+  --quote-gap:8px;
+  display:grid; grid-template-columns:minmax(0,1fr) auto; gap:var(--quote-gap) 18px;
+  align-content:center; padding:20px 24px; border-radius:15px;
+  font:400 var(--atlas-meta-size)/1.5 var(--second-font);
+  font-variant-numeric:tabular-nums;
+  background:linear-gradient(115deg,#f5f8fc,#eef6fd);
+}
+#tp-main .atlas-quote {display:contents}
+#tp-main .atlas-heading .second-booking-prices {
+  grid-row:1/3; display:flex; flex-flow:row nowrap; align-self:stretch; align-items:stretch;
+  justify-content:space-around; gap:16px; padding-right:10px;
+}
+#tp-main .atlas-heading [data-from-rate] {
+  display:grid; grid-template-rows:auto 1fr; align-items:center; gap:var(--quote-gap);
+  color:var(--compare-muted); white-space:nowrap;
+}
+#tp-main .atlas-heading [data-from-rate] strong {
+  color:var(--compare-ink); font:600 26px/1.15 var(--second-font); letter-spacing:-.03em;
+}
+#tp-main .atlas-availability {
+  grid-area:1/2; display:flex; align-items:center; justify-content:center; gap:6px;
+  color:var(--compare-muted); white-space:nowrap;
+}
+#tp-main .atlas-availability svg {width:16px; height:16px}
+#tp-main .atlas-heading .second-reserve {
+  grid-area:2/2; min-width:182px; min-height:48px; border-radius:11px; gap:11px; padding-inline:18px;
+  font:600 14px/1.5 var(--second-font);
+}
+#tp-main .atlas-heading .second-booking-entry:has(.second-booking-prices[hidden]) {
+  display:flex; flex-direction:column; align-items:stretch;
+}
+#tp-main .atlas-heading .second-booking-prices:has([data-from-rate][hidden]) {justify-content:start}
+#tp-main :is(.atlas-hero,.atlas-reading,.lot-bottom) a,
+#tp-main .lot-identity .poi-rating-count,
+#tp-main .lot-discovery .poi-nearby-item:hover strong {text-decoration:none}
+#tp-main .lot-identity .poi-rating-count {color:var(--compare-link)}
+#tp-main .lot-identity .tp-data-rating:hover .poi-rating-count,
+#tp-main :is(.atlas-reading,.lot-bottom) .tp-site-link:hover {color:var(--tpl-blue-strong)}
+#tp-main .atlas-hero .guide-photo-grid {height:clamp(310px,min(27.6vw,44vh),394px)}
+#tp-main .atlas-hero .guide-photo-grid[data-count="4"] {
+  grid-template-columns:var(--atlas-columns);
+  grid-template-rows:1fr 1fr;
+}
+#tp-main .atlas-hero [data-count="4"] button:first-child {grid-row:1/3}
+#tp-main .atlas-hero [data-count="4"] button:last-child {grid-column:2/4}
+#tp-main .atlas-hero .guide-photo-grid button {border-radius:15px}
+#tp-main .atlas-hero .guide-filmstrip {--photo-gap:var(--atlas-gutter)}
+#tp-main .atlas-hero .guide-photo-tools .study-all-photos {padding:10px 16px}
+/* Selection remains visible without an underline, including when the bar sticks. */
+#tp-main .atlas-nav {
+  position:sticky; top:0; z-index:16; margin-top:18px;
+  background:rgb(255 255 255/.97); backdrop-filter:blur(14px);
+}
+#tp-main .atlas-nav:has(.atlas-quick.is-visible) {box-shadow:0 6px 16px -10px #12243530}
+#tp-main .atlas-nav .second-wrap {display:flex; min-height:68px; gap:16px; align-items:center; justify-content:space-between}
+#tp-main .atlas-index {display:flex; align-items:center; gap:clamp(6px,1vw,16px); overflow:auto; scrollbar-width:none}
+#tp-main .atlas-index strong {display:none}
+#tp-main .atlas-index a {
+  display:flex; align-items:center; min-height:40px; padding-inline:17px; border-radius:10px; white-space:nowrap;
+  color:var(--compare-muted); text-decoration:none; font:550 15px/1.4 var(--second-font);
+}
+#tp-main .atlas-index a:hover {background:var(--compare-panel); color:var(--compare-ink)}
+#tp-main .atlas-index a[aria-current] {color:var(--compare-link); background:#eaf5fe; font-weight:620}
+#tp-main .atlas-index a:focus-visible {outline-offset:-3px}
+#tp-main .atlas-quick {display:none; align-items:center; gap:20px; color:var(--compare-ink)}
+#tp-main .atlas-quick strong {font:570 14px/1.4 var(--second-font); white-space:nowrap}
+#tp-main .atlas-quick.is-visible, #tp-main .atlas-quick .lot-quick-book {display:flex}
+#tp-main .atlas-reading > * {padding-block:var(--second-gap)}
+#tp-main .atlas-reading > .lot-overview {padding-top:28px}
+#tp-main .atlas-reading > .tp-services-provider__section_address, #tp-main .atlas-reading > #poi-qa {padding-top:24px}
+#tp-main .atlas-reading > #poi-reviews, #tp-main .lot-discovery {border-top:1px solid #e8eef4}
+#tp-main .atlas-reading .lot-overview .tp-services-provider__section-head {display:block; margin-bottom:30px}
+#tp-main #poi-amenities-heading {margin-bottom:10px}
+#tp-main .atlas-reading #poi-amenities:has(.facility-group) {grid-template-columns:repeat(4,minmax(0,1fr)); gap:26px 18px}
+#tp-main .atlas-reading #poi-amenities > .facility-group h3 {font-size:16px}
+#tp-main .atlas-reading .second-directions {
+  grid-template-columns:minmax(520px,1.07fr) minmax(0,.93fr); gap:clamp(28px,3.6vw,56px)
+}
+#tp-main .atlas-reading .lot-feedback {grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:clamp(32px,5vw,76px)}
+#tp-main .atlas-reading .lot-scores {background:#f5f8fb; border-radius:16px; padding:26px}
+#tp-main .atlas-reading .lot-entries .tpl-slot-reviews__list > li {border:0; padding-block:14px}
+#tp-main .atlas-reading .lot-entries .tpl-slot-reviews__list > li:first-child {padding-top:0}
+#tp-main .atlas-reading .lot-scores .tpl-slot-reviews__head, #tp-main .atlas-reading .tpl-slot-reviews__app,
+#tp-main #poi-qa .tpl-qa__item, #tp-main .lot-discovery .compare-nearby > section,
+#tp-main .lot-discovery .poi-nearby-item + .poi-nearby-item {border:none}
+#tp-main .atlas-reading .tpl-slot-reviews__app {padding-top:0}
+#tp-main #poi-qa .tpl-qa__list {display:grid; gap:8px}
+#tp-main #poi-qa .tpl-qa__q {background:#f6f8fb; padding-inline:20px; border-radius:12px}
+#tp-main #poi-qa .tpl-qa__q:has(summary:hover) {background:#eff5fb}
+#tp-main .lot-discovery .poi-nearby-item {padding-block:15px}
+#tp-main .lot-discovery .compare-nearby > section:last-child {padding-top:16px}
+@media(max-width:1199px) {
+  #tp-main .atlas-index {gap:5px}
+  #tp-main .atlas-heading .second-booking-entry {padding:18px; column-gap:12px; font-size:13px}
+  #tp-main .atlas-heading .second-booking-prices {gap:12px; padding:0}
+  #tp-main .atlas-heading .second-reserve {min-width:156px; padding-inline:12px; min-height:45px}
+  #tp-main .atlas-heading .lot-identity {column-gap:18px}
+}
+@media(min-width:769px) and (max-width:1199px) {
+  #tp-main .atlas-index a {padding-inline:12px}
+}
+@media(max-width:1050px) {
+  #tp-main .atlas-reading #poi-amenities:has(.facility-group) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #tp-main .atlas-quick {gap:12px}
+  #tp-main .atlas-reading .lot-feedback {grid-template-columns:minmax(0,1fr)}
+}
+@media(max-width:940px) {
+  #tp-main .atlas-reading .second-directions {grid-template-columns:1fr; gap:24px}
+  #tp-main .atlas-reading .guide-map #poi-map {min-height:230px}
+  #tp-main .atlas-index a {font-size:14px; padding-inline:9px}
+  #tp-main .atlas-quick strong {font-size:13px}
+  #tp-main .atlas-nav .lot-quick-book {gap:12px}
+  #tp-main .atlas-nav .lot-quick-book span {padding:10px 14px}
+}
+@media(min-width:769px) and (max-width:825px) {
+  #tp-main .atlas-quick strong {display:none}
+}
+@media(max-width:768px) {
+  html {scroll-padding-top:58px}
+  #tp-main .atlas-hero .second-toolbar {padding-block:10px 22px}
+  #tp-main .atlas-hero .second-toolbar .poi-actions {gap:0}
+  #tp-main .atlas-heading {grid-template-columns:1fr; gap:18px; margin:0 0 16px}
+  #tp-main .atlas-heading .tp-services-provider__intro {gap:9px; padding:0}
+  #tp-main .atlas-heading .second-entry-slot {grid-column:1}
+  #tp-main .atlas-heading .second-booking-entry {--quote-gap:7px; padding:16px; column-gap:14px}
+  #tp-main .atlas-heading .second-reserve {min-height:43px}
+  #tp-main .atlas-hero .guide-filmstrip {--photo-gap:6px}
+  #tp-main .atlas-heading h1 {font-size:clamp(24px,6.7vw,30px)}
+  #tp-main .atlas-hero .guide-photo-grid {height:clamp(200px,48vw,300px)}
+  #tp-main .atlas-hero .guide-photo-grid button {border-radius:10px}
+  #tp-main .atlas-hero .guide-photo-tools .study-all-photos {padding:7px 11px}
+  #tp-main .atlas-nav {margin-top:6px; backdrop-filter:none; background:white}
+  #tp-main .atlas-nav .second-wrap {min-height:56px}
+  #tp-main .atlas-index a {min-height:36px}
+  #tp-main .atlas-quick.is-visible {
+    position:fixed; inset:auto 0 0; z-index:1100; background:white; padding:12px 20px max(12px,env(safe-area-inset-bottom));
+    box-shadow:0 -5px 20px #1224350d; justify-content:space-between;
+  }
+  #tp-main .atlas-quick strong {white-space:normal; text-wrap:balance}
+  #tp-main .atlas-reading > .lot-overview {padding-top:20px}
+  #tp-main #poi-qa .tpl-qa__q {padding-inline:14px}
+  #tp-main .atlas-reading .lot-scores {padding:18px}
+  #tp-main .atlas-reading #poi-amenities > .facility-group h3 {font-size:15px}
+}
+@container second-atlas (max-width:400px) {
+  #tp-main .atlas-heading .second-booking-entry {padding:16px 14px; column-gap:10px; font-size:12px}
+  #tp-main .atlas-heading [data-from-rate] strong {font-size:24px}
+  #tp-main .atlas-heading .second-reserve {min-width:132px}
+  #tp-main .atlas-heading .second-reserve svg {display:none}
+  #tp-main .atlas-availability {gap:4px}
+}
+@container second-atlas (max-width:340px) {
+  #tp-main .atlas-heading .second-booking-entry {grid-template-columns:1fr; gap:12px}
+  #tp-main .atlas-heading .second-booking-prices {grid-area:1/1; justify-content:start; gap:26px}
+  #tp-main .atlas-heading [data-from-rate] {gap:3px}
+  #tp-main .atlas-heading .atlas-availability {grid-area:2/1; justify-content:start}
+  #tp-main .atlas-heading .second-reserve {grid-area:3/1}
+}
+@media(min-width:769px) and (max-width:950px), (max-width:525px) {
+  #tp-main .atlas-heading {--atlas-meta-size:13px}
+  #tp-main .atlas-heading .lot-identity {gap:9px 16px}
+  #tp-main .atlas-heading #poi-lot-facts .atlas-location {display:contents}
+  #tp-main .atlas-heading #poi-lot-facts .tp-services-provider__status-where {
+    order:-4; flex-basis:100%; align-items:baseline;
+  }
+  #tp-main .atlas-heading #poi-lot-facts .tp-services-provider__status-where svg {align-self:start; margin-top:2px}
+  #tp-main .atlas-heading #poi-lot-facts .lot-distance {order:-2; grid-column:2; gap:6px}
+  #tp-main .atlas-heading #poi-lot-facts .lot-distance svg {display:block}
+  #tp-main .atlas-heading #poi-lot-facts .lot-distance::before {display:none}
+  #tp-main .atlas-heading .lot-identity:has(.lot-distance) {
+    display:grid; grid-template-columns:max-content minmax(0,1fr);
+  }
+  #tp-main .atlas-heading .lot-identity .tp-services-provider__status-where {grid-column:1/-1}
+  #tp-main .atlas-heading #poi-lot-facts .lot-highway {order:-3}
+}
+@media(max-width:525px) {
+  #tp-main .atlas-hero .guide-photo-grid[data-count="4"] {grid-template-columns:1fr 1fr 1fr; grid-template-rows:2.25fr 1fr; height:75vw}
+  #tp-main .atlas-hero [data-count="4"] button:first-child {grid-column:1/-1; grid-row:1}
+  #tp-main .atlas-hero [data-count="4"] button:last-child {grid-column:auto}
+  #tp-main .atlas-hero .guide-photo-tools {top:10px; bottom:auto}
+  #tp-main .atlas-reading #poi-amenities > .facility-group li {font-size:14px; gap:6px}
+}
+@media(max-width:389px) {
+  #tp-main .atlas-reading #poi-amenities:has(.facility-group) {grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:no-preference) {
+  #tp-main .atlas-index a {transition:color .16s ease,background-color .16s ease}
+}

@@ -1,0 +1,70 @@
+html[data-specimen="questions"] #tp-main .services-plan .poi-fact-comparison {
+  & .poi-header-caption {gap:6px 12px}
+  & .qa-source {flex-basis:100%;font:400 14px/1.5 system-ui,sans-serif;color:#c9dced;overflow-wrap:anywhere;text-decoration:none}
+  & a.qa-source:hover {color:white;text-decoration:underline}
+  & .qa-omitted {padding:24px;border:1px dashed #bdccda;border-radius:12px;color:var(--tpl-ink-secondary);font:400 15px/1.6 system-ui,sans-serif}
+  & .qa-omitted strong {color:#344b60;font-weight:600}
+  & .qa-omitted p {margin:4px 0 0}
+  & .qa-notes {
+    grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px 48px;
+    border-top:var(--page-rule);padding-top:28px;color:var(--tpl-ink-secondary);font:400 15px/1.75 system-ui,sans-serif;
+    & h3 {grid-column:1/-1;color:var(--tpl-ink);margin:0;font:600 19px/1.5 system-ui,sans-serif}
+    & p {margin:0}
+    & strong {display:block;color:var(--tpl-ink);margin-bottom:6px;font-weight:600}
+    @media(max-width:1000px){grid-template-columns:1fr}
+  }
+}
+html:is([data-specimen="questions"],[data-poi-sample]) #tp-main .services-details :is(#poi-qa,.qa-specimen) {
+  container:qa / inline-size;
+  color:var(--tpl-ink);font:400 14px/22px var(--tpl-font-body);
+  & [hidden] {display:none!important}
+  & .qa-title {margin:0 0 24px;font:var(--compare-heading);letter-spacing:-.2px}
+  & .tpl-qa__list {display:grid;grid-template-columns:minmax(0,1fr);gap:12px;list-style:none;margin:0;padding:0}
+  & .tpl-qa__item {margin:0;border:0;background:transparent}
+  & .tpl-qa__q {--qa-gutter:20px;background:var(--tpl-surface);border-radius:12px;padding-inline:var(--qa-gutter)}
+  & .tpl-qa__item.is-targeted .tpl-qa__q {background:var(--tpl-blue-wash);--qa-outline:var(--tpl-blue)}
+  & .tpl-qa__item .tpl-qa__q > summary {padding-block:16px}
+  & .tpl-qa__summary:hover .tpl-qa__question {color:var(--tpl-blue-strong)}
+  & .tpl-qa__text {gap:4px;overflow-wrap:anywhere}
+  & .tpl-qa__chevron {margin-top:0;background:transparent;transform:rotate(90deg)}
+  & .tpl-qa__q[open] .tpl-qa__chevron {color:var(--tpl-blue);transform:rotate(-90deg)}
+  & :is(.tpl-qa__meta,.tpl-qa__note,.tpl-qa__answer-meta,.qa-counter), & textarea::placeholder {font:400 14px/22px var(--tpl-font-body);color:var(--tpl-ink-secondary)}
+  & .tpl-qa__count_answered {font-weight:500;color:var(--tpl-blue)}
+  & .tpl-qa__more[open] .tpl-qa__list {margin-top:12px}
+  & :is(.tpl-qa__more-summary,.tpl-qa__write) {font:500 14px/22px var(--tpl-font-body);color:var(--tpl-blue);cursor:pointer}
+  & .tpl-qa__answer-meta-row {flex-wrap:wrap;gap:2px 4px}
+  & .tpl-qa__answer-actions {margin:0}
+  & .tpl-qa__answer-action {width:32px;height:32px}
+  & [data-tp-answer-edit] {color:var(--tpl-blue)}
+  & [data-tp-answer-edit]:hover {color:var(--tpl-blue-strong)}
+  & .tpl-qa__compose {background:white;margin:12px 0 0}
+  & .tpl-qa__actions {justify-content:flex-end;flex-wrap:wrap}
+  & .tpl-qa__actions button:disabled {opacity:.55;cursor:wait}
+  & [data-tp-qa-ask] {display:flex;width:fit-content;gap:6px;margin-top:16px}
+  & [data-tp-qa-ask][aria-expanded=true] {display:none}
+  & [data-tp-qa-list="primary"]:empty ~ :is([data-tp-qa-ask],[data-tp-qa-form="question"]) {margin-top:0}
+  & .tpl-save-notice {position:static;transform:none;margin:18px 0 0;width:auto;max-width:none}
+  @container qa (max-width:520px) {
+    & .tpl-qa__q {--qa-indent:0px;--qa-gutter:14px}
+    & .tpl-qa__summary {gap:8px}
+    & .tpl-qa__actions {gap:8px}
+    & .tpl-qa__actions button {padding:0 10px}
+  }
+}
+#tp-main .qa-specimen:has(> .qa-delete-preview) {position:relative}
+#tp-main .qa-delete-preview {
+  position:absolute;inset:-14px;z-index:1;display:grid;place-items:center;
+  background:#001a345c;border-radius:12px;
+  & .qa-delete-dialog {position:static}
+}
+#tp-main .qa-login-frame {
+  margin-top:20px;padding:24px 12px;background:#102f5033;border-radius:12px;
+}
+.qa-login, #tp-main .qa-login-frame .qa-login {
+  margin:auto;padding:28px;border:0;border-radius:16px;box-sizing:border-box;width:min(410px,100%);color:#021a34;
+  background:white;text-align:left;box-shadow:0 12px 52px #001a3430;font:400 14px/1.6 var(--tpl-font-body);
+  &::backdrop {background:#001a345c}
+  & h2 {font:600 22px/1.35 var(--tpl-font-head);margin:0}
+  & p {margin:12px 0;color:#526272}
+  & div {display:flex;justify-content:flex-end;gap:10px;margin-top:24px}
+}

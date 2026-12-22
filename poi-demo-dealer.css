@@ -1,0 +1,233 @@
+/* Dealer service, local gallery only. Commercial placements stay independent
+   of the unclaimed-shop block, Nearby, and the driver-reporting sections. */
+[data-poi-sample="shop"] #tp-main.demo-location, :is([data-specimen="sponsors"],[data-specimen="nearest"]) #tp-main .fact-example {
+  & #poi-qa :is(.tpl-qa__meta,.tpl-qa__answer-meta) {text-wrap:balance;overflow-wrap:anywhere}
+  & #poi-qa :is(time,.tpl-qa__count) {white-space:nowrap}
+  & .services-details .poi-address-list .tpl-slot-inline:has(.dealer-open) {flex-wrap:wrap;gap:6px}
+  & .dealer-open {display:inline-flex;align-items:center;gap:3px;white-space:nowrap;margin-left:auto}
+  & .dealer-open svg {width:16px;height:16px}
+  & #poi-phone a {color:inherit;text-decoration:none}
+  & .demo-contact {--field-label:400 14px/20px var(--tpl-font-body)}
+  & .dealer-hours {border-bottom:var(--page-rule);padding-bottom:20px;margin-bottom:20px}
+  & .dealer-today {display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  & .dealer-today h3 {margin:0;font:600 18px/26px var(--tpl-font-head)}
+  & .dealer-today span {
+    color:#016a44;background:#eafcf2;border-radius:24px;padding:4px 12px;
+    text-transform:uppercase;font:600 14px/20px var(--tpl-font-body);
+  }
+  & .dealer-hours .demo-hours {color:var(--tpl-ink);font:var(--field-value)}
+  & .dealer-hours .demo-hours summary {justify-content:space-between;gap:6px}
+  & .dealer-hours .demo-hours-list li {grid-template-columns:88px 1fr}
+  & .dealer-hours > p {margin-top:6px;text-align:center}
+  & .dealer-hours .dealer-phone {margin-top:16px}
+  & .dealer-phone [data-call-feedback] {
+    margin-top:6px;color:var(--tpl-ink-secondary);font:400 14px/20px var(--tpl-font-body);text-align:center;
+  }
+  & .dealer-phone [data-call-phone-line] {color:var(--tpl-ink);font-weight:500;user-select:all}
+  & .dealer-phone [data-call-copied-line] {color:var(--tpl-blue-strong)}
+  & .demo-contact-actions {display:block;margin-top:16px}
+  & :is(.demo-contact-actions,.dealer-phone) .tp-site-button {width:100%}
+  & .dealer-stores {display:flex;align-items:center;justify-content:center;gap:12px;margin-top:16px}
+  & .dealer-stores a {flex:0 1 130px;min-width:0}
+  & .dealer-stores img {width:100%;display:block;height:auto}
+  & :is(.dealer-sponsors,.dealer-related,.dealer-stores) :focus-visible {
+    outline:2px solid var(--tpl-blue);outline-offset:2px;
+  }
+  & .dealer-related {margin-block:var(--section-space);padding-top:var(--section-space);border-top:var(--page-rule)}
+  & .dealer-related h3 {margin:0 0 var(--heading-gap);font:var(--compare-heading)}
+  & .dealer-related > div {display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+  & .dealer-related a {display:inline-flex;gap:8px;align-items:center;justify-self:start;text-decoration:none}
+  & .dealer-related img {width:20px;height:20px;flex:none}
+  & .lot-bottom .tpl-slot-footnote {
+    display:flex;align-items:baseline;gap:12px 24px;flex-wrap:wrap;justify-content:space-between;
+    padding:22px 0 0;margin:0;border-top:var(--page-rule);text-align:left;
+  }
+  & .tpl-slot-footnote strong {font-weight:500;color:var(--tpl-ink)}
+  @media(min-width:769px) and (max-width:830px) {
+    & .services-plan .services-details #poi-amenities > .facility-group {grid-template-columns:128px minmax(0,1fr)}
+  }
+  @media(max-width:768px) {
+    & .demo-mobile {grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:start;gap:8px}
+    & .demo-mobile .tp-site-button {padding-inline:8px}
+    & .dealer-open {margin-left:0}
+  }
+}
+
+/* Each example on board 14 uses its own width, independent of board zoom. */
+html[data-specimen="sponsors"] #tp-main .services-plan .poi-fact-comparison.extra-sheet {
+  /* Let short examples follow one another without waiting for the six-card list. */
+  display:block;columns:1260px 2;column-gap:64px;
+  & .fact-example {max-width:none;break-inside:avoid;margin-bottom:72px}
+  & .discover-rules {column-span:all}
+  & .sponsor-mobile-preview {
+    width:min(390px,100%);margin-inline:auto;
+    --second-pad:16px;--section-space:28px;--heading-gap:16px;
+    --compare-heading:600 19px/26px var(--tpl-font-head);
+    & .dealer-sponsor-title {align-items:start}
+    & .dealer-sponsor-title > span {padding-top:4px}
+  }
+}
+#tp-main .dealer-sponsors.in-row {
+  container:sponsors / inline-size;
+  width:100%;min-width:0;margin:0;padding:0;border:0;
+  color:var(--tpl-ink);font:400 14px/1.5 var(--tpl-font-body);
+  background:#f2f4f6;
+  &:not(:has(.dealer-ad)) {display:none}
+  & .dealer-sponsor-inner {
+    width:min(1200px,100% - 2 * var(--second-pad));margin-inline:auto;
+    border-top:0;padding-block:var(--section-space);
+  }
+  & .dealer-sponsor-title {display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:var(--heading-gap)}
+  & .dealer-sponsor-title h2 {
+    margin:0;color:var(--tpl-ink);font:var(--compare-heading);letter-spacing:normal;text-wrap:balance;
+  }
+  & .dealer-sponsor-title > span {color:var(--tpl-ink-secondary);font:400 14px/1.5 var(--tpl-font-body)}
+  & .dealer-track {display:flex;flex-direction:column;gap:var(--poi-row-gap,16px)}
+  & .dealer-list-card {
+    border-radius:12px;background:white;
+    box-shadow:0 1px 2px rgb(1 25 50 / 5%);transition:box-shadow .15s;
+  }
+  & .dealer-ad:is(:hover,:focus-within) {box-shadow:0 0 0 1px var(--tpl-blue),var(--services-shadow)}
+  & span.dealer-mark {display:grid;place-items:center;background:var(--tpl-blue-wash);color:var(--tpl-blue-strong);font:600 12px/1 var(--tpl-font-body)}
+  & .dealer-who {min-width:0}
+  & .dealer-who h3 {margin:0;letter-spacing:normal;color:var(--tpl-ink)}
+  & .dealer-who a {
+    display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit;font:inherit;
+    & > span:first-child {overflow-wrap:anywhere}
+    &:is(:hover,:focus-visible) {color:var(--tpl-blue)}
+  }
+  & [data-state="closed"] {color:var(--tpl-danger-text,#b2342b)}
+  & [data-state="open"] {color:var(--tpl-go-text)}
+  & .dealer-media {position:relative;overflow:hidden}
+  & .dealer-creative {display:block;height:100%}
+  & .dealer-creative img {display:block;width:100%;height:100%;object-fit:cover}
+  & .dealer-media button {
+    display:grid;place-items:center;position:absolute;top:50%;transform:translateY(-50%);
+    border:0;border-radius:50%;width:30px;height:30px;padding:0;background:white;color:var(--tpl-ink);
+    cursor:pointer;box-shadow:0 2px 8px #00193630;
+  }
+  & .dealer-media button:first-of-type {left:8px}
+  & .dealer-media button:first-of-type svg {transform:rotate(180deg)}
+  & .dealer-media button:last-of-type {right:8px}
+  & .dealer-media button svg {width:18px;height:18px}
+  & .dealer-media button:hover {color:var(--tpl-blue)}
+  & .dealer-media > span {position:absolute;bottom:6px;right:8px;background:#001936cc;color:white;font-size:12px;padding:2px 8px;border-radius:6px;pointer-events:none}
+  & .dealer-ad-actions svg {width:16px;height:16px;flex:none}
+  & .dealer-ad-actions .is-revealed {user-select:text}
+  & .dealer-ad-actions .tp-site-button:focus-visible,
+  & .dealer-media button:focus-visible {outline:2px solid var(--tpl-blue-strong);outline-offset:2px}
+
+  @container sponsors (width < 768px) {
+    & .dealer-ad:nth-child(n+4) {display:none}
+    & .dealer-list-card .dealer-kind {display:none}
+  }
+
+  /* All counts share the ImageLeft layout. Empty grid rows contribute no spacing. */
+  & .dealer-list-card {
+    --ad-width:320px;
+    display:grid;grid-template-columns:42px var(--ad-width) minmax(0,1fr) auto;
+    /* Span the info block so the 36px actions never set the title row height. */
+    grid-template-areas:"mark name name actions" "mark summary summary actions" "mark facts facts actions" ". media copy copy";
+    align-items:start;padding:20px 24px 24px;border:0;
+    font:400 14px/20px var(--tpl-font-body);
+    & .dealer-ad-head {display:contents}
+    & .dealer-mark {grid-area:mark;align-self:start;margin-top:8px;width:32px;height:32px}
+    & .dealer-who {grid-area:name;align-self:center}
+    & h3 {font:600 16px/22px var(--tpl-font-body)}
+    & .dealer-summary {
+      grid-area:summary;display:flex;align-items:start;flex-wrap:wrap;gap:2px 25px;overflow:clip;
+      margin:var(--poi-text-gap) 0 0;color:var(--tpl-ink-secondary);font:var(--poi-secondary);
+    }
+    /* Match the detail header and clip the leading divider on each wrapped line. */
+    & .dealer-summary > span {position:relative;min-width:0;overflow-wrap:anywhere}
+    & .dealer-summary > span + span::after {
+      content:"";position:absolute;left:-13px;top:4px;height:14px;
+      border-left:1px solid var(--tpl-line-strong);pointer-events:none;
+    }
+    & .dealer-summary [data-state] {font:var(--poi-primary)}
+    & .dealer-rating {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+    & .dealer-rating-dot {color:var(--tpl-ink-soft)}
+    & .dealer-score {display:inline-flex;align-items:center;gap:6px;white-space:nowrap;color:var(--tpl-warn);font-weight:500}
+    & .dealer-score svg {width:16px;height:16px;fill:currentColor}
+    & .dealer-times {display:inline-flex;align-items:center;flex-wrap:wrap;gap:0 6px}
+    & .dealer-facts {
+      grid-area:facts;min-width:0;display:flex;align-items:center;gap:4px;flex-wrap:wrap;
+      margin:8px 0 0;padding:0;list-style:none;
+    }
+    & .dealer-facts li {padding:2px 9px;background:#f2f4f6;color:var(--tpl-ink-secondary);font-size:12px;font-weight:500;border-radius:4px}
+    & .dealer-media {
+      grid-area:media;margin:14px 0 0;min-width:0;border-radius:12px;border:1px solid #eceff2;
+      aspect-ratio:334 / 120;width:100%;box-sizing:border-box;
+    }
+    &.dealer-photo-ad .dealer-media {aspect-ratio:334 / 206}
+    & .dealer-copy {grid-area:copy;margin:14px 0 0 20px;max-width:620px;color:#33414e}
+    & .dealer-copy strong {display:block;color:var(--tpl-ink);font-weight:600}
+    & .dealer-copy p {margin:2px 0 0}
+    & .dealer-copy ul {margin:2px 0 0;padding-left:16px;list-style:disc}
+    & .dealer-copy li::marker {color:var(--tpl-ink-soft);font-size:11px}
+    & .dealer-ad-actions {display:flex;grid-area:actions;align-self:start;gap:8px;padding:0 0 0 24px;margin:0;flex-wrap:nowrap}
+    & .dealer-ad-actions .tp-site-button {
+      box-sizing:border-box;flex:none;height:36px;min-height:36px;gap:6px;padding:0 16px;
+      justify-content:center;white-space:nowrap;text-transform:uppercase;border-radius:4px;
+      letter-spacing:.04em;font:600 14px/20px var(--tpl-font-body);
+    }
+  }
+  @container sponsors (width < 1200px) {
+    & .dealer-list-card {--ad-width:240px;padding:20px}
+    & .dealer-list-card .dealer-ad-actions .tp-site-button {padding-inline:12px}
+  }
+  @container sponsors (width < 810px) {
+    & .dealer-list-card {
+      grid-template-columns:42px minmax(0,1fr);
+      grid-template-areas:"mark name" "mark summary" "actions actions" "facts facts" "media media" "copy copy";
+      padding:16px;
+      & .dealer-mark {align-self:center;margin-top:0}
+      & .dealer-who a {flex-wrap:wrap;row-gap:var(--poi-text-gap)}
+      & .dealer-ad-actions {margin-top:12px;padding:0;flex-wrap:wrap}
+      & .dealer-ad-actions .tp-site-button {flex:2 1 auto;padding-inline:8px;min-width:max-content}
+      & .dealer-ad-actions .tp-site-button:last-child {order:-1;flex-grow:3}
+      & .dealer-facts {border-top:1px solid var(--tpl-line);margin-top:14px;padding-top:11px}
+      & .dealer-media {margin-top:10px}
+      & .dealer-media + .dealer-copy {display:none}
+    }
+    & .dealer-phone-card {
+      grid-template-columns:28px minmax(0,1fr);
+      column-gap:8px;
+      & .dealer-mark {width:28px;height:28px}
+      & .dealer-summary {gap:2px 8px;align-items:center}
+      & .dealer-summary > span + span::after {content:none}
+      & .dealer-rating > :not(.dealer-score) {display:none}
+      & .dealer-score svg {order:-1}
+      & .dealer-ad-actions .tp-site-button:last-child {order:0}
+      & .dealer-phone-facts {
+        grid-area:facts;
+        margin-top:12px;padding-top:10px;
+        border-top:1px solid var(--tpl-line);
+      }
+      & .dealer-phone-location {
+        display:flex;flex-wrap:wrap;gap:2px 7px;margin:0;
+        color:var(--tpl-ink-secondary);font:var(--poi-secondary);
+      }
+      & .dealer-location-dot {color:var(--tpl-ink-soft)}
+      & .dealer-facts {margin-top:6px;padding:0;border:0}
+    }
+  }
+}
+
+#tp-main .dealer-business-promo {
+  & iframe {display:block;width:100%;height:430px;border:0}
+}
+
+html[data-specimen="business-promo"] #tp-main .services-details .poi-fact-comparison {
+  grid-template-columns:minmax(0,1fr);
+  & .fact-example {max-width:1440px}
+}
+
+/* Keep the contact and routing cards reachable on short screens. */
+@media(min-width:961px) {
+  [data-demo-gallery="regular"][data-poi-sample] body:not([data-artboard]) #tp-main.demo-location .services-plan {
+    --rail-inset:min(40px,100dvh - var(--rail-height,0px) - var(--booking-edge));
+  }
+}
+
+#tp-main .dealer-sponsors.in-row .dealer-who a:not([href]):hover {color:inherit}

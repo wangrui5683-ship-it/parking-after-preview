@@ -1,0 +1,72 @@
+/* Product text only. Board annotations, booking controls, prices and scores
+   keep their own typography. --compare-heading is shared by section titles. */
+html[data-demo-gallery] {
+  --poi-name:600 32px/40px var(--tpl-font-head);
+  --compare-heading:600 22px/30px var(--tpl-font-head);
+  --poi-card-title:600 18px/26px var(--tpl-font-head);
+  --poi-subtitle:600 16px/24px var(--tpl-font-head);
+  --poi-primary:500 14px/22px var(--tpl-font-body);
+  --poi-secondary:400 14px/22px var(--tpl-font-body);
+  --poi-caption:400 12px/18px var(--tpl-font-body);
+  --poi-description-gap:8px;
+}
+
+/* Only the introductory text follows this spacing. A list, map or price
+   immediately after a title keeps the section's normal content gap. */
+/* The shared parking template gives section headings a 22px bottom margin. */
+html[data-demo-gallery] #tp-main .demo-diesel > h2:has(+ .demo-fuel-meta) {
+  margin-bottom:0!important;
+}
+html[data-demo-gallery] #tp-main .services-plan
+  :is(.demo-diesel,.demo-inside,.discover-example,.discover-copy,.rail-intro,.rail-download)
+  > :is(h2,.inside-head) + p,
+html[data-demo-gallery] #tp-main .qa-login-frame .qa-login h2 + p,
+html[data-demo-gallery] .qa-login h2 + p {
+  margin-top:var(--poi-description-gap);
+}
+
+html[data-demo-gallery] #tp-main {
+  & .services-content .poi-top .tp-services-provider__intro h1 {font:var(--poi-name)}
+  & .services-lead .tp-services-provider__crumbs li > span[aria-current],
+  & .listing-gallery .guide-photo-grid button > span,
+  & .services-plan .discover-example .discover-band .discover-kicker {font:var(--poi-caption)}
+  & .listing-gallery .guide-photo-tools .study-all-photos,
+  & .study-gallery-heading .study-all-photos {font:var(--poi-primary)}
+  & .poi-map-fallback p {font:var(--poi-secondary)}
+
+  & .services-plan {
+    & .rail-stack .rail-card h2 {font:var(--poi-card-title)}
+    & .services-details :is(#poi-amenities,.fact-work):has(> .facility-group) > .facility-group h3 {
+      font:var(--poi-secondary);
+    }
+    & :is(.services-more,.poi-fact-comparison) .review-example {
+      & h3, & .review-chart h3, & .review-count {font:var(--poi-subtitle)}
+      & .review-lines .review-meta strong {font:var(--poi-primary)}
+      & .review-lines time {font:var(--poi-caption)}
+    }
+    & .services-more .study-gallery-heading h3,
+    & :is(.detail-discovery,.poi-fact-comparison) .discover-example strong {font:var(--poi-subtitle)}
+    & .demo-places a,
+    & .discover-example :is(.discover-tiles,.discover-list) strong {font:var(--poi-primary)}
+    & .demo-places small,
+    & .discover-example :is(.discover-tiles,.discover-list) span {font:var(--poi-secondary)}
+    & .pdr-pair .pdr-comma {font-size:inherit;font-weight:inherit}
+    & .pdr-pair .pdr-pay-group h4 {font:var(--poi-subtitle)}
+  }
+
+  & .services-details :is(#poi-qa,.qa-specimen) {
+    & .tpl-qa__question, & .tpl-qa__answer-body > p:first-child {font:var(--poi-primary)}
+    & .tpl-qa__answer-body > p strong {font-weight:inherit}
+    & .tpl-qa__q[open] .qa-answer-panel .tpl-qa__compose:not([hidden]) > label {font:var(--poi-subtitle)}
+  }
+
+  & .services-plan .poi-facts .poi-history {
+    & h3 {font:500 14px/24px var(--tpl-font-head)}
+    & .history-chart {font:var(--poi-primary)}
+    & .history-axis, & .history-key, & .history-note {font:var(--poi-caption)}
+  }
+}
+
+/* In Play these dialogs can be mounted outside the main detail column. */
+html[data-demo-gallery] :is(.qa-login,dialog.qa-delete-dialog,.pdr-pair .pdr-head) h2,
+html[data-demo-gallery] #tp-main .qa-login-frame .qa-login h2 {font:var(--poi-card-title)}

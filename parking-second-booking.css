@@ -1,0 +1,157 @@
+#tp-main .second-booking-entry {
+  --reserve-ink: #112840;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  color: var(--reserve-ink);
+  font: 500 15px/1.4 var(--second-font);
+  font-variant-numeric: tabular-nums;
+}
+#tp-main .second-booking-entry button {
+  background: none;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  text-align: start;
+}
+#tp-main .second-booking-prices {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0 14px;
+}
+#tp-main .second-booking-prices button {
+  display: inline-flex;
+  gap: 4px;
+  align-items: baseline;
+  color: #536678;
+  white-space: nowrap;
+  min-height: 36px;
+}
+#tp-main .second-booking-prices button strong {font-size: 18px; letter-spacing: -.035em; font-weight: 600}
+#tp-main .second-booking-prices button span {font-size: 14px; font-weight: 450}
+#tp-main .second-booking-prices .is-current {order: -1; color: var(--reserve-ink)}
+#tp-main .second-booking-prices .is-current strong {font-size: 34px; line-height: 1.15; font-weight: 670}
+#tp-main .second-booking-entry button:not(.second-reserve):hover {color: var(--tpl-blue-strong)}
+#tp-main .second-booking-entry .second-reserve {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 14px;
+  min-height: 52px;
+  padding: 0 23px;
+  background: var(--tpl-blue);
+  border-radius: 14px;
+  color: white;
+  font: 630 16px/1.25 var(--second-font);
+  white-space: nowrap;
+}
+#tp-main .second-reserve svg {width: 19px; height: 19px; stroke-width: 1.9}
+#tp-main .second-booking-entry .second-reserve:is(:hover,:focus-visible) {background: var(--tpl-blue-strong)}
+#tp-main .second-booking-message {grid-column: 1/-1; width: 100%; margin: 0; color: var(--tpl-danger-text); font-size: 13px}
+#tp-main .second-entry-slot {container: second-atlas / inline-size}
+html[data-parking-layout="voyage"] #tp-main .second-entry-slot {container-name: second-voyage}
+@container second-atlas (max-width: 420px) {
+  #tp-main .second-booking-prices {flex-direction: column; gap: 4px}
+  #tp-main .second-booking-prices button {min-height: 0}
+  #tp-main .second-booking-prices .is-current strong {font-size: 28px}
+  #tp-main .second-booking-entry .second-reserve {gap: 8px; padding-inline: 18px; font-size: 15px}
+}
+
+@media (max-width: 768px) {
+  #tp-main .second-entry-slot {display: none}
+}
+
+/* The calendar and the return-to-step controls use the shared booking runtime. */
+html:has(.second-booking-layer:not([hidden])) {overflow: hidden; scrollbar-gutter: stable}
+#tp-main .second-booking-layer {
+  display: flex;
+  justify-content: flex-end;
+  position: fixed;
+  inset: 0;
+  z-index: 5000;
+  background: rgb(4 19 39 / 40%);
+  overscroll-behavior: contain;
+}
+#second-booking-drawer {
+  --tp-type-metric-family: var(--second-font);
+  width: min(464px, 100%);
+  display: flex;
+  flex-direction: column;
+  background: white;
+  box-shadow: -12px 0 42px rgb(8 33 54 / 12%);
+  color: #112840;
+  font: 400 14px/1.5 var(--second-font);
+}
+#second-booking-drawer .second-drawer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 18px 22px;
+}
+#second-booking-drawer .second-drawer-bar h2 {margin: 0; font: 650 21px/1.2 var(--second-font); letter-spacing: -.025em; overflow-wrap: anywhere}
+#second-booking-drawer .second-drawer-bar button {
+  display: grid;
+  place-items: center;
+  flex: 0 0 36px;
+  height: 36px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f4f8;
+  color: #133250;
+}
+#second-booking-drawer .second-drawer-bar button:hover {background: #e4f3fd}
+#second-booking-drawer #poi-reservation {
+  --poi-reservation-max-height: 100%;
+  position: relative;
+  flex: 1;
+  top: auto;
+  padding: 0;
+  min-height: 0;
+  width: 100%;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  background: white;
+}
+#second-booking-drawer .tp-services-lot__ribbon {
+  padding: 9px 22px;
+  background: #eff8fe;
+  border-radius: 0;
+  box-shadow: none;
+}
+#second-booking-drawer #poi-booking-host {margin: 0; border-radius: 0}
+#second-booking-drawer #booking {font-family: var(--second-font); font-variant-numeric: tabular-nums}
+#second-booking-drawer #booking .booking-step-one:not([hidden]) {
+  display: grid;
+  grid-template-columns: minmax(0,1fr) 130px;
+  align-items: center;
+  padding: 20px 22px;
+}
+#second-booking-drawer .booking-step-one > * {grid-column: 1/-1; min-width: 0}
+#second-booking-drawer #booking .booking-step-one :is(.field, label[for="start-picker"]) {margin: 16px 0 6px; font-weight: 580}
+#second-booking-drawer #booking .booking-step-one > section {padding-bottom: 15px; margin-bottom: 16px}
+#second-booking-drawer #booking [data-hours] {margin: 6px 0 3px}
+#second-booking-drawer #booking :is(.rate-title, .vehicle-types button, .booking-topbar, .booking-topbar h2) {font-family: var(--second-font)}
+#second-booking-drawer #booking .vehicle-types button {flex: 1 1 auto}
+#second-booking-drawer #booking .period-trigger {min-height: 42px; height: auto; padding: 8px 12px}
+#second-booking-drawer #booking .period-trigger span {font-size: 14px; line-height: 1.35; white-space: normal; overflow: visible; text-wrap: pretty}
+#second-booking-drawer #booking #spaces-label {grid-column: 1; margin-bottom: 0}
+#second-booking-drawer #booking [data-control="spaces"] {grid-column: 2; grid-row: span 2; margin-top: 16px}
+#second-booking-drawer #booking [data-stock] {grid-column: 1; margin: 0}
+#second-booking-drawer #booking [data-message]:not(:empty) {color: var(--tpl-danger-text)}
+#second-booking-drawer #booking .reservation-summary {background: #f6f9fc; padding: 16px 22px}
+#second-booking-drawer #booking .next {border-radius: 10px; min-height: 46px; background: var(--tpl-blue); color: white}
+#second-booking-drawer #booking .next:enabled:hover {background: var(--tpl-blue-strong)}
+@media (prefers-reduced-motion: no-preference) {
+  #tp-main .second-booking-entry button {transition: color .18s ease, background-color .18s ease}
+  #tp-main .second-booking-entry .second-reserve svg {transition: transform .18s ease}
+  #tp-main .second-booking-entry .second-reserve:hover svg {transform: translateX(3px)}
+  #tp-main .second-booking-layer {animation: booking-in .15s ease-out}
+  @keyframes booking-in {from {opacity: 0} to {opacity: 1}}
+}

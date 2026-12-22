@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 840" width="1200" height="840" role="img" aria-labelledby="map-title map-desc">
+  <title id="map-title">Chain Link Industrial Outdoor Service · Lot boundary</title>
+  <desc id="map-desc">Schematic of the lot along SW 40th St, Lincoln, Nebraska. The boundary, location and gate are based on the published lot map.</desc>
+  <!-- Projected from the location page's data-parking-map-shot polygon. The surroundings are schematic. -->
+  <defs>
+    <pattern id="hatch" width="19" height="19" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M0 0V19" stroke="#498aca" stroke-opacity=".095" stroke-width="5"/>
+    </pattern>
+    <pattern id="grid" width="150" height="150" patternUnits="userSpaceOnUse">
+      <path d="M0 150V0H150" fill="none" stroke="#a4bbc1" stroke-width="2" opacity=".22"/>
+    </pattern>
+    <path id="lot" d="M645 217 809 216 802 457 807 617 779 653 414 651 364 633 373 253 395 218 424 209Z"/>
+    <path id="roads" d="M857 -40 852 880M-50 196H255Q282 196 282 224V608M895 380H976Q1022 380 1053 349L1242 160M852 376H795"/>
+    <path id="buildings" d="M530 -30H660V35H699V83H571V38H530ZM703 61H806V165H699V125H670V101H703ZM420 14H487V98H420ZM40 294H174V418H193V494H31ZM1000 -10H1183V120H1000ZM51 527H188V659H51Z"/>
+  </defs>
+  <rect width="1200" height="840" fill="#ebf0f1"/>
+  <path d="M0 0H333L305 152 231 147 173 164H0ZM0 677L194 706Q268 715 282 573L290 301Q290 226 343 212L329 620Q321 693 438 698H604Q679 713 708 840H0Z" fill="#d2e6d7"/>
+  <path d="M896 0H1200V204L1010 375H887ZM897 397H999L1200 228V840H878Z" fill="#deecdf"/>
+  <use href="#buildings" fill="#dbe3e8" stroke="#ccd8dc" stroke-width="2"/>
+  <rect width="1200" height="840" fill="url(#grid)"/>
+  <use href="#roads" fill="none" stroke="#ced9df" stroke-width="37"/>
+  <use href="#roads" fill="none" stroke="#fff" stroke-width="31"/>
+  <path d="M856 -40 852 880" stroke="#fff" stroke-width="52"/>
+  <path d="M857 -40 852 880" stroke="#f1d39c" stroke-width="24"/>
+  <path d="M857 -40 852 880" stroke="#fffcf8" stroke-width="3" stroke-dasharray="26 19"/>
+  <use href="#lot" fill="#a4d2fa" stroke="#087ac3" stroke-linejoin="round" stroke-width="5"/>
+  <use href="#lot" fill="url(#hatch)"/>
+  <g font-family="Inter,Arial,sans-serif" text-anchor="middle">
+    <text x="912" y="453" font-weight="600" font-size="25" transform="rotate(-90 912 453)" fill="#556977" stroke="#f3f7f8" stroke-width="7" paint-order="stroke">SW 40th St</text>
+    <text x="583" y="449" font-weight="700" font-size="33" fill="#143f71">245 SW 40th St</text>
+    <text x="583" y="486" font-weight="500" font-size="25" fill="#274d72">Lincoln, NE</text>
+    <g transform="translate(686 310)">
+      <ellipse rx="20" ry="7" fill="#3877bc" opacity=".3"/>
+      <path d="M0 0Q-41 -41 -41 -68A41 41 0 0 1 41 -68Q41 -41 0 0Z" fill="#7543ce" stroke="white" stroke-width="6"/>
+      <circle cy="-67" r="30" fill="#fff"/>
+      <text y="-52" font-size="42" font-weight="800" fill="#7543ce">P</text>
+    </g>
+    <g transform="translate(800 374)">
+      <circle r="27" fill="#007ebd" stroke="white" stroke-width="5"/>
+      <path d="M14 0H-12M-1 -11-12 0-1 11" stroke="white" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+</svg>

@@ -1,0 +1,210 @@
+/* Shared business controls for the two comparison frames. */
+html {
+  --compare-shell: 1200px;
+  --compare-gutter: clamp(18px, 3.8vw, 48px);
+  --compare-rail: clamp(350px, 32vw, 406px);
+  --compare-columns: minmax(0, 1fr) var(--compare-rail);
+  --compare-link: var(--tpl-blue-strong);
+  scroll-padding-top: 24px;
+}
+body.poi-detail-preview #tp-main.poi-page {
+  --tpl-ink: var(--compare-ink);
+  --tpl-ink-secondary: var(--compare-muted);
+  --tpl-font-head: var(--compare-font);
+  --tpl-font-body: var(--compare-font);
+  --tp-type-metric-family: var(--compare-font);
+  --tpl-line: var(--compare-line);
+  --tpl-link: var(--compare-link);
+  background: white;
+  font: 400 15px/1.55 var(--compare-font);
+  color: var(--compare-ink);
+  padding: 0;
+}
+#tp-main .compare-wrap {
+  width: 100%;
+  max-width: calc(var(--compare-shell) + 2 * var(--compare-gutter));
+  margin-inline: auto;
+  padding-inline: var(--compare-gutter);
+}
+#tp-main .tp-services-provider__crumbs-band {min-width: 0; margin: 0; padding: 0; border: none; background: none}
+#tp-main .tp-services-provider__crumbs-band nav {padding: 0; margin: 0; height: auto}
+#tp-main .tp-services-provider__crumbs-band ol {margin: 0; flex-wrap: wrap}
+#tp-main .tp-services-provider__crumbs-band :is(li,a,span) {font: 450 12px/1.5 var(--compare-font)}
+#tp-main #poi-listing-banner:not([hidden]) {margin: 0 0 16px}
+#tp-main .tp-services-provider__intro {
+  display: flex; flex-direction: column; align-items: start;
+  margin: 0; padding: 0; gap: 7px; background: transparent;
+  border: 0; border-radius: 0; box-shadow: none; min-width: 0;
+}
+#tp-main .poi-intro-identity {display: flex; align-items: center; flex-wrap: wrap; gap: 6px 16px; max-width: 100%}
+#tp-main .poi-intro-identity h1 {margin: 0; font-family: var(--compare-font); text-wrap: balance; overflow-wrap: anywhere}
+#tp-main #poi-rating-summary {margin: 0; align-self: center}
+#tp-main .tp-data-rating {align-items: center; gap: 5px; white-space: nowrap}
+#tp-main .tp-data-rating__value {font: 670 16px/1.3 var(--compare-font)}
+#tp-main .tp-data-rating__mark {order: -1}
+#tp-main .poi-rating-count {font-size: 13px; text-decoration: underline; text-underline-offset: 3px}
+#tp-main [data-lot-description] {margin: 0; font: 420 15px/1.5 var(--compare-font)}
+#tp-main [data-lot-description]:empty {display: none}
+#tp-main #poi-lot-facts {margin: 0; display: flex; align-items: center; flex-wrap: wrap; gap: 5px 14px; font: 450 13px/1.55 var(--compare-font)}
+#tp-main #poi-lot-facts > span {display: inline-flex; align-items: center; gap: 5px; color: inherit; font: inherit; min-width: 0}
+#tp-main #poi-lot-facts .tp-services-provider__dot {display: none}
+#tp-main #poi-lot-facts svg {flex-shrink: 0; width: 16px; height: 16px}
+#tp-main #poi-lot-facts .lot-hours::before {
+  content: ""; width: 13px; height: 13px; flex-shrink: 0;
+  background: linear-gradient(currentColor,currentColor) center 30%/1.3px 4px no-repeat,
+    linear-gradient(26deg,transparent 34%,currentColor 35% 62%,transparent 63%) 78% 69%/4px 3px no-repeat;
+  border: 1.4px solid currentColor; border-radius: 50%;
+}
+#tp-main .poi-actions {display: flex; margin: 0; gap: 8px; flex-wrap: nowrap; width: auto}
+#tp-main .poi-actions button, #tp-main .guide-photo-tools button {
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: auto; min-height: 34px; padding: 6px 12px; cursor: pointer;
+  text-transform: none; letter-spacing: 0; font: 550 13px/1.4 var(--compare-font);
+  white-space: nowrap; text-decoration: none;
+}
+#tp-main :is(.poi-actions,.guide-photo-tools) button svg {width: 16px; height: 16px; flex: none}
+#tp-main .guide-gallery {margin: 0; width: 100%; min-width: 0; border: 0; padding: 0}
+#tp-main .guide-filmstrip {position: relative}
+#tp-main .guide-photo-grid {display: grid; width: 100%; gap: var(--photo-gap); min-width: 0}
+#tp-main :is(.guide-photo-grid,.guide-photo-tools button)[hidden] {display: none}
+.study-lightbox .study-photo-caption {
+  position: absolute; inset: auto 12px 14px; color: white; text-align: center;
+  font: 500 14px/1.5 var(--compare-font); pointer-events: none;
+}
+#tp-main .guide-photo-grid[data-count="2"] {grid-template-columns: 1.4fr 1fr}
+#tp-main .guide-photo-grid[data-count="1"] {grid-template-columns: minmax(0,1fr)}
+#tp-main .guide-photo-grid button {
+  display: grid; place-items: center; min-width: 0; min-height: 0; padding: 0;
+  position: relative; overflow: hidden; isolation: isolate;
+  cursor: zoom-in; border: 0; background: #e3eaf2;
+}
+#tp-main .guide-photo-grid .study-image {
+  width: 100%; height: 100%; position: absolute; inset: 0;
+  object-fit: cover; border-radius: 0; transition: transform 280ms ease-out;
+}
+#tp-main .guide-photo-grid .photo-fit .study-image {
+  width: auto; height: auto; max-width: 100%; max-height: 100%; margin: auto;
+  aspect-ratio: auto; object-fit: contain; background: transparent;
+}
+#tp-main .photo-backdrop {height: 100%; width: 100%; position: absolute; inset: 0; object-fit: cover; filter: blur(16px) brightness(.73); transform: scale(1.22)}
+#tp-main .guide-photo-grid button:focus-visible {outline: 3px solid white; outline-offset: -5px; z-index: 1}
+#tp-main .guide-photo-grid button span {
+  position: absolute; padding: 4px 8px; max-width: calc(100% - 12px);
+  color: white; background: #061a2bc9; backdrop-filter: blur(8px); font: 500 11px/1.35 var(--compare-font);
+}
+#tp-main .guide-photo-tools {display: flex; flex-wrap: wrap; gap: 6px}
+#tp-main .guide-photo-grid[hidden] + .guide-photo-tools {position: static; justify-content: start}
+#tp-main .guide-photo-status {margin: 6px 0 0; font-size: 13px}
+#tp-main .compare-rail {min-width: 0; align-self: start; position: relative; z-index: 3}
+#tp-main :is(.tp-services-provider__section,.tpl-qa__body) {
+  margin: 0; padding: 0; min-width: 0; max-width: none; border: 0; border-radius: 0;
+  background: transparent; box-shadow: none;
+}
+#tp-main :is(.tp-services-provider__h2,#poi-qa-heading) {
+  font: var(--compare-heading); letter-spacing: -.033em;
+  color: var(--compare-ink); margin: 0 0 18px; text-wrap: balance;
+}
+#tp-main .tp-services-provider__section-head {margin: 0}
+#tp-main #poi-stay-rows {margin: 0}
+#tp-main #poi-stay-rows .tpl-slot-row {padding: 0; border: 0; display: flex; gap: 8px 16px; flex-wrap: wrap; align-items: center}
+#tp-main #poi-stay-rows :is(dt,dd) {margin: 0; font-family: var(--compare-font); text-align: left}
+#tp-main #poi-stay-rows dt {gap: 5px; font-size: 13px; font-weight: 500; white-space: nowrap}
+#tp-main #poi-stay-rows dd {display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; font-size: 14px; font-weight: 520}
+#tp-main #poi-stay-rows dd > span {display: inline-flex; align-items: center; gap: 6px}
+#tp-main #poi-stay-rows .stay-dot {display: none}
+#tp-main .poi-amenity-icon {height: 21px; width: 21px; flex: none; color: inherit}
+#tp-main .poi-amenity-icon[stroke] {stroke-width: 1.6}
+#tp-main .poi-amenity-icon path[fill="currentColor"] {stroke: currentColor; stroke-width: .42; stroke-linejoin: round}
+#tp-main #poi-amenities:has(.facility-group) {display: grid; align-items: start}
+#tp-main .facility-group {min-width: 0}
+#tp-main .facility-group h3 {margin: 0; font-family: var(--compare-font); color: inherit}
+#tp-main .facility-group ul {list-style: none; padding: 0; margin: 0}
+#tp-main .facility-group li {display: flex; align-items: center; gap: 7px; line-height: 1.4; font-size: 14px}
+#tp-main .facility-group small {font-size: 13px; color: var(--compare-muted)}
+#tp-main .facility-disclosure {grid-column: 1/-1; color: var(--compare-muted); border-top: 1px solid var(--compare-line); padding-top: 13px}
+#tp-main .facility-disclosure summary {width: fit-content; cursor: pointer; font-size: 13px; font-weight: 570}
+#tp-main .facility-disclosure summary:hover {color: var(--compare-link)}
+#tp-main .facility-muted {display: grid; grid-template-columns: 106px minmax(0,1fr); gap: 8px; margin-top: 12px}
+#tp-main .facility-muted h3 {font-size: 12px; font-weight: 540; padding-top: 1px}
+#tp-main .facility-muted ul {display: flex; flex-wrap: wrap; gap: 8px 16px}
+#tp-main .facility-muted li {gap: 5px; font-size: 12px}
+#tp-main .facility-muted .poi-amenity-icon {color: #768696; width: 17px; height: 17px}
+#tp-main .guide-map, #tp-main .guide-address__body {min-width: 0}
+#tp-main .guide-map #poi-map {width: 100%; margin: 0; isolation: isolate; background-color: var(--compare-panel)}
+#tp-main .leaflet-tile-pane {filter: saturate(.52) contrast(.94) brightness(1.04)}
+#tp-main .poi-map-fallback {padding: 16px; border: 1px solid var(--compare-line); border-radius: 8px}
+#tp-main .poi-map-fallback p {margin: 0 0 10px}
+#tp-main .poi-address-list {margin: 10px 0 0; border: 0; padding: 0}
+#tp-main .poi-address-list .tpl-slot-row {gap: 6px 10px; margin: 0; border: 0; padding: 7px 0}
+#tp-main .poi-address-list :is(dt,dd) {margin: 0; text-align: left; min-width: 0; overflow-wrap: anywhere; font-size: 14px; line-height: 1.5}
+#tp-main .poi-address-list dt {display: flex; align-items: center; color: var(--compare-muted); font-size: 13px; white-space: nowrap}
+#tp-main .poi-address-list dt svg {width: 16px; height: 16px}
+#tp-main .poi-address-list .tpl-slot-inline {display: flex; flex-wrap: wrap; align-items: baseline; gap: 3px 9px}
+#tp-main .poi-address-list .tpl-slot-note {font-size: 12px; line-height: 1.5}
+#tp-main .poi-address-list .tpl-slot-copy {border-color: var(--compare-line); font-weight: 560; color: var(--compare-link); text-transform: none; background: white}
+#tp-main .poi-address-actions {display: flex; flex-wrap: wrap; align-items: center; justify-content: start; gap: 8px 15px; padding: 0; border-top: none; margin: 13px 0 0}
+#tp-main .poi-address-actions .poi-brand-link {font-size: 13px}
+#tp-main :is(.poi-route,.tpl-slot-appband .tp-site-button_variant-primary,.tpl-qa__compose .poi-button), .poi-mobile-book .poi-button {
+  background-color: var(--tpl-blue); color: white; border-radius: var(--compare-button);
+  font-family: var(--compare-font); font-weight: 600; letter-spacing: 0; text-transform: none;
+}
+#tp-main :is(.poi-route,.tpl-slot-appband .tp-site-button_variant-primary,.tpl-qa__compose .poi-button):is(:hover,:focus-visible) {background-color: var(--tpl-blue-strong)}
+#tp-main .tpl-slot-reviews__head {margin: 0; padding: 18px 20px; border-radius: var(--compare-radius); background: var(--compare-panel)}
+#tp-main .tpl-slot-reviews__score {font-family: var(--compare-font); font-size: 46px; font-weight: 650; letter-spacing: -.05em}
+#tp-main #poi-review-summary .tpl-slot-reviews__outof {font: 560 14px/1.5 var(--compare-font); margin: 2px 0 0}
+#tp-main .tpl-slot-reviews__disclosure {font-size: 13px; color: var(--compare-muted)}
+#tp-main .tpl-slot-reviews__barstitle {font: 590 15px/1.4 var(--compare-font)}
+#tp-main .tpl-slot-reviews__text {font: 400 14px/1.6 var(--compare-font); color: var(--compare-ink)}
+#tp-main .tpl-slot-reviews__who {font: 620 14px/1.5 var(--compare-font)}
+#tp-main .tpl-slot-reviews__when {color: var(--compare-muted); font-size: 13px}
+#tp-main .poi-review-photos {padding-block: 20px}
+#tp-main .poi-review-thumbnails {gap: 9px}
+#tp-main .poi-review-thumbnails button {border-radius: min(12px,var(--compare-radius)); overflow: hidden}
+#tp-main .poi-review-thumbnails img {display: block; width: 114px; height: 76px}
+#tp-main .tpl-qa__head {display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; margin: 0 0 10px}
+#tp-main #poi-qa-heading {margin: 0}
+#tp-main .tpl-qa__action, #tp-main .study-gallery-heading button {color: var(--compare-link); font: 580 13px/1.45 var(--compare-font)}
+#tp-main .tpl-qa__question {color: var(--compare-ink)}
+#tp-main #poi-questions summary {cursor: pointer}
+#tp-main :is(#poi-review-list,.tpl-slot-reviews__app,#poi-questions) :is(.tp-site-button,.poi-secondary,.poi-outline) {
+  color: var(--compare-link); border: 1px solid var(--compare-line); background: white;
+  font: 580 13px/1.45 var(--compare-font); letter-spacing: 0; text-transform: none; border-radius: var(--compare-button);
+}
+#tp-main .tpl-slot-reviews__app {flex-wrap: wrap; gap: 12px}
+#tp-main :is(.compare-nearby,.tpl-detail-main) {margin: 0; max-width: none; min-width: 0; width: 100%}
+#tp-main .compare-nearby > section {border-top: 1px solid var(--compare-line); padding-block: 28px}
+#tp-main #poi-nearby iframe {display: block; width: 100%; border: 0}
+#tp-main #poi-type-links {display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,247px),1fr)); gap: 12px 22px}
+#tp-main #poi-type-links a {display: inline-flex; align-items: center; gap: 7px; margin: 0; font: 470 14px/1.45 var(--compare-font)}
+#tp-main #poi-type-links img {flex: none}
+#tp-main .compare-ads {display: grid; align-items: start; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px}
+#tp-main .compare-ads .tpl-detail-ad {min-width: 0; margin: 0; width: 100%; max-width: none}
+#tp-main .compare-ads .tpl-detail-ad__frame {border-radius: var(--compare-radius)}
+#tp-main .tpl-slot-appband {border-radius: var(--compare-radius)}
+#tp-main .tpl-slot-footnote {margin: 0; padding: 12px 0 24px; text-align: center}
+@media (min-width:769px) and (max-width:980px) {
+  html {--compare-gutter: 20px; --compare-rail: 332px; --compare-gap: 18px}
+}
+@media (max-width:768px) {
+  #tp-main .tp-services-provider__crumbs-band {
+    overflow-x: auto; scrollbar-width: none;
+    mask-image: linear-gradient(to right, black calc(100% - 22px), transparent);
+  }
+  #tp-main .tp-services-provider__crumbs-band ol {flex-wrap: nowrap; width: max-content; white-space: nowrap; padding-inline-end: 22px}
+  #tp-main .compare-rail {display: none}
+  #tp-main .poi-intro-identity {gap: 7px 12px}
+  #tp-main .facility-muted {grid-template-columns: minmax(0,1fr)}
+  #tp-main #poi-lot-facts {gap: 6px 12px}
+  #tp-main .tp-services-provider__status-where {flex-basis: 100%}
+  #tp-main #poi-lot-facts .lot-hours {order: 1}
+  #tp-main .tpl-slot-reviews__head {padding: 14px}
+  #tp-main .compare-nearby > section {padding-block: 20px}
+}
+@media (prefers-reduced-motion: no-preference) {
+  #tp-main :is(.guide-photo-tools,.poi-actions) button, #tp-main .poi-address-actions a, #tp-main .compare-rail .next {transition: background-color .16s ease, color .16s ease, box-shadow .16s ease}
+  #tp-main .guide-photo-grid button:not(.photo-fit):hover img {transform: scale(1.035)}
+}
+@media (prefers-reduced-motion: reduce) {
+  html {scroll-behavior: auto}
+  #tp-main .guide-photo-grid img {transition: none}
+}

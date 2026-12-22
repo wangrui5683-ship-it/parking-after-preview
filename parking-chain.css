@@ -1,0 +1,21 @@
+/* Keep the gallery typography and section rhythm for the bookable Lincoln lot. */
+[data-parking-chain] #tp-main {
+  & .listing-intro .services-heading h1 {text-wrap:balance}
+  & .listing-intro .services-heading #poi-lot-facts {margin-top:12px}
+  @container listing-mast (max-width:460px) {
+    & .listing-intro .services-heading h1 {grid-column:1}
+    & .listing-intro .services-heading .poi-actions {grid-row:1;align-self:start;margin:0}
+  }
+  & #poi-lot-facts .lot-hours, & #poi-lot-facts .lot-hours + .tp-services-provider__dot,
+  & #poi-qa[hidden], & #poi-reviews[hidden], & .tpl-slot-footnote[hidden],
+  & .poi-address-actions [hidden], & [data-lot-description][hidden] {display:none}
+  & .services-rail .chain-reservable-link {display:block;width:fit-content;margin:16px auto 0}
+}
+
+/* Keep the address gap constant. Let the final row absorb the taller rail
+   and the extra scroll space used by the sticky column in Play. */
+@media (min-width:961px) {
+  [data-parking-chain][data-demo-gallery="regular"] body #tp-main .services-plan {
+    grid-template-rows:auto auto minmax(calc(var(--more-height,0px) + var(--rail-tail,0px)),1fr);
+  }
+}

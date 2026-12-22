@@ -1,0 +1,119 @@
+/* Shared, unboxed title above the gallery, within the site's content width. */
+#tp-main .services-content .poi-top {
+  padding:0 0 clamp(24px,2.3vw,32px);
+  & .services-heading {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:2px 24px;
+  }
+  & .tp-services-provider__intro {
+    display:contents;
+    color:var(--tpl-ink);font:400 14px/22px var(--tpl-font-body);
+  }
+  /* Reserve the action column only for the first visible row. */
+  & .tp-services-provider__intro > *, & .demo-claim {grid-column:1/-1;min-width:0}
+  & .tp-services-provider__intro > :nth-child(1 of :not([hidden])) {grid-area:1/1;align-self:center}
+  & .tp-services-provider__intro h1 {
+    font:600 clamp(26px,2.35vw,32px)/1.26 var(--tpl-font-head);
+    letter-spacing:-.75px;text-wrap:pretty;overflow-wrap:anywhere;
+  }
+  & .tp-services-provider__intro [hidden] {display:none}
+  & :is(#poi-rating-summary,.poi-rating-summary), & :is(#poi-lot-facts,.tp-services-provider__status), & .poi-top-category, & .ordinary-category,
+  & .poi-top-listed, & .poi-rating-count, & .poi-top-points li {
+    margin:0;gap:8px;font:400 14px/22px var(--tpl-font-body);color:var(--tpl-ink-secondary);
+  }
+  & :is(#poi-rating-summary,.poi-rating-summary):not([hidden]) {
+    display:flex;align-self:start;align-items:center;flex-wrap:wrap;gap:6px 8px;
+  }
+  & :is(#poi-rating-summary,.poi-rating-summary) .tp-data-rating, & :is(#poi-rating-summary,.poi-rating-summary) .tp-data-rating__value {
+    display:inline-flex;align-items:center;gap:6px;font:500 14px/22px var(--tpl-font-body);
+    color:var(--tpl-warn);text-decoration:none;
+  }
+  & :is(#poi-rating-summary,.poi-rating-summary) .tp-data-rating__mark svg {width:16px;height:16px}
+  & :is(#poi-rating-summary,.poi-rating-summary) a:hover .tp-data-rating__value {color:var(--tpl-blue)}
+  & :is(#poi-lot-facts,.tp-services-provider__status) {display:flex;flex-wrap:wrap;row-gap:2px;align-items:start}
+  & :is(#poi-lot-facts,.tp-services-provider__status) > span {display:block;order:0;min-width:0;overflow-wrap:anywhere}
+  & .tp-services-provider__dot {color:var(--tpl-ink-disabled)}
+  & .poi-actions {grid-area:1/2;align-self:start;justify-self:end;margin:0;gap:8px}
+  & .poi-actions button {height:38px;padding:0 14px;gap:8px}
+  & .poi-actions button:not(:hover,:focus-visible,[aria-pressed=true]) {border-color:var(--tpl-line)}
+  & .poi-actions button:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:3px}
+  & :is(#poi-rating-summary,.poi-rating-summary):first-child:not([hidden]) {min-height:38px}
+  & .poi-top-headline, & [data-lot-description] {
+    margin:0;max-width:100%;color:var(--tpl-ink);font:500 14px/22px var(--tpl-font-body);
+    text-wrap:wrap;overflow-wrap:anywhere;
+  }
+  & [data-lot-description] {
+    width:100%;min-width:0;line-height:24px;
+  }
+  & .tp-services-provider__intro > :is(#poi-lot-facts,.tp-services-provider__status) {margin-top:2px}
+  & .tp-services-provider__intro > :is([data-lot-description]:not(.poi-top-headline),.poi-top-offer) {margin-top:14px}
+  & .tp-site-link {font:500 14px/22px var(--tpl-font-body);color:var(--tpl-blue);text-decoration:none}
+  & .tp-site-link:hover {color:var(--tpl-blue-strong)}
+  & :is(#poi-lot-facts,.tp-services-provider__status) > :is(.poi-top-category,.ordinary-category,.poi-top-listed) {
+    flex:0 0 auto;max-width:100%;white-space:normal;margin:0;
+  }
+  & .tp-services-provider__status > .lot-exit {white-space:nowrap}
+  & .poi-top-listed .tp-site-link {display:inline;margin:0;padding:0}
+  & .tp-services-provider__status > span {margin:0;flex-basis:auto}
+  & .tp-services-provider__status > span::before {display:none}
+  & .poi-rating-summary {padding:0}
+  & .poi-top-open {color:var(--tpl-go-text);font-weight:500}
+  & .poi-top-closed {color:var(--tpl-danger-text,#ac342a);font-weight:500}
+  /* Place each rule in the preceding gap. Clip the leading rule on every wrapped row. */
+  & :is(#poi-lot-facts,.tp-services-provider__status,.poi-top-points) {
+    column-gap:25px;overflow:clip;
+  }
+  & :is(#poi-lot-facts,.tp-services-provider__status,.poi-top-points) > * {position:relative}
+  & :is(#poi-lot-facts,.tp-services-provider__status,.poi-top-points) > * + *::after {
+    content:"";position:absolute;left:-13px;top:4px;height:14px;
+    border-left:1px solid var(--tpl-line-strong);pointer-events:none;
+  }
+  & .poi-top-offer {
+    display:grid;width:100%;grid-template-columns:minmax(0,1fr);gap:2px;
+  }
+  & .poi-top-points {
+    margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;row-gap:6px;
+  }
+  & .poi-top-points li {
+    display:flex;align-items:flex-start;gap:6px;min-width:0;
+    overflow-wrap:anywhere;
+  }
+  & .poi-top-points svg {
+    width:16px;height:16px;margin-top:3px;flex:none;color:var(--tpl-blue);
+    fill:none;stroke:currentColor;stroke-width:2.25;
+  }
+  & .poi-top-points svg, & .poi-top-points svg > * {
+    stroke-linecap:butt;stroke-linejoin:miter;
+  }
+  @media (max-width:960px) {
+    & .poi-actions button {width:38px;padding:0;justify-content:center}
+    & .poi-actions button span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+  }
+  @media (max-width:400px) {
+    & .poi-rating-summary .tp-services-provider__dot:has(+ .tp-services-provider__verified) {display:none}
+  }
+  @media (max-width:680px) {
+    & .services-heading {gap:2px 12px;align-items:center}
+    & .tp-services-provider__intro h1 {font-size:24px}
+    & .poi-actions {gap:5px}
+    & .poi-actions button {width:34px;height:34px}
+  }
+}
+[data-parking-chain]:not([data-specimen]) #tp-main .services-content .services-plan > .listing-intro > section:has(> #poi-stay-heading) {
+  border-top:none;padding-top:0;
+}
+
+/* Keep the same inset above and below the full-width gallery. */
+:is([data-parking-chain],[data-poi-sample]):not([data-specimen]) #tp-main .services-content {
+  & .poi-top {padding-bottom:var(--gallery-space)}
+}
+/* With the mast above the photos, the first visible section starts beside the rail. */
+:is([data-parking-chain],[data-poi-sample]) #tp-main .services-plan:has(> .listing-intro:empty) {
+  & > .listing-intro {display:none}
+  & > .services-details {grid-row:1/3}
+  & > .services-details > :is(.demo-diesel,.lot-overview,.tp-services-provider__section_address,#poi-qa):nth-child(1 of :not([hidden])) {
+    border-top:0;
+    padding-top:0;
+  }
+}
+
+#tp-main .poi-top-survey {margin:8px 0 0;color:var(--tpl-ink-secondary);font:400 14px/22px var(--tpl-font-body)}

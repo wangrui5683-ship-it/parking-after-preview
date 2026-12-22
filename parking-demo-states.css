@@ -1,0 +1,169 @@
+/* Keep the production layout selectors and the actual components intact. */
+html[data-specimen] body {margin:0!important;padding:0!important;min-height:0!important;background:white!important}
+html[data-specimen] body > :is(header,footer,.review-toolbar,.tp-site-header,.poi-mobile-book,.tp-site-footer){display:none!important}
+html[data-specimen] #tp-main .specimen-path {display:contents!important}
+html[data-specimen] #tp-main .specimen-path::before,
+html[data-specimen] #tp-main .specimen-path::after,
+html[data-specimen] #tp-main.specimen-path > :not(.specimen-path,.specimen-target,.second-booking-layer),
+html[data-specimen] #tp-main .specimen-path > :not(.specimen-path,.specimen-target,.second-booking-layer){display:none!important}
+html[data-specimen] #tp-main.specimen-path{
+  box-sizing:content-box!important;display:flow-root!important;margin:0 auto!important;
+  min-height:0!important;max-width:none!important;width:min(734px,100% - 64px)!important;
+  padding:32px 0!important;background:transparent!important;
+}
+html[data-specimen] #tp-main .specimen-target{padding:0!important;margin:0!important;border-top:0!important;width:100%!important}
+html[data-specimen="booking"] body{background:linear-gradient(160deg,#f8fbfd,#eaf4fc)!important}
+html[data-specimen="booking"] #tp-main.specimen-path{width:min(430px,100% - 32px)!important; padding:24px 0!important}
+html[data-specimen="booking"] #tp-main .services-booking{container:second-atlas / inline-size}
+html[data-specimen="booking"] #tp-main .services-plan #poi-reservation{box-sizing:border-box;max-height:none;height:auto}
+html[data-specimen="booking"] #tp-main .services-plan #booking>.booking-scroll{flex:auto;overflow:visible}
+html[data-booking-flow] #tp-main .services-plan #poi-reservation{height:960px}
+html[data-booking-flow] #tp-main .services-plan #booking>.booking-scroll{flex:1 1 0;min-height:0;overflow:auto}
+html[data-specimen="booking"] #tp-main :is(#booking,#poi-booking-host){max-height:none;height:auto}
+html[data-specimen="booking"] #tp-main .services-booking,
+html[data-specimen="booking"] #tp-main #poi-reservation {position:relative;inset:auto;transform:none}
+html[data-specimen] body[data-board-player] #tp-main.specimen-path{margin-block:24px!important}
+html[data-specimen="booking"] #tp-main .services-plan .refresh-detail {display:none}
+html[data-specimen="booking"] #tp-main .tp-services-lot__ribbon[hidden]{display:none}
+html[data-specimen] #tp-main .guide-map .poi-map-fallback:not([hidden]){display:grid;gap:12px;place-items:center;padding:42px 24px;text-align:center;border-radius:12px;background:#f3f6f9}
+html:is([data-specimen="work"],[data-specimen="access"],[data-specimen="map"],[data-specimen="rail"],[data-specimen="nearby"],[data-specimen="appband"],[data-specimen="nearest"],[data-specimen="inside"],[data-specimen="sponsors"],[data-specimen="business-promo"],[data-specimen$="-report"],[data-specimen="reviews"],[data-specimen="questions"],[data-specimen="booking-grid"]) body[data-board-player] #tp-main.specimen-path {
+  --fact-inset:min(52px,4vw);
+}
+/* The board owns the 140px outer inset. Play adapts to its viewport. */
+html:is([data-specimen="identity"],[data-specimen="photos"],[data-specimen="work"],[data-specimen="access"],[data-specimen="map"],[data-specimen="rail"],[data-specimen="nearby"],[data-specimen="appband"],[data-specimen="nearest"],[data-specimen="inside"],[data-specimen="sponsors"],[data-specimen="business-promo"],[data-specimen$="-report"],[data-specimen="reviews"],[data-specimen="questions"],[data-specimen="booking-grid"]) #tp-main.specimen-path {
+  width:100%!important;padding:0!important;
+}
+html:is([data-specimen="identity"],[data-specimen="photos"],[data-specimen="work"],[data-specimen="access"],[data-specimen="map"],[data-specimen="rail"],[data-specimen="nearby"],[data-specimen="appband"],[data-specimen="nearest"],[data-specimen="inside"],[data-specimen="sponsors"],[data-specimen="business-promo"],[data-specimen$="-report"],[data-specimen="reviews"],[data-specimen="questions"],[data-specimen="booking-grid"]) body[data-board-player] #tp-main.specimen-path {
+  --preview-inset:var(--fact-inset,min(80px,6vw));
+  width:calc(100% - 2 * var(--preview-inset))!important;
+  margin-block:0!important;padding-block:var(--preview-inset)!important;
+}
+html[data-specimen] #tp-main :is(.poi-header-comparison,.poi-photo-comparison,.poi-fact-comparison,.poi-booking-comparison) {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:120px;
+  max-width:none;
+  & .poi-header-example {min-width:0;margin:0;padding:0}
+  & .listing-gallery {width:100%;max-width:none;margin:0}
+  & .comparison-banner img {object-fit:contain}
+  & .poi-header-caption {
+    display:flex;align-items:center;gap:14px;flex-wrap:wrap;
+    margin-bottom:48px;padding:12px 16px;border-radius:8px;background:#102f50;
+    font:500 17px/1.5 system-ui,sans-serif;color:#fff;
+  }
+  & .poi-header-caption span {
+    padding:3px 9px;border-radius:5px;background:#e1f1ff;color:#143858;
+    font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
+  & .poi-header-caption strong {font-weight:600}
+  & .poi-header-caption small {
+    border-left:1px solid #53708c;padding-left:14px;
+    font:400 15px/1.3 system-ui,sans-serif;color:#c9dced;
+  }
+}
+@media (max-width:2159px) {
+  html[data-specimen] #tp-main :is(.poi-header-comparison,.poi-photo-comparison,.poi-fact-comparison,.poi-booking-comparison) {
+    grid-template-columns:minmax(0,1fr);
+    & .poi-header-caption {gap:6px 10px;font-size:16px}
+    & .poi-header-caption small {font-size:14px}
+  }
+}
+@media (max-width:600px) {
+  html[data-specimen] #tp-main .poi-header-caption {
+    padding:10px 12px;font-size:14px;
+    & span {font-size:13px}
+    & small {flex-basis:100%;padding:0;border:0;font-size:13px}
+  }
+}
+
+/* Match the desktop content columns while retaining the board grid and Play breakpoints. */
+html:is([data-specimen="identity"],[data-specimen="photos"]) #tp-main .poi-header-example {
+  width:min(100%,1200px);justify-self:center;
+}
+html:is([data-specimen="access"],[data-specimen="work"],[data-specimen="map"],
+  [data-specimen="reviews"],[data-specimen="questions"],[data-specimen="nearby"],
+  [data-specimen="appband"],[data-specimen="nearest"],[data-specimen="inside"],
+  [data-specimen$="-report"]) body #tp-main .services-plan .poi-fact-comparison .fact-example {
+  max-width:712px;
+}
+
+html[data-specimen="photos"] #tp-main .empty-media-example.services-content {
+  --gallery-space:40px;
+  padding:0;background:none;
+  & > .poi-top {padding:0 0 var(--gallery-space)}
+  & > .services-plan, & > .services-plan .services-details {
+    display:block;width:min(712px,100%);margin:0;padding:0;border:0;
+  }
+}
+
+/* 05 — retain the desktop card width, with clearance for the two-month picker. */
+html[data-specimen="booking-grid"] #tp-main .poi-booking-comparison.specimen-target {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,600px),1fr));
+  & .poi-header-example {display:flex;flex-direction:column}
+  & .reserve-stage {overflow:clip;border-radius:12px;flex:1;background:linear-gradient(150deg,#fafcfe,#f2f7fb)}
+  & iframe {display:block;position:relative;left:50%;transform:translateX(-50%);border:0;width:1440px;max-width:none}
+}
+html[data-specimen="booking"] {
+  overflow:hidden;
+  &, & body {background:transparent!important}
+  & #tp-main.specimen-path {padding:32px 0!important}
+  & #tp-main .services-rail .chain-reservable-link:not([hidden]) {display:block;width:fit-content;margin:16px auto 0}
+  & #tp-main #booking [data-stock].reserve-low {color:#b85d09;font-weight:500}
+  & #tp-main #booking [data-refresh]:disabled {opacity:.65;cursor:wait}
+  & [data-radix-popper-content-wrapper]:has(.period-pop) {translate:calc(195px - 50%) 0}
+  & #tp-main #booking [data-status][hidden], & #tp-main #booking [data-stock][hidden] {display:none!important}
+  & #tp-main #booking footer .reserve-renewal:not([hidden]) {display:block;grid-column:1/-1;grid-row:3;line-height:1.5;margin-top:5px;font-size:12px}
+  & #tp-main #booking .stepper button:disabled {color:#bac2ce}
+}
+
+/* Play uses one running reservation. Keep its controls in reach on short screens. */
+html[data-specimen="booking-grid"] body[data-board-player] #tp-main.specimen-path {
+  padding-block:16px!important;
+  & .poi-booking-comparison.reserve-live {
+    grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(420px,1fr);
+    height:calc(100dvh - 32px);min-height:520px;gap:14px;
+  }
+  & .reserve-stage iframe {height:100%}
+  & .reserve-progress, & .reserve-progress ol, & .reserve-progress li, & .reserve-progress div {
+    display:flex;align-items:center;flex-wrap:wrap;gap:12px;
+  }
+  & .reserve-progress {
+    justify-content:space-between;font:400 13px/1.5 system-ui,sans-serif;color:#52677b;
+  }
+  & .reserve-progress ol {margin:0;padding:0;list-style:none}
+  & .reserve-progress li {font-size:14px;font-weight:500;gap:7px}
+  & .reserve-progress li+li:before {content:"";width:24px;height:1px;background:#d7e2ec;margin-right:5px}
+  & .reserve-progress li span {display:grid;place-items:center;background:#edf2f6;width:24px;height:24px;border-radius:50%}
+  & .reserve-progress li[aria-current] {color:#076aa5;font-weight:600}
+  & .reserve-progress li[aria-current] span {background:var(--tpl-blue,#1288cc);color:white}
+  & .reserve-progress li.complete span {background:#e3f3fc;color:#076aa5}
+  & .reserve-progress button {color:#076aa5;border:1px solid #cee0ed;border-radius:6px;padding:7px 12px;background:white;font:inherit;cursor:pointer}
+  & .reserve-progress button:hover {background:#f1f8fd}
+}
+html[data-specimen="booking"][data-booking-live] {
+  & #tp-main.specimen-path {padding:16px 0!important}
+  & #tp-main .services-plan #poi-reservation {height:min(960px,100dvh - 32px)}
+}
+/* If neither side of the field fits two months, keep the calendar inside Play. */
+html[data-booking-live] .period-pop {
+  max-height:calc(100dvh - 16px);
+  overflow:auto;
+  &[data-side="bottom"] {translate:0 min(0px, var(--radix-popover-content-available-height) - 100%)}
+  &[data-side="top"] {translate:0 max(0px, 100% - var(--radix-popover-content-available-height))}
+}
+
+/* 02 · A provider upload has no companion map or second photo slot. */
+html[data-specimen="photos"] #tp-main [data-photo-example="shop-single"] {
+  & .shop-photo-heading {margin-bottom:var(--heading-gap)}
+  & .shop-photo-heading h2 {margin:0;font:var(--compare-heading);color:var(--tpl-ink)}
+  & .shop-photo-heading p {margin:var(--poi-description-gap) 0 0;font:var(--poi-secondary);color:var(--tpl-ink-secondary)}
+  & .guide-photo-grid {grid-template-columns:1fr;grid-template-rows:1fr}
+  & .guide-photo-grid button span {display:none}
+}
+
+/* 04 · The same rule and spacing separate Diesel and facilities on the full page. */
+html[data-specimen="work"] #tp-main .poi-facts > .demo-diesel:has(+ .tp-services-provider__h2) {
+  padding-bottom:var(--section-space);
+}
+html[data-specimen="work"] #tp-main .poi-facts > .demo-diesel + .tp-services-provider__h2 {
+  border-top:var(--page-rule);
+  padding-top:var(--section-space);
+}

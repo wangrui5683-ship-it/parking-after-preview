@@ -1,0 +1,145 @@
+/* One full-size rail per column on the board. Play keeps the cards at or
+   below the gallery's desktop width as the viewport changes. */
+html[data-specimen="rail"] #tp-main.specimen-path {container:rail-sheet / inline-size}
+/* Use the extra iframe width for the two outside shadows on the board. */
+html[data-specimen="rail"] body:not([data-board-player]) #tp-main.specimen-path {
+  width:calc(100% - 128px)!important;
+}
+html[data-specimen="rail"] #tp-main .services-plan .poi-fact-comparison,
+html[data-poi-sample] #tp-main .services-plan .services-rail {
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));
+  gap:56px 48px;
+  & .fact-example {width:100%;max-width:430px}
+  & .fact-example[data-case="claim"] {
+    grid-column:1/-1;max-width:712px;margin-inline:0;
+    & .demo-claim {margin-bottom:var(--poi-subsection-gap)}
+  }
+  & .poi-header-caption {
+    margin-bottom:26px;gap:8px 12px;padding:12px 14px;font-size:16px;
+    & small {font-size:14px;padding-left:12px}
+  }
+  @container rail-sheet (max-width:480px) {
+    & {row-gap:36px}
+    & .poi-header-caption {margin-bottom:16px}
+    & .poi-header-caption small {flex-basis:100%;padding:0;border:0}
+  }
+  & .rail-stack {
+    display:grid;grid-template-columns:minmax(0,1fr);gap:20px;
+    container:rail / inline-size;font:400 14px/1.5 var(--tpl-font-body);
+    color:var(--tpl-ink);font-variant-numeric:tabular-nums;
+    & a {text-decoration:none}
+    & :is(a,button,summary):focus-visible {outline:2px solid var(--tpl-blue);outline-offset:3px}
+  }
+  & .rail-card {
+    --rail-action-height:44px;
+    --rail-inset:22px;padding:var(--rail-inset);border-radius:16px;border:1px solid #e3ebf2;background:white;
+    box-shadow:var(--services-shadow);
+    & h2 {margin:0;font:600 18px/26px var(--tpl-font-head);color:inherit;text-wrap:balance}
+    & p {margin:0;color:var(--tpl-ink-secondary);font:inherit;text-wrap:pretty}
+    & .tp-site-button {width:100%;min-height:var(--rail-action-height);padding:10px 12px;justify-content:center;gap:8px;font-size:14px}
+    & svg {flex:none}
+    & .tp-site-icon {width:18px;height:18px}
+    & .dealer-phone {min-width:0}
+    & [data-call-feedback] {margin:8px auto 0;max-width:100%;text-align:center;font-size:14px}
+    & [data-call-copied-line] {color:#087447}
+  }
+  & .rail-directions, & .rail-contact {
+    display:grid;gap:18px;grid-template-columns:minmax(0,1fr);
+  }
+  & .rail-intro {
+    & h2 {font:600 20px/28px var(--tpl-font-head)}
+    & p {width:100%;max-width:none;margin-top:6px;font:400 14px/22px var(--tpl-font-body)}
+  }
+  & .rail-contact-note {
+    display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;
+    color:var(--tpl-ink-secondary);font:400 14px/22px var(--tpl-font-body);
+    & span:only-child {margin-inline:auto}
+  }
+  & .dealer-phone + .rail-contact-note {margin-top:-4px}
+  & .rail-actions {
+    display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+    & .tp-site-button {white-space:normal;text-align:center;padding-inline:8px}
+  }
+  & .rail-download {
+    position:relative;isolation:isolate;overflow:hidden;color:white;border-color:#1d3041;
+    background:radial-gradient(ellipse 74% 65% at 79% 8%,#1d3247,transparent),
+      linear-gradient(115deg,#111923,#162230 65%,#17212b);
+    /* Static render of the Services hero. Fade the road before the full-width copy. */
+    &::before {
+      content:"";position:absolute;z-index:-1;pointer-events:none;
+      width:72%;aspect-ratio:584/258;right:0;top:calc(var(--rail-inset) + 27px);
+      transform:translateY(-50%);background:url("poi-assets/shop-route-night.webp") center/cover no-repeat;
+      mask-image:linear-gradient(90deg,transparent,#000 39%),linear-gradient(#000 55%,transparent 82%);
+      mask-composite:intersect;
+    }
+    & h2 {font:600 22px/27px var(--tpl-font-head);letter-spacing:-.025em}
+    & h2 span {display:block}
+    & p {margin-top:14px;line-height:22px;color:#c4d1df}
+    & .tp-site-button {margin-top:18px;white-space:normal;text-align:center}
+    & a:focus-visible {outline-color:#82cffb}
+    & .rail-stores {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:16px;
+    }
+    & .rail-stores a {
+      display:flex;align-items:center;justify-content:center;box-sizing:border-box;
+      height:var(--rail-action-height);background:#000;border:1px solid rgb(255 255 255 / 36%);border-radius:6px;
+    }
+    & .rail-stores a:hover {border-color:rgb(255 255 255 / 50%)}
+    /* Custom preview: hide only the built-in rim so each link has one full-width border. */
+    & .rail-stores img {
+      display:block;max-width:100%;height:auto;
+      mask:linear-gradient(#000 0 0) center / 92% 88% no-repeat;
+    }
+  }
+  & .rail-pricing {
+    padding:0;overflow:hidden;
+    & .rail-pricing-body {margin-top:-8px;padding:var(--rail-inset);border-radius:12px 12px 0 0}
+    @container rail (max-width:255px) {
+      & .tp-services-lot__ribbon {flex-wrap:wrap;gap:2px 10px}
+    }
+    & .rail-stock {
+      display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;
+      padding-bottom:16px;margin-bottom:14px;border-bottom:1px solid var(--tpl-line);
+    }
+    & .rail-stock strong {display:inline-flex;align-items:center;gap:8px;color:#087447;font-weight:500}
+    & .rail-stock strong::before {content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+    & .rail-rates {display:grid;gap:10px}
+    & .rail-rates p {
+      display:flex;justify-content:space-between;align-items:baseline;gap:2px 12px;
+      color:var(--tpl-ink);font-weight:500;
+    }
+    & .rail-recurring, & .rail-price {font-weight:400;color:var(--tpl-ink-secondary);white-space:nowrap}
+    & .rail-price b {color:var(--tpl-ink);font:600 22px/30px var(--tpl-font-head);font-variant-numeric:tabular-nums}
+    & .tp-site-button {margin-top:20px}
+    & .rail-app-note {margin-top:10px;text-align:center}
+    & .rail-full {padding:12px 16px;margin-top:16px;border-radius:8px;background:var(--tpl-surface);color:var(--tpl-ink)}
+    & .rail-hours {border-top:1px solid var(--tpl-line);margin-top:20px;padding-top:18px}
+    & .rail-hours :is(h3,summary) {margin:0;color:inherit;font:600 16px/24px var(--tpl-font-head)}
+    & summary {display:flex;align-items:center;justify-content:space-between;cursor:pointer}
+    & .rail-hours summary:hover {color:var(--tpl-blue-strong)}
+    & summary::-webkit-details-marker {display:none}
+    & summary svg {transform:rotate(90deg)}
+    & details[open] summary svg {transform:rotate(-90deg)}
+    & dl {margin:14px 0 0;display:grid;grid-template-columns:1fr auto;gap:10px}
+    & dt {font:inherit;color:var(--tpl-ink-secondary)}
+    & dd {margin:0;font-weight:500;text-align:right}
+  }
+  & .rail-rules {
+    grid-column:1/-1;display:grid;gap:14px 36px;
+    grid-template-columns:repeat(auto-fit,minmax(min(100%,max(285px,29%)),1fr));padding-top:32px;
+    border-top:1px solid var(--tpl-line);color:var(--tpl-ink-secondary);font:400 15px/1.7 system-ui,sans-serif;
+    & h3, & small {grid-column:1/-1;margin:0}
+    & h3 {font:600 20px/1.5 system-ui,sans-serif;color:var(--tpl-ink)}
+    & p {font:inherit;color:inherit;margin:0}
+    & strong {display:block;color:var(--tpl-ink);font-weight:600;margin-bottom:4px}
+    & small {font-size:14px}
+  }
+  @container rail (max-width:390px) {
+    & .rail-card:not(.rail-pricing), & .rail-pricing-body {--rail-inset:18px;padding:var(--rail-inset)}
+    & .rail-card .tp-site-button {padding-inline:8px;white-space:normal}
+  }
+  @container rail (max-width:325px) {
+    & .rail-download h2 {font-size:20px}
+    & .rail-pricing .rail-rates p {flex-wrap:wrap}
+  }
+}

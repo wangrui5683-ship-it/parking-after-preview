@@ -1,0 +1,97 @@
+/* Non-bookable detail examples use the shared gallery and section spacing. */
+/* Keep the shared Parking template out of sight until the sample mounts. */
+[data-poi-sample] body:has(#tp-main:not(.demo-location)) {
+  & #tp-main, & .tp-site-footer {visibility:hidden}
+}
+@font-face {
+  font-family:Outfit;
+  src:url("assets/reserve-site/assets/locations/fonts/outfit-700.woff2") format("woff2");
+  font-weight:700;
+  font-display:swap
+}
+[data-poi-sample] #tp-main.demo-location, :is([data-specimen="inside"],[data-specimen="rail"]) #tp-main .fact-example {
+  & .services-plan > .services-rail {grid-area:1/2/-1/3;display:block}
+
+  & .services-plan .lot-overview > section {padding:0;margin:0;border:0;box-shadow:none;background:none}
+  & .services-plan .facility-muted li img {
+    width:20px;height:20px;flex:none;filter:grayscale(1);opacity:.72
+  }
+  & .services-rail .second-entry-slot {display:block;position:static;min-width:0;width:100%}
+  & .services-plan .services-details .poi-facts .poi-address-list .tpl-slot-row {padding:0}
+  & .services-plan .services-details .poi-facts .poi-address-list {row-gap:18px}
+  & .services-details .poi-facts .tp-services-provider__h2 {margin-bottom:var(--heading-gap)}
+  & .demo-mobile {display:none}
+  & .demo-claim {
+    display:grid;align-items:center;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;
+    padding:20px 22px;border:0;border-radius:16px;
+    background:var(--tpl-blue-wash);box-shadow:none;
+  }
+  & .lot-overview > .demo-claim:first-child {margin-bottom:clamp(24px,2.5vw,32px)}
+  & .demo-claim > svg {width:32px;height:32px;color:var(--tpl-blue-strong)}
+  & .demo-claim h2 {margin:0;color:var(--tpl-ink);font:600 16px/22px var(--tpl-font-head)}
+  & .demo-claim p {margin:4px 0 0;color:var(--tpl-ink-secondary);font:var(--field-label);text-wrap:pretty}
+  & .demo-claim a {justify-self:start;white-space:nowrap;background:white}
+  & .demo-claim a:hover {color:var(--tpl-blue-strong);border-color:var(--tpl-blue)}
+  & .demo-claim p span {white-space:nowrap}
+  & .demo-mobile .tp-site-button {min-height:44px;justify-content:center;gap:8px}
+  & :is(.demo-inside,.demo-diesel) {border-top:var(--page-rule);padding:var(--section-space) 0 0}
+  & :is(.demo-inside,.demo-diesel) h2 {font:var(--compare-heading);margin:0}
+  & .demo-inside p, & .lot-discovery .poi-muted {font:var(--field-label);margin:8px 0 20px}
+  & .demo-places {display:grid;gap:10px;list-style:none;margin:0;padding:0}
+  & .demo-places a {
+    display:grid;grid-template-columns:32px minmax(0,1fr) 20px;align-items:center;gap:14px;
+    color:var(--tpl-ink);padding:15px 18px;text-decoration:none;background:var(--tpl-surface);
+    font:var(--field-value);border-radius:12px;transition:background .15s;
+  }
+  & .demo-places a:is(:hover,:focus-visible) {color:var(--tpl-blue-strong);background:var(--tpl-blue-wash)}
+  & .demo-places a > span, & .demo-places small {white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  & .demo-places small {display:block;font:var(--field-label);color:var(--tpl-ink-secondary);margin-top:3px}
+  & .demo-places svg {color:var(--tpl-ink-secondary);width:18px}
+  & .demo-inside {
+    & #inside-heading {margin:0}
+    & p {margin-top:12px;color:var(--tpl-ink-secondary);text-wrap:pretty}
+    & .inside-type {display:block;width:32px;height:32px;justify-self:center;color:var(--tpl-ink)}
+    & .inside-rating {display:flex;align-items:center;gap:5px}
+    & .inside-rating strong {color:var(--tpl-warn);font-weight:500}
+    & .inside-rating svg {width:14px;height:14px;fill:currentColor;color:var(--tpl-warn)}
+    & .inside-add {
+      display:flex;align-items:center;flex-wrap:wrap;gap:10px 24px;margin-top:10px;
+      padding:15px 18px;border:1px dashed var(--tpl-line);border-radius:12px;
+      color:var(--tpl-ink);font:var(--field-value);text-decoration:none;
+    }
+    & .inside-add > span:first-child {flex:1 1 350px}
+    & .inside-add small {display:block;margin-top:4px;font:var(--field-label);color:var(--tpl-ink-secondary);text-wrap:pretty}
+    & .inside-add .tp-site-link {display:inline-flex;align-items:center;gap:6px}
+    & .inside-add:is(:hover,:focus-visible) {border-color:var(--tpl-blue);background:var(--tpl-blue-wash)}
+    & a:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:2px}
+  }
+  & .services-details > .pdr-pair {padding:0}
+
+}
+@media (min-width:769px) and (max-width:1150px) {
+  [data-poi-sample] #tp-main.demo-location, :is([data-specimen="inside"],[data-specimen="rail"]) #tp-main .fact-example {
+    & .services-plan {grid-template-columns:minmax(0,1fr) minmax(248px,32%);gap:var(--section-space) 26px;grid-template-rows:auto auto auto}
+    & .services-plan > .services-more, & .services-plan > .services-details {grid-column:1}
+  }
+}
+@media (max-width:1150px) {
+  [data-poi-sample] #tp-main.demo-location .demo-claim {gap:12px;padding:16px}
+  [data-poi-sample] #tp-main.demo-location .demo-claim > svg {width:26px;height:26px}
+}
+@media (max-width:600px) {
+  [data-poi-sample] #tp-main.demo-location .demo-claim {
+    grid-template-columns:auto minmax(0,1fr);align-items:start;
+    & a {grid-column:1/-1;justify-self:stretch;justify-content:center;min-height:44px}
+  }
+}
+@media (max-width:768px) {
+  [data-poi-sample] #tp-main.demo-location, :is([data-specimen="inside"],[data-specimen="rail"]) #tp-main .fact-example {
+    & .services-plan {display:flex;flex-direction:column;gap:var(--section-space)}
+    & .services-plan > * {width:100%}
+    & .services-plan > .services-rail {display:contents}
+    & .services-plan .services-rail .second-entry-slot {display:none}
+    & .demo-price {padding:12px 16px}
+    & .demo-price strong {font-size:24px}
+    & .demo-mobile {position:sticky;bottom:0;background:white;display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;z-index:10}
+  }
+}

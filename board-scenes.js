@@ -14,7 +14,16 @@
         dialog.append(host);
         const root=host.attachShadow({mode:'open'});
         root.append(document.querySelector('#parking-board-template').content.cloneNode(true));
-        board=import('./board.js?v=parking-five-1210').then(({initBoard})=>initBoard(root,()=>dialog.close()));
+        const script=params.get('flow')==='poi-details-demo'
+          ? import('./poi-demo-board.js?v=poi-divider-568')
+          : import('./board.js?v=parking-five-1210');
+        // Measure artboards only once the shadow root has its final board geometry.
+        const styles=['detail-style-exploration','detail-style-exploration-2','poi-details-demo'].includes(params.get('flow'))
+          ? Array.from(root.querySelectorAll('link[rel="stylesheet"]'), link => link.sheet || new Promise(resolve => {
+              link.onload=link.onerror=resolve;
+            }))
+          : [];
+        board=Promise.all([script,...styles]).then(([{initBoard}])=>initBoard(root,()=>dialog.close()));
       }
       await board;
     };

@@ -1,0 +1,37 @@
+/* The contact column starts alongside the ordinary lot's gallery. */
+[data-parking-ordinary] #tp-main {
+  & .services-plan {padding-top:0}
+  & .services-plan > .listing-intro {gap:var(--gallery-space)}
+  & .listing-intro > .listing-gallery {min-width:0;width:100%}
+  & .listing-intro [data-lot-description] {display:none}
+  & .listing-gallery .parking-photo-grid[data-count="2"] {height:clamp(208px,19vw,268px)}
+  & .listing-gallery .guide-map {min-width:0;min-height:0;isolation:isolate}
+  & .listing-gallery .guide-map #poi-map {height:100%;border-radius:0}
+  & .listing-gallery .parking-map-controls button {background:white;cursor:pointer;grid-row:auto}
+  & .listing-gallery .parking-map-controls > button {border-radius:8px}
+  & .listing-gallery .parking-map-zoom button + button {border-top:1px solid var(--tpl-line)}
+  & .listing-gallery .parking-map-controls button:hover {background:var(--tpl-surface,#f2f4f6)}
+  & .listing-gallery .guide-map .poi-map-fallback:not([hidden]) {display:grid;align-content:center;justify-items:center;height:100%;padding:16px;text-align:center}
+  & .listing-intro .services-mast {min-width:0}
+  & .ordinary-category {display:inline-block;margin-bottom:10px}
+  & .services-plan .services-more #poi-reviews .lot-scores .tpl-slot-reviews__head {grid-template-columns:1fr}
+  & .services-more #poi-reviews .lot-entries:has(#poi-review-list:empty) {display:none}
+  & .ordinary-contact {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:18px 10px;align-items:center;
+    padding:24px;border-radius:16px;border:1px solid white;box-shadow:var(--services-shadow);
+    background:linear-gradient(120deg,#fffffff5,#f9fcffe8);backdrop-filter:blur(22px);
+  }
+  & .ordinary-contact .tp-site-button {min-height:44px;justify-content:center;gap:8px}
+  & .ordinary-contact .tp-site-link {grid-column:1/-1;justify-self:center;display:inline-flex;align-items:center;gap:5px}
+  & .ordinary-contact svg, & .poi-address-actions svg {height:17px;width:17px;flex:none}
+  & .poi-address-actions .tp-site-button {gap:8px}
+  @media (max-width:1150px) {
+    & .ordinary-contact {grid-template-columns:1fr;padding:18px;gap:12px}
+  }
+  @media (max-width:960px) {
+    & .ordinary-contact {order:2}
+  }
+  @media (max-width:640px) {
+    & .listing-gallery .parking-photo-grid[data-count="2"] {height:clamp(180px,48vw,238px)}
+  }
+}

@@ -1,0 +1,149 @@
+/* Shared typography and controls for the two reading-first layouts. */
+html {
+  --compare-font: var(--second-font);
+  --tp-data-rating-color: var(--tpl-warn);
+  --compare-heading: 630 clamp(23px,2vw,29px)/1.26 var(--second-font);
+  --compare-panel: #f5f8fb;
+  --compare-line: #e1e7ed;
+  --compare-radius: 20px;
+  --compare-button: 12px;
+  --second-gap: clamp(36px,4.2vw,62px);
+  --second-pad: clamp(22px,5vw,68px);
+  scroll-padding-top: 38px;
+}
+.tp-site-chrome .tp-site-header :is(.tp-site-account-button,.tp-site-header__cta_link) {border-radius: var(--compare-button)}
+@media (min-width:1280px) {
+  .tp-site-chrome .tp-site-header .tp-site-header__inner {max-width: min(100% - 2 * var(--second-pad) + 48px,1208px)}
+}
+.tp-site-chrome .tp-site-header :is(.tp-site-menu__trigger,.tp-site-nav__link,.tp-site-account-button,.tp-site-header__cta_link) {font-family: var(--second-font); letter-spacing: .005em}
+#tp-main .second-wrap {width: min(100% - 2 * var(--second-pad),1160px); margin-inline: auto}
+#tp-main #poi-listing-banner:not([hidden]) {margin: 0 0 32px; border-radius: 16px}
+#tp-main #poi-listing-banner img {object-fit: contain}
+@media (min-width:1025px) {
+  #tp-main .second-wrap:has(#poi-listing-banner:not([hidden])) {max-width: 1248px; width: calc(100% - 2 * var(--second-pad))}
+  body:has(#poi-listing-banner:not([hidden])) .tp-site-header .tp-site-header__inner {max-width: min(100% - 2 * var(--second-pad) + 48px,1296px)}
+}
+#tp-main .second-toolbar {display: flex; align-items: center; gap: 12px; justify-content: space-between; padding: 23px 0 29px}
+#tp-main .second-toolbar .tp-services-provider__crumbs-band {flex: 1; overflow-wrap: anywhere}
+#tp-main .second-toolbar :is(li,a,span) {font-size: 13px}
+#tp-main .second-toolbar :is(.poi-actions,.second-tools) {display: flex; gap: 6px; align-items: center; flex-shrink: 0}
+#tp-main .second-tools button {
+  background: transparent; display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px;
+  font: 530 14px/1.4 var(--second-font); color: inherit; border: none; border-radius: 10px; cursor: pointer;
+}
+#tp-main .second-tools button svg {width: 18px; height: 18px; stroke-width: 1.7}
+#tp-main .second-tools button span {font: inherit}
+#tp-main .second-tools button:is(:hover,:focus-visible,[aria-pressed=true]) {color: var(--tpl-blue-strong); background: #edf7ff}
+#tp-main .guide-gallery {grid-column: auto; grid-row: auto}
+#tp-main .guide-gallery:has(.guide-photo-grid[hidden]) {display: none}
+#tp-main .guide-photo-grid button span {
+  opacity: 0; pointer-events: none; inset: 16px auto auto 16px; padding: 6px 10px; border-radius: 8px;
+}
+#tp-main .guide-photo-grid button:is(:focus-visible,:hover) span {opacity: 1}
+#tp-main .tp-services-provider__intro {align-items: flex-start; justify-content: center; gap: 0}
+#tp-main .tp-services-provider__intro h1 {margin: 0; text-wrap: balance; overflow-wrap: anywhere; font-family: var(--second-font)}
+#tp-main #poi-rating-summary {align-self: start; padding: 0; margin: 0 0 17px}
+#tp-main .tp-data-rating {gap: 8px; text-decoration: none}
+#tp-main .tp-data-rating__value {font-size: 17px}
+#tp-main .poi-rating-count {font-size: 14px; font-weight: 490; text-underline-offset: 4px}
+#tp-main .tp-data-rating__mark :is(img,svg) {width: 19px; height: 19px}
+#tp-main .tp-services-provider__intro [data-lot-description] {font: 430 17px/1.63 var(--second-font); margin: 0}
+#tp-main #poi-lot-facts {gap: 9px 0; font-size: 14px; line-height: 1.65; color: var(--compare-muted)}
+#tp-main #poi-lot-facts > span {gap: 7px}
+#tp-main #poi-lot-facts .tp-services-provider__status-where {order: -1; flex-basis: 100%}
+#tp-main #poi-lot-facts svg {width: 18px; height: 18px}
+#tp-main #poi-lot-facts .lot-hours::before {margin-inline: 2px}
+#tp-main #poi-lot-facts :is(.lot-highway,.lot-distance)::before {content: ''; width: 3px; height: 3px; border-radius: 50%; margin: 0 5px 0 12px; background: currentColor; opacity: .65}
+#tp-main .second-entry-slot {min-width: 0; width: 100%}
+#tp-main :is(.tp-services-provider__h2,#poi-qa-heading) {letter-spacing: -.038em; margin: 0 0 28px}
+#tp-main #poi-stay-rows .tpl-slot-row {display: block}
+#tp-main #poi-stay-rows dt {font-size: 15px; color: var(--compare-muted); font-weight: 500}
+#tp-main #poi-stay-rows dd {font-size: 15px; gap: 24px}
+#tp-main #poi-stay-rows dd > span {gap: 12px}
+#tp-main .facility-group h3 {font-size: 16px; line-height: 1.55; letter-spacing: -.02em; font-weight: 620}
+#tp-main .facility-group ul {gap: 15px 24px}
+#tp-main .facility-group li {gap: 10px; line-height: 1.6; font-size: 15px; font-weight: 450}
+#tp-main .facility-group .poi-amenity-icon {color: var(--compare-link); width: 23px; height: 23px}
+#tp-main .facility-disclosure {margin: 0; border-top: 0; padding: 0}
+#tp-main .facility-disclosure summary {display: flex; align-items: center; gap: 14px; line-height: 1.5; color: var(--compare-link); font-size: 14px}
+#tp-main .facility-disclosure summary::-webkit-details-marker {display: none}
+#tp-main .facility-disclosure summary::after {
+  content: ''; width: 7px; height: 7px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+#tp-main .facility-disclosure[open] summary::after {transform: translateY(2px) rotate(225deg)}
+#tp-main .facility-muted {margin-top: 20px; display: block}
+#tp-main .facility-muted h3 {font-size: 14px; margin-bottom: 12px}
+#tp-main .facility-muted li {font-size: 14px}
+#tp-main .facility-muted .poi-amenity-icon {width: 20px; height: 20px; color: #8392a1}
+#tp-main .second-directions {min-width: 0}
+#tp-main .second-contact .poi-address-list {margin: 0}
+#tp-main .second-contact .tpl-slot-row {
+  padding: 10px 0; border: 0; display: grid; grid-template-columns: 119px minmax(0,1fr); align-items: baseline;
+}
+#tp-main .second-contact :is(dt,dd) {font-size: 15px; line-height: 1.6}
+#tp-main .second-contact .tpl-slot-row[hidden] {display: none}
+#tp-main .poi-address-actions {margin: 20px 0 0; gap: 16px 24px}
+#tp-main .poi-address-actions a {min-height: 44px; font-size: 14px; display: inline-flex; align-items: center}
+#tp-main .poi-route {padding: 11px 19px}
+#tp-main .guide-map #poi-map {height: 290px; border-radius: var(--compare-radius)}
+#tp-main .guide-map .parking-map-controls {border-radius: 12px}
+#tp-main .tpl-qa__head {align-items: center; justify-content: space-between; margin-bottom: 18px}
+#tp-main .tpl-qa__head #poi-qa-heading {margin: 0}
+#tp-main .tpl-qa__action {display: inline-flex; align-items: center; gap: 7px; font-size: 14px; text-decoration: none}
+#tp-main .tpl-qa__action::before {content: '+'; font: 400 22px/1 var(--second-font)}
+#tp-main .tpl-qa__summary {padding: 21px 0}
+#tp-main .tpl-qa__question {font: 550 16px/1.5 var(--second-font)}
+#tp-main .tpl-slot-reviews__head {padding: 28px 32px; gap: 24px}
+#tp-main #poi-review-summary .tpl-slot-reviews__score {font-size: 54px; font-weight: 600}
+#tp-main #poi-review-summary .tpl-slot-reviews__outof {margin-top: 4px; font-size: 15px; font-weight: 520}
+#tp-main .tpl-slot-reviews__who {font-size: 16px}
+#tp-main .tpl-slot-reviews__text {font-size: 15px; line-height: 1.75; margin-top: 7px}
+#tp-main .tpl-slot-reviews__list > li {padding-block: 20px}
+#tp-main .tpl-slot-reviews__app {margin-top: 24px; padding-block: 22px}
+#tp-main .poi-review-photos {padding: 28px 0}
+#tp-main .poi-review-thumbnails {gap: 14px}
+#tp-main .poi-review-thumbnails img {width: 145px; height: 96px; object-fit: cover}
+#tp-main .compare-nearby > section {padding-block: var(--second-gap)}
+#tp-main .compare-nearby #poi-type-links {gap: 22px 30px; grid-template-columns: repeat(auto-fit,minmax(min(100%,230px),1fr))}
+#tp-main .compare-nearby #poi-type-links a {font-size: 15px; gap: 9px}
+#tp-main .tpl-slot-footnote {padding: 26px 0 40px}
+#tp-main .tpl-slot-appband {padding: 36px}
+#tp-main .tpl-slot-appband__copy h2 {font: var(--compare-heading); letter-spacing: -.04em; color: white}
+#tp-main .tpl-slot-appband__copy p {font: 430 15px/1.6 var(--second-font)}
+#tp-main .compare-ads .tpl-detail-ad__frame {display: block; border-radius: 14px; outline: 1px solid #102a430f; outline-offset: -1px}
+#tp-main .compare-ads .tpl-detail-ad__label {font: 500 10px/1.5 var(--second-font); color: var(--compare-muted); letter-spacing: .1em; margin-top: 8px}
+#tp-main .compare-ads .tpl-detail-ad__frame:focus-visible {outline: 2px solid var(--tpl-blue); outline-offset: 3px}
+#tp-main .compare-ads .tpl-detail-ad__frame:hover {box-shadow: 0 5px 16px #0d2a4614}
+#tp-main .guide-photo-grid button span {font: 500 12px/1.45 var(--second-font); max-width: calc(100% - 32px); white-space: normal}
+#tp-main .second-booking-entry .second-reserve {box-shadow: 0 4px 10px #1688ca22,inset 0 1px 0 #ffffff26}
+#tp-main .tpl-qa__action:focus-visible, #tp-main .atlas-index a:focus-visible {outline: 2px solid var(--tpl-blue); outline-offset: 2px}
+@media (max-width:880px) {
+  #tp-main .second-toolbar .tp-services-provider__crumbs-band {overflow-x: auto; scrollbar-width: none; mask-image: linear-gradient(to right, black calc(100% - 18px), transparent)}
+  #tp-main .second-toolbar ol {width: max-content; flex-wrap: nowrap; white-space: nowrap; padding-right: 20px}
+  #tp-main .second-tools .poi-actions button span {position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden}
+  #tp-main .second-tools button {padding: 9px}
+  #tp-main .second-toolbar :is(.poi-actions,.second-tools) {gap: 2px}
+}
+@media (max-width:768px) {
+  html {--second-pad: 20px; --second-gap: 34px; --compare-radius: 16px}
+  #tp-main .second-toolbar {padding: 14px 0 18px; gap: 4px}
+  #tp-main #poi-lot-facts .lot-hours {order: 0}
+  #tp-main :is(.tp-services-provider__h2,#poi-qa-heading) {margin-bottom: 20px}
+  #tp-main .tp-services-provider__intro [data-lot-description] {font-size: 16px}
+  #tp-main .second-contact .tpl-slot-row {grid-template-columns: 110px minmax(0,1fr); gap: 12px}
+  #tp-main .second-contact :is(dt,dd) {font-size: 14px}
+  #tp-main .tpl-slot-reviews__head {padding: 20px}
+  #tp-main .tpl-slot-appband {padding: 22px}
+  #tp-main .poi-address-actions {gap: 6px 18px}
+  #tp-main .guide-map #poi-map {height: 230px}
+  #tp-main .poi-review-thumbnails img {width: 110px; height: 76px}
+}
+@media (prefers-reduced-motion:no-preference) {
+  #tp-main .compare-ads .tpl-detail-ad__frame, #tp-main .second-booking-entry .second-reserve {transition: background-color .2s, box-shadow .2s}
+  #tp-main .second-booking-entry .second-reserve svg {transition: transform .2s}
+  #tp-main .second-booking-entry .second-reserve:hover svg {transform: translateX(3px)}
+  #tp-main .second-tools button, #tp-main .guide-photo-grid button, #tp-main .guide-photo-grid button span, #tp-main .atlas-index a {
+    transition: color .2s, background-color .2s, opacity .22s, transform .26s;
+  }
+}

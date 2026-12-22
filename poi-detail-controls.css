@@ -1,0 +1,97 @@
+/* POI details and their state sheets. Booking has its own control scale. */
+html[data-demo-gallery] {
+  --poi-muted:color-mix(in srgb,var(--tpl-ink-secondary) 60%,var(--tpl-ink-soft));
+  --poi-action-icon:20px;
+  --poi-field-icon:16px;
+  --poi-button-radius:4px;
+  --poi-promo-caption:#c3d3e2;
+}
+
+html[data-demo-gallery] #tp-main {
+  & :is(.tp-services-provider__verified,.dealer-verified) {
+    display:inline-flex;flex:none;align-items:center;gap:5px;
+    height:26px;padding:0 10px;border-radius:4px;
+    background:var(--tpl-blue-wash);color:var(--tpl-blue);
+    font:500 12px/18px var(--tpl-font-body);
+    letter-spacing:.02em;white-space:nowrap;
+  }
+  & .tp-services-provider__verified > span {font:inherit}
+  & :is(.tp-services-provider__verified,.dealer-verified) > svg {
+    width:16px;height:16px;flex:none;
+  }
+
+  & .services-content .poi-top .poi-top-points svg {color:var(--tpl-go-text)}
+
+  /* Retain the gallery button's stronger contrast over photographs. */
+  & .listing-gallery .guide-photo-tools .study-all-photos {
+    border-radius:var(--poi-button-radius);
+    font-weight:600;
+  }
+
+  & .services-plan .services-details {
+    & .poi-address-actions .poi-route {
+      min-height:44px;
+      gap:8px;
+      white-space:normal;
+    }
+    & .poi-address-actions .poi-route svg {
+      width:var(--poi-action-icon);height:var(--poi-action-icon);
+      flex:none;stroke-width:1.7;
+    }
+    & .poi-address-list .tpl-slot-row dt svg {
+      width:var(--poi-field-icon);height:var(--poi-field-icon);
+      color:var(--tpl-ink-disabled);
+    }
+
+    /* Only the disclosure and its text change. Service artwork stays as supplied. */
+    & :is(#poi-amenities,.fact-work) .facility-disclosure .facility-muted :is(li,p),
+    & .pdr-pair .pdr-card :is(.is-negative,.is-unknown) .pdr-values :is(ul,.pdr-source) {
+      color:var(--poi-muted);
+    }
+    & :is(#poi-amenities,.fact-work) .facility-disclosure {
+      & summary {gap:6px}
+      & summary::after {
+        width:var(--poi-field-icon);height:var(--poi-field-icon);
+        border:0;background:currentColor;
+        mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='m5 7.5 5 5 5-5' stroke='black' stroke-width='1.8' stroke-linejoin='round' stroke-linecap='round' fill='none'/%3E%3C/svg%3E") center/contain no-repeat;
+        transform:none;
+      }
+      &[open] summary::after {transform:rotate(180deg)}
+    }
+    & :is(.address-hours,.pdr-disclosure) > summary svg,
+    & .pdr-pair .pdr-compose .pdr-entry-label svg {
+      width:var(--poi-field-icon);height:var(--poi-field-icon);flex:none;
+    }
+    & .pdr-pair :is(.pdr-disclosure summary,.pdr-entry-label) svg {stroke-width:1.8}
+
+    & :is(#poi-qa,.qa-specimen) {
+      & [data-tp-qa-ask]:not(:hover,:focus-visible,:disabled) {background:var(--tpl-white)}
+      & .tpl-qa__answer-dot {color:var(--tpl-ink-secondary)}
+      & :is(.tpl-qa__answer-action,.tpl-save-notice__dismiss) {font:var(--poi-primary)}
+    }
+  }
+
+  /* Keep button hit areas independent from the text line height. */
+  & .services-plan {
+    & .poi-facts :is(.tp-site-link,.address-hours summary),
+    & .dealer-related .tp-site-link,
+    & .demo-inside :is(.extra-back,.tp-site-link),
+    & .pdr-pair .pdr-card :is(.pdr-link,.pdr-disclosure summary),
+    & .discover-example :is(.discover-types,.discover-foot) a {
+      font:var(--poi-primary);
+    }
+    & :is(.services-more,.poi-fact-comparison) .review-example .review-lines .review-rating svg {
+      width:14px;height:14px;
+    }
+    & .rail-stack .rail-download p,
+    & .discover-example .discover-band :is(.discover-trust,.discover-actions > span,.discover-download > span) {
+      color:var(--poi-promo-caption);
+    }
+  }
+}
+
+/* QA prompts are mounted in the sheet or in a dialog outside the main column. */
+html[data-demo-gallery] :is(#tp-main .qa-login-frame .qa-login,.qa-login) {
+  color:var(--tpl-ink);
+  & p {color:var(--tpl-ink-secondary)}
+}

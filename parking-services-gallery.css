@@ -1,0 +1,518 @@
+/* Gallery copies only. The shared Services sheet still owns controls, colors and type. */
+:root {
+  --compare-heading:600 22px/1.35 var(--tpl-font-head);
+  --page-rule:1px solid rgb(32 74 112 / 12%);
+  --section-space:36px;
+  --paper-shadow:0 1px 3px rgb(20 58 90 / 4%),0 8px 24px rgb(26 63 100 / 5%);
+}
+#tp-main .services-content {
+  padding:20px 0 0;
+  background:linear-gradient(180deg,#f8fbfe,#f3f9fe 780px,#f9fcff 2000px,#fbfdff);
+}
+#tp-main .services-lead .second-wrap {width:min(1200px,100% - 2 * var(--second-pad))}
+#tp-main .services-content .listing-gallery {
+  --photo-radius:15px;
+  --photo-height:clamp(260px,26vw,320px);
+  display:block;isolation:isolate;border-radius:var(--photo-radius);overflow:clip;
+}
+#tp-main .listing-gallery .guide-filmstrip {--photo-gap:7px}
+#tp-main .listing-gallery .guide-photo-grid {
+  aspect-ratio:auto;height:var(--photo-height);border-radius:0;box-shadow:none;
+}
+/* Keep any independent banner but collapse a missing photo and map row. */
+#tp-main .listing-gallery > .guide-gallery[data-empty] {display:none}
+#tp-main .listing-gallery:has(> .guide-gallery[data-empty]:not([hidden])) {
+  &:not(:has(> :is(#poi-listing-banner,.comparison-banner):not([hidden]))) {
+    display:none;
+    & + .services-plan {padding-top:0}
+  }
+  & > :is(#poi-listing-banner,.comparison-banner) {margin-bottom:0}
+}
+/* Without media, repeat the space above the heading on both sides of the divider. */
+#tp-main .services-content:has(.listing-gallery > .guide-gallery[data-empty]:not([hidden])):not(:has(.listing-gallery > :is(#poi-listing-banner,.comparison-banner):not([hidden]))) > .poi-top {
+  position:relative;
+  --divider-space:var(--intro-space,var(--gallery-space));
+  padding-bottom:calc(2 * var(--divider-space) + 1px);
+  &::after {
+    content:"";position:absolute;inset-inline:0;bottom:var(--divider-space);
+    border-top:var(--page-rule);pointer-events:none;
+  }
+}
+/* Retain the paid listing's fallback grid when its banner is hidden. */
+#tp-main .listing-gallery .guide-photo-grid:is([data-count="4"],[data-count="5"]) {
+  grid-template-columns:1.1fr 1.9fr 1fr;grid-template-rows:repeat(2,minmax(0,1fr));
+}
+#tp-main .listing-gallery [data-count="4"] button:nth-child(-n+2) {grid-row:span 2}
+#tp-main .listing-gallery .guide-photo-grid[data-count="5"] {grid-template-columns:2fr 1fr 1fr}
+#tp-main .listing-gallery [data-count="5"] button:first-child {grid-row:span 2}
+/* Keep the cover and the two-by-two grid the same width, including the gap. */
+[data-demo-gallery="regular"] #tp-main .listing-gallery {
+  & .guide-filmstrip {--photo-gap:clamp(4px,.65vw,8px)}
+  & .guide-photo-grid[data-count="3"]:not(.parking-photo-grid) {grid-template-columns:1fr 1fr}
+  & .guide-photo-grid[data-count="5"] {
+    grid-template-columns:calc(50% - var(--photo-gap) / 2) repeat(2,minmax(0,1fr));
+    grid-template-rows:repeat(2,minmax(0,1fr));
+  }
+  & [data-count="5"] button:first-child {grid-row:span 2}
+  & [data-count="5"] button:nth-child(5) {display:grid}
+  & .gallery-closeup .study-image {scale:2.9;transform-origin:22% 50%}
+}
+#tp-main .listing-gallery .guide-photo-tools .study-all-photos {
+  min-height:36px;padding:8px 14px;background:#fff;color:var(--tpl-ink);
+  border:1px solid rgb(1 25 50 / 22%);border-radius:8px;box-shadow:0 2px 8px #0119321a;
+}
+#tp-main .listing-gallery .guide-photo-tools .study-all-photos:hover {background:var(--tpl-blue-wash)}
+/* Shared by the Parking detail pages and their gallery specimens. */
+#tp-main .listing-gallery .parking-photo-grid {
+  & > .study-placeholder {
+    /* The SVG centers the truck independently of the corner logo. */
+    display:block;min-width:0;min-height:0;width:100%;height:100%;object-fit:fill;
+    background:#f1f6fa;
+  }
+  & > [data-source="boundary"] .study-image {object-fit:cover;background:#ebf0f1}
+  & > [data-source="boundary"]:hover .study-image {transform:none}
+  &[data-count="3"] {grid-template-columns:minmax(0,2fr) minmax(0,1fr);grid-template-rows:repeat(2,minmax(0,1fr))}
+  &[data-count="3"] > :first-child {grid-row:span 2}
+  @media (max-width:768px) {
+    &[data-count="3"] {grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+    & > [data-source="boundary"] .study-image {object-fit:contain}
+  }
+  @media (min-width:769px) {
+    &[data-count="4"] {grid-template-columns:2fr 1fr 1fr}
+    &[data-count="4"] > button:nth-child(2) {grid-row:auto}
+    &[data-count="4"] > button:last-child {grid-column:2/4}
+  }
+}
+#tp-main .listing-gallery .business-photo-grid:is([data-count="2"],[data-count="3"]) {
+  grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+  & > :first-child {grid-row:auto}
+}
+#tp-main .listing-gallery .guide-filmstrip:has(.parking-photo-grid .study-placeholder) .guide-photo-tools {
+  left:14px;right:auto;
+}
+/* The gallery clips the outer corners. Use one gutter for the banner and the photos. */
+#tp-main .listing-gallery:has(#poi-listing-banner:not([hidden])) {max-width:1200px}
+#tp-main .listing-gallery:has(:is(#poi-listing-banner,.comparison-banner):not([hidden])) {
+  --banner-photo-gap:8px;
+  --photo-height:clamp(220px,20vw,272px);
+}
+#tp-main .listing-gallery :is(#poi-listing-banner,.comparison-banner):not([hidden]) {
+  margin:0 0 var(--banner-photo-gap);border-radius:0;overflow:hidden;
+}
+#tp-main .listing-gallery :is(#poi-listing-banner,.comparison-banner):not([hidden]) ~ .guide-gallery .guide-photo-grid:not([hidden]) {
+  grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-template-rows:minmax(0,1fr);
+  border-radius:0;gap:var(--banner-photo-gap);
+}
+#tp-main .listing-gallery :is(#poi-listing-banner,.comparison-banner):not([hidden]) ~ .guide-gallery .guide-photo-grid button {
+  grid-row:auto;grid-column:auto;
+}
+#tp-main .services-plan {
+  --field-columns:minmax(160px,27%) minmax(0,1fr);
+  grid-template-columns:minmax(0,1fr) 388px;
+  grid-template-rows:auto 1fr auto;
+  column-gap:clamp(40px,5.2vw,78px);
+  row-gap:var(--section-space);padding-top:32px;
+}
+#tp-main .services-plan > :is(.listing-intro,.services-details) {
+  gap:var(--section-space);align-content:start;grid-column:1;
+}
+#tp-main .services-plan > .services-rail {grid-area:1/2/3/3}
+#tp-main .services-plan > .services-more {grid-column:1/-1;gap:0}
+#tp-main .listing-intro .services-mast {padding:0}
+#tp-main .listing-intro .tp-services-provider__intro {grid-template-columns:minmax(0,1fr) auto;align-items:center}
+#tp-main .listing-intro .services-heading h1 {
+  grid-area:1/1;font-size:clamp(26px,2.35vw,32px);line-height:1.26;letter-spacing:-.75px;
+}
+#tp-main .listing-intro .services-heading .poi-actions {margin:0}
+#tp-main .listing-intro .services-heading .poi-actions button {height:36px;padding-inline:11px;gap:6px}
+#tp-main .listing-intro #poi-rating-summary {grid-area:2/1/3/-1;margin:10px 0 0}
+#tp-main .listing-intro .services-heading #poi-lot-facts {font-size:13px;line-height:1.65;margin-top:6px}
+#tp-main .listing-intro .services-heading [data-lot-description] {
+  font-size:15px;line-height:1.7;color:#32475a;margin-top:18px;text-wrap:pretty;
+}
+#tp-main .services-content .services-plan :is(
+  .listing-intro > section,.lot-overview,#poi-reviews,#poi-qa,
+  [data-demo-gallery="regular"] .tp-services-provider__section_address
+) {
+  background:none;border:0;border-top:var(--page-rule);box-shadow:none;border-radius:0;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+  padding:var(--section-space) 0 0;
+}
+#tp-main .services-plan .listing-intro #poi-stay-rows .tpl-slot-row {grid-template-columns:var(--field-columns);column-gap:18px}
+#tp-main .listing-intro #poi-stay-rows .tpl-slot-row dt {gap:7px}
+#tp-main .services-details #poi-amenities > .facility-group li {
+  border:0;border-radius:0;min-height:0;padding:0;background:none;gap:9px;
+}
+#tp-main .services-details #poi-amenities > .facility-group .poi-amenity-icon {
+  color:#36516a;width:21px;height:21px;
+}
+#tp-main .services-details #poi-amenities > .facility-group ul {gap:14px 24px}
+#tp-main .services-details #poi-amenities:has(.facility-group) {gap:24px}
+#tp-main .services-details .facility-disclosure summary {width:fit-content}
+[data-demo-gallery="paid"] #tp-main .services-details .tp-services-provider__section_address {
+  background:rgb(255 255 255 / 88%);box-shadow:var(--paper-shadow);border:1px solid #e5edf4;
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#tp-main .services-details .second-directions .guide-map #poi-map {height:278px}
+[data-demo-gallery="paid"] #tp-main .services-details .second-contact .poi-address-list .tpl-slot-row {grid-template-columns:minmax(112px,24%) minmax(0,1fr)}
+[data-demo-gallery="paid"] #tp-main .services-plan .services-details #poi-qa {border-top:0;padding-top:0}
+#tp-main .services-details #poi-qa .tpl-qa__item + .tpl-qa__item {border-top:var(--page-rule)}
+#tp-main .services-details .tpl-qa__body {width:100%}
+
+[data-demo-gallery="regular"] body[data-artboard] #tp-main .services-content {
+  background-attachment:scroll;
+}
+/* Regular gallery. The column on the right remains independent of the
+   reading order and height of all the sections on the left. */
+[data-demo-gallery="regular"] #tp-main {
+  --section-space:clamp(30px,3.5vw,50px);
+  --gallery-space:clamp(24px,3vw,40px);
+  --heading-gap:clamp(18px,2vw - 3px,24px);
+  & .services-content {
+    padding-block:var(--gallery-space) clamp(36px,4vw,56px);
+    /* Only the radial highlight is anchored to the viewport. */
+    background:
+      radial-gradient(ellipse 510px 560px at calc(50% + min(44vw,600px)) min(60%,560px), rgb(189 223 250 / 7%), transparent)
+        0 0 / 100% 100% no-repeat fixed,
+      linear-gradient(#fdfefe,#fff 840px);
+  }
+  & .services-plan {padding-top:var(--gallery-space)}
+  /* Keep supporting details consistent without changing booking controls. */
+  & :is(.listing-intro,.services-details,.services-more,.compare-ads) {
+    --field-label:400 14px/20px var(--tpl-font-body);
+    & :is(
+      .poi-rating-count,.tp-services-provider__dot,#poi-lot-facts,
+      .tpl-detail-ad__label,.facility-muted li,.tpl-slot-note,
+      .tpl-qa__meta,.tpl-qa__answer-meta,.tpl-qa__note,.qa-counter,.poi-muted,
+      .tpl-slot-reviews__disclosure,.tpl-slot-reviews__when,.tpl-slot-reviews__app-copy,
+      .tpl-slot-reviews__barstar,.tpl-slot-reviews__barn,
+      .poi-nearby-item small,.tpl-slot-footnote > span
+    ) {
+      font:var(--field-label);color:var(--tpl-ink-secondary);
+    }
+    & #poi-review-list .tpl-slot-reviews__when {font-size:12px}
+  }
+  & .services-details #poi-qa .tpl-qa__compose textarea::placeholder {color:var(--tpl-ink-secondary);font-weight:400}
+  @media (max-width:768px) {
+    & .listing-gallery .guide-photo-grid button span,
+    & .listing-gallery .guide-photo-tools .study-all-photos {font-size:12px}
+  }
+  & .services-plan > .services-more {grid-column:1;align-content:start}
+  & .listing-intro .services-mast {container:listing-mast / inline-size}
+  & .listing-intro #poi-rating-summary {margin-top:8px}
+  @container listing-mast (max-width:460px) {
+    & .listing-intro .services-heading h1 {grid-column:1/-1}
+    & .listing-intro #poi-rating-summary {grid-column:1}
+    & .listing-intro .services-heading .poi-actions {grid-row:2;margin-top:8px}
+  }
+  & .listing-intro .services-heading [data-lot-description] {
+    font:var(--field-value);color:var(--tpl-ink);margin-top:16px;
+  }
+  & .listing-intro .poi-actions button:not(:hover,:focus-visible,[aria-pressed=true]) {
+    border:1px solid var(--tpl-line);
+  }
+  & .listing-intro .poi-actions button:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:3px}
+  & .listing-intro #poi-stay-heading,
+  & .services-details .lot-overview .tp-services-provider__section-head,
+  & .services-details .poi-address-head {margin-bottom:var(--heading-gap)}
+  & .services-content :is(.facility-disclosure summary,.tpl-qa__write,.tpl-qa__more-summary,
+    [data-edit-answer],.study-gallery-heading button,.nearby-link,#poi-type-links a,.tp-site-link,
+    .all-driver-reviews,.bk-hours,#booking .plain) {
+    color:var(--tpl-blue);font-size:14px;font-weight:500;
+    &:is(:hover,:focus-visible) {color:var(--tpl-blue-strong)}
+  }
+  & .services-details .poi-address-actions {
+    justify-content:flex-start;margin:var(--heading-gap) 0 0;padding:0;gap:12px;
+    & .poi-route {color:var(--tpl-white);background:var(--tpl-blue);border-color:transparent}
+    & .poi-route:is(:hover,:focus-visible) {background:var(--tpl-blue-strong)}
+    container:route-actions / inline-size;
+    @container route-actions (max-width:520px) {& .tp-site-button {width:100%}}
+  }
+  & .services-details .second-directions {gap:var(--heading-gap)}
+  & .services-details .poi-address-list .tpl-slot-row + .tpl-slot-row {padding-top:12px}
+  & .services-details .poi-address-list .tpl-slot-inline {
+    display:flex;align-items:center;flex-wrap:nowrap;gap:6px;container:contact-value / inline-size;
+  }
+  & .services-details .poi-address-list .tpl-slot-copy {
+    position:relative;display:inline-grid;place-items:center;flex:none;
+    width:30px;height:30px;min-width:0;margin-block:-4px;padding:0;border:0;border-radius:6px;
+    background:transparent;color:var(--tpl-blue);cursor:pointer;
+    &:is(:hover,:focus-visible) {background:var(--tpl-blue-wash);color:var(--tpl-blue-strong)}
+    &:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:2px}
+    & svg {width:20px;height:20px}
+    & .tp-site-icon_check {fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+    &:not(.is-copied) .tp-site-icon_check, &.is-copied .copy-icon {display:none}
+    & .copy-feedback {
+      position:absolute;bottom:calc(100% + 4px);left:50%;transform:translateX(-50%);pointer-events:none;
+      width:max-content;white-space:nowrap;
+      background:var(--tpl-ink);color:white;font:500 12px/18px var(--tpl-font-body);border-radius:5px;
+    }
+    & .copy-feedback:not(:empty) {padding:4px 9px}
+    @container contact-value (min-width:420px) {
+      & .copy-feedback {bottom:50%;left:calc(100% + 4px);transform:translateY(50%)}
+    }
+  }
+  & .services-details #poi-amenities:has(.facility-group) {gap:var(--heading-gap)}
+  & .services-details #poi-amenities > .facility-group {align-items:start}
+  & .services-details #poi-amenities :is(.facility-group,.facility-muted) ul:not(:empty) {
+    display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));
+    gap:14px 10px;
+  }
+  & .services-details #poi-amenities :is(.facility-group,.facility-muted) li {min-width:0;align-items:center}
+  & .services-details #poi-amenities .poi-amenity-icon {flex:none}
+  & .services-details #poi-qa {
+    & .tpl-qa__head {margin-bottom:var(--heading-gap)}
+    & #poi-ask {display:flex;width:fit-content;margin:16px 0 0}
+    & #poi-question-form {margin:10px 0 0}
+    & .tpl-qa__list {gap:12px}
+    & .tpl-qa__item + .tpl-qa__item {border-top:0}
+    & .tpl-qa__q, & .tpl-qa__q:has(summary:hover) {background:var(--tpl-surface)}
+    & .tpl-qa__q {--qa-gutter:clamp(12px,2vw,20px);border-radius:12px;padding-inline:var(--qa-gutter)}
+    & .tpl-qa__question {font-weight:500}
+    & .tpl-qa__summary, & .tpl-qa__item:last-child .tpl-qa__q:not([open]) > summary {padding-block:16px}
+    & .tpl-qa__chevron {background:transparent}
+  }
+  & .services-content .services-plan .services-more #poi-reviews {padding-block:var(--section-space)}
+  & .services-more #poi-reviews-heading {font:var(--compare-heading);margin-bottom:var(--heading-gap)}
+  /* The summary, photos and review list share the same left edge as the title. */
+  & .services-more .lot-feedback {grid-template-columns:minmax(0,1fr);gap:0}
+  & .services-more #poi-reviews .lot-scores .tpl-slot-reviews__head {
+    padding:0;background:none;gap:24px 44px;border-radius:0;
+    & #poi-review-disclosure {margin-top:10px;line-height:1.55}
+    & .tpl-slot-reviews__track {height:6px}
+  }
+  & .services-more #poi-reviews .lot-scores .poi-review-photos,
+  & .services-more #poi-reviews .lot-entries:not(:has(#poi-review-list:empty)) {
+    margin-top:32px;padding-top:28px;border-top:var(--page-rule);
+  }
+  & .services-more #poi-reviews .lot-entries:has(#poi-review-list:empty) {display:none}
+  & .services-more .study-gallery-heading {margin-bottom:18px;flex-wrap:wrap;gap:6px 16px}
+  & .services-more .study-gallery-heading h3 {margin:0;font:600 17px/24px var(--tpl-font-head)}
+  & .services-more #poi-review-list .tpl-slot-reviews__when {margin-left:auto}
+  & .services-more .all-driver-reviews {
+    display:block;margin:0;text-align:left;background:transparent;border:0;padding:0;cursor:pointer;text-transform:none;
+  }
+  & .services-more .tpl-slot-reviews__list + .all-driver-reviews {margin-top:20px}
+  & .services-more .lot-scores .poi-review-thumbnails {gap:10px}
+  & .services-more .lot-scores .poi-review-thumbnails button {flex:0 1 124px}
+  & .services-more .lot-scores .poi-review-thumbnails img {aspect-ratio:4/3}
+  & .services-more .lot-entries .tpl-slot-reviews__list > li:not(:first-child) {padding-block:18px}
+  & .services-more .lot-entries .tpl-slot-reviews__list > li:last-child {padding-bottom:0}
+  & .services-more .lot-entries .tpl-slot-reviews__who {font-weight:500}
+  & .services-more #poi-reviews .tpl-slot-reviews__app {
+    background:var(--tpl-surface);margin-top:32px;gap:16px;align-items:center;
+  }
+  & .services-more #poi-reviews .tpl-slot-reviews__app-lead {flex:1 1 320px}
+  & .services-more .lot-discovery {padding-block:var(--section-space)}
+  & .services-more .lot-discovery :is(#poi-nearby[data-layout="local"],.poi-nearby-list) {
+    display:grid;grid-template-columns:minmax(0,1fr);gap:12px;
+  }
+  & .services-more .lot-discovery .poi-nearby-item {
+    padding:18px 16px;transition:border-color .15s;
+    & strong, & small {overflow-wrap:anywhere;text-wrap:pretty}
+    & small {text-wrap:balance;letter-spacing:-.01em}
+    & .nearby-link {color:var(--tpl-blue);font:500 14px/20px var(--tpl-font-body)}
+    &:is(:hover,:focus-visible) :is(strong,.nearby-link) {color:var(--tpl-blue-strong);text-decoration:none}
+    &:focus-visible {outline:2px solid var(--tpl-blue);outline-offset:2px}
+  }
+  & .services-more .lot-discovery .poi-nearby-item:not(.nearby-fallback)::before {
+    width:32px;height:32px;border-radius:0;
+    background:transparent var(--nearby-icon,url("poi-assets/map/lot-reservable.svg")) center / contain no-repeat;
+  }
+  & .lot-discovery .compare-nearby > section:first-child {padding-bottom:var(--section-space)}
+  & .services-more .lot-discovery .compare-nearby > section:last-child {padding-top:var(--section-space);border-top:var(--page-rule)}
+  & .services-more .lot-discovery .compare-nearby > section:only-child {border-top:none;padding:0}
+  & .lot-discovery :is(#poi-nearby-heading,#poi-around-heading) {margin-bottom:var(--heading-gap)}
+  & .lot-discovery #poi-around-heading:has(+ .poi-muted) {margin-bottom:8px}
+  & .lot-discovery #poi-type-links {padding:0;gap:18px 16px}
+  & .lot-bottom .tpl-slot-appband {container:route-band / inline-size}
+  & .lot-bottom .tpl-slot-appband__row {flex-wrap:wrap;gap:16px}
+  & .lot-bottom .tpl-slot-appband__actions {align-items:center;gap:12px 16px;flex-wrap:wrap}
+  & .lot-bottom .poi-app-download {display:contents}
+  & .lot-bottom .tpl-slot-appband__store {height:46px;box-sizing:border-box}
+  & .lot-bottom .tpl-slot-appband__trust {white-space:nowrap;margin:0}
+}
+@media (min-width:1151px) {
+  [data-demo-gallery="regular"] #tp-main {
+    & .services-plan {grid-template-columns:minmax(0,1fr) 430px;column-gap:clamp(34px,4vw,60px)}
+    & .listing-intro .services-heading .poi-actions button {height:38px;padding-inline:13px;gap:8px}
+  }
+}
+@container route-band (390px <= width < 565px) {
+  [data-demo-gallery="regular"] #tp-main .lot-bottom .tpl-slot-appband__actions {
+    width:100%;column-gap:10px;
+    & .tp-site-button {padding-inline:12px}
+    & .tpl-slot-appband__store {padding-inline:5px}
+    & .tpl-slot-appband__store img {height:clamp(24px,5.3cqi,30px)}
+    & .tpl-slot-appband__trust {flex:1 1 min-content;white-space:normal}
+  }
+}
+@media (max-width:809px) {
+  [data-demo-gallery="regular"] #tp-main .services-more #poi-reviews .tpl-slot-reviews__app-lead {flex-basis:auto}
+}
+@media (min-width:961px) {
+  #tp-main .services-plan {
+    --booking-height:852px;
+    --booking-edge:18px;
+  }
+  [data-demo-gallery="regular"] #tp-main .services-plan {
+    --booking-height:944px;
+    & > .services-rail {grid-row:1/-1}
+    & .services-rail .compare-ads {width:100%;margin:36px 0 0;gap:32px}
+  }
+  /* Only an interactive page needs sticky columns and space to scroll past the ads. */
+  [data-demo-gallery="regular"] body:not([data-artboard]) #tp-main .services-plan {
+    --rail-inset:clamp(var(--booking-edge),100dvh - var(--booking-height) - var(--booking-edge),40px);
+    --rail-tail:max(0px,var(--rail-height,0px) + var(--rail-inset) + var(--booking-edge) - 100dvh);
+    grid-template-rows:auto auto minmax(min-content,calc(var(--more-height,0px) + var(--rail-tail)));
+    & > .services-rail {position:sticky;top:var(--rail-inset)}
+    & > .services-more {
+      position:sticky;top:min(0px,100dvh - var(--booking-edge) - var(--more-height,0px));
+    }
+  }
+}
+[data-demo-gallery="regular"] #tp-main .services-more .lot-discovery .poi-nearby-item:not(.nearby-fallback) {
+  grid-template-columns:32px minmax(0,1fr) auto;align-items:center;gap:12px;
+  & .nearby-link {grid-column:3;align-self:center}
+  @media (max-width:600px) {
+    grid-template-columns:32px minmax(0,1fr);align-items:start;gap:8px 12px;padding:16px;
+    & .nearby-link {grid-column:2;justify-self:start}
+  }
+}
+
+/* The footer stays inside the same reservation form. Only the fields scroll.
+   No viewport-sized rules apply to the checkout drawer. */
+#tp-main .services-plan :is(#poi-reservation,.rail-pricing) {
+  box-shadow:0 2px 5px rgb(23 51 86 / 5%),0 10px 30px rgb(22 58 96 / 10%);
+  border:1px solid #e1e8ef;border-radius:16px;
+}
+/* Web checkout and the app-only rate card share the same frosted surface and ribbon. */
+[data-demo-gallery="regular"] #tp-main .services-plan :is(#poi-reservation,.rail-pricing) {
+  background:linear-gradient(118deg,rgb(254 254 255 / 92%),rgb(250 252 253 / 84%) 62%,rgb(253 254 255 / 90%));
+  border:1px solid rgb(255 255 255 / 88%);
+  box-shadow:inset 0 1px white,0 10px 36px rgb(31 83 129 / 9%),0 2px 5px rgb(31 83 129 / 4%);
+  -webkit-backdrop-filter:blur(24px);
+  backdrop-filter:blur(24px);
+  & .tp-services-lot__ribbon {
+    background:linear-gradient(110deg,rgb(240 247 252 / 75%),rgb(228 241 251 / 82%) 45%,rgb(243 248 252 / 78%));
+    margin-bottom:8px;padding-bottom:10px;
+  }
+}
+[data-demo-gallery="regular"] #tp-main .services-plan #poi-reservation {
+  & #booking [data-status].open {line-height:20px}
+  & #poi-booking-host, & #booking, & #booking > :is(.booking-topbar,.booking-scroll,.reservation-summary),
+  & #booking .booking-scroll > :is(header,main) {background:transparent}
+  /* Cover scrolling order text only when the receipt header starts to stick. */
+  & #booking.receipt-booked .booking-scroll > header {
+    background:rgb(250 252 253 / clamp(0, var(--receipt-progress,0) * 2, 1));
+  }
+}
+/* The POI page already provides the lot details and actions. */
+#poi-reservation #booking.receipt-booked .receipt-location {display:none}
+#poi-reservation #booking .order-sheet .order-terms {
+  margin:16px 0 0;
+  padding-top:14px;
+  border-top:1px solid #e2e6e9;
+  font-size:12px;
+  line-height:1.6;
+  color:#5f6980;
+}
+#poi-reservation #booking.receipt-booked .receipt-access {border-bottom:1px solid var(--tpl-line,#e2e6e9)}
+@container second-atlas (max-width:404px) {
+  [data-demo-gallery="regular"] #tp-main .services-plan #booking .refresh-detail {display:none}
+  [data-demo-gallery="regular"] #tp-main .services-plan #booking .vehicle-types button {padding-inline:6px}
+}
+@media (prefers-reduced-transparency:reduce) {
+  [data-demo-gallery="regular"] #tp-main .services-plan :is(#poi-reservation,.rail-pricing) {background:#fafcfd;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@media (min-width:961px) {
+  #tp-main .services-plan #poi-reservation {
+    height:var(--booking-height);max-height:max(240px,100dvh - 2 * var(--booking-edge));
+  }
+  #tp-main .services-plan #booking > .booking-scroll {
+    flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
+    overscroll-behavior-y:auto;scrollbar-width:thin;scrollbar-color:#c8d6e2 transparent;
+  }
+  [data-demo-gallery="paid"] #tp-main .services-plan #booking {
+    & .booking-step-one {padding-block:20px}
+    & .booking-step-one > section {padding-bottom:16px;margin-bottom:16px}
+    & .booking-step-one :is(.field,label[for$="-picker"]) {margin:14px 0 6px}
+    & > .reservation-summary {
+      flex:none;background:white;
+      border-top:1px solid #e4ebf2;padding-block:16px;box-shadow:0 -4px 14px rgb(21 56 94 / 4%);
+    }
+    & .reservation-summary .next {min-height:44px}
+  }
+  #tp-main .services-plan .services-rail .compare-ads {
+    width:min(100%,292px);margin:32px auto 0;gap:24px;
+  }
+}
+
+/* The paid pages keep the full-width reviews and discovery layout. */
+#tp-main .services-content .services-plan .services-more #poi-reviews {padding:42px 0}
+#tp-main .services-more #poi-reviews-heading {font-size:25px;margin-bottom:28px}
+#tp-main .services-more .lot-feedback {grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(34px,5vw,78px)}
+#tp-main .services-more .lot-scores .tpl-slot-reviews__head {grid-template-columns:1.1fr 1fr;gap:20px}
+#tp-main .services-more .lot-scores .poi-review-photos {padding-top:26px}
+#tp-main .services-more #poi-reviews .tpl-slot-reviews__app {
+  padding:18px 24px;background:rgb(231 243 252 / 64%);border-radius:12px;
+}
+#tp-main .services-more .lot-discovery {border-top:var(--page-rule);padding-block:40px}
+#tp-main .services-more .lot-discovery #poi-nearby[data-layout="local"] {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,295px),1fr));gap:18px;
+}
+#tp-main .services-more .lot-discovery .poi-nearby-item {
+  display:grid;grid-template-columns:36px 1fr;align-items:start;
+  gap:12px 14px;height:100%;margin:0;box-shadow:var(--paper-shadow);
+  border:1px solid #e3eaf0;padding:20px;color:var(--tpl-ink);
+}
+#tp-main .services-more .lot-discovery .poi-nearby-item:hover {border-color:var(--tpl-blue)}
+#tp-main .services-more .lot-discovery .poi-nearby-item::before {width:36px;height:36px;background-size:22px}
+#tp-main .services-more .lot-discovery .nearby-link {grid-column:2;align-self:end}
+#tp-main .services-more .lot-discovery .nearby-fallback {grid-template-columns:1fr auto}
+#tp-main .services-more .lot-discovery .poi-nearby-item small {font-size:13px;line-height:1.75}
+#tp-main .services-more .lot-discovery .compare-nearby > section:last-child {padding-top:10px}
+#tp-main .services-more .lot-discovery #poi-type-links {grid-template-columns:repeat(auto-fit,minmax(min(100%,202px),1fr))}
+@media (max-width:1150px) {
+  #tp-main .services-plan {grid-template-columns:minmax(0,1fr) 354px;column-gap:34px}
+  #tp-main .listing-intro .services-heading .poi-actions button {width:36px;padding:0}
+  #tp-main .listing-intro .services-heading .poi-actions span {position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@media (max-width:960px) {
+  :root {--section-space:28px}
+  #tp-main .services-plan {grid-template-columns:minmax(0,1fr);grid-template-rows:auto}
+  #tp-main .services-plan > .services-rail {display:contents}
+  #tp-main .services-plan .services-rail .compare-ads {max-width:540px}
+  #tp-main .services-more .lot-feedback {grid-template-columns:minmax(0,1fr)}
+  #tp-main .services-details .second-directions .guide-map #poi-map {height:208px}
+  #tp-main .services-content .listing-gallery {--photo-height:clamp(204px,30vw,260px)}
+  [data-demo-gallery="regular"] #tp-main .services-plan .services-rail .compare-ads {width:100%;max-width:none}
+}
+@media (max-width:768px) {
+  :root {--compare-heading:600 20px/1.35 var(--tpl-font-head);--section-space:24px}
+  #tp-main .services-content {padding-top:14px}
+  #tp-main .services-plan {--field-columns:minmax(0,1fr);padding-top:22px}
+  #tp-main .listing-intro .services-heading h1 {font-size:25px}
+  #tp-main .listing-intro .services-heading .poi-actions button {width:34px;height:34px}
+  #tp-main .listing-intro .services-heading [data-lot-description] {font-size:14px;margin-top:12px}
+  #tp-main .listing-gallery .guide-filmstrip {--photo-gap:4px}
+  #tp-main .listing-gallery .guide-photo-grid:is([data-count="4"],[data-count="5"]) {
+    grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:1.25fr 1fr;
+  }
+  #tp-main .listing-gallery .guide-photo-grid button:nth-child(-n+2) {grid-row:auto}
+  #tp-main .listing-gallery [data-count="5"] button:nth-child(5) {display:none}
+  #tp-main .listing-gallery .guide-photo-tools .study-all-photos {padding:5px 10px;min-height:32px}
+  #tp-main .services-plan .services-details .second-contact .poi-address-list .tpl-slot-row {grid-template-columns:1fr}
+  #tp-main .services-plan > .services-more #poi-reviews {padding-block:30px}
+  #tp-main .services-more #poi-reviews .tpl-slot-reviews__app {padding:14px}
+  #tp-main .services-more .lot-discovery {padding-block:28px}
+  #tp-main .services-more .lot-discovery .poi-nearby-item::before {display:block}
+}
+@media (max-width:560px) {
+  #tp-main .services-content .listing-gallery {--photo-height:clamp(236px,68vw,324px)}
+  [data-demo-gallery="regular"] #tp-main .services-content .listing-gallery {--photo-height:clamp(166px,48vw,228px)}
+  [data-demo-gallery="regular"] #tp-main .services-plan .services-rail .compare-ads {grid-template-columns:1fr}
+  #tp-main .services-more .lot-scores .tpl-slot-reviews__head {grid-template-columns:1fr}
+  #tp-main .services-more .lot-discovery .nearby-fallback {grid-template-columns:1fr}
+  #tp-main .services-more .lot-discovery .nearby-fallback .nearby-link {grid-column:1}
+}

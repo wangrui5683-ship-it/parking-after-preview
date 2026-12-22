@@ -1,0 +1,134 @@
+/* A2 shares Atlas's grid and data. Resolve the site tokens at the root, before
+   parking-compare.css remaps them inside the listing. */
+:root {
+  --second-font: var(--tpl-font-body);
+  --compare-ink: var(--tpl-ink);
+  --compare-muted: var(--tpl-ink-secondary);
+  --compare-link: var(--tpl-link);
+  --compare-line: var(--tpl-line);
+  --compare-panel: var(--tpl-surface);
+  --compare-radius: var(--tpl-radius);
+  --compare-button: var(--tpl-radius-sm);
+  --compare-heading: 600 18px/1.35 var(--tpl-font-head);
+}
+body.poi-detail-preview #tp-main.poi-page,
+#second-booking-drawer {--tp-type-metric-family:inherit; color:var(--tpl-ink)}
+.tp-site-chrome .tp-site-header :is(.tp-site-menu__trigger,.tp-site-nav__link,.tp-site-account-button,.tp-site-header__cta_link) {
+  letter-spacing:normal;
+}
+#tp-main .atlas-hero .second-toolbar :is(li,a,li span) {font:400 var(--tp-type-caption-size)/1.5 var(--tpl-font-body)}
+#tp-main .second-toolbar a {color:var(--tpl-link)}
+#tp-main .second-toolbar a:hover {color:var(--tpl-blue-strong)}
+#tp-main .second-toolbar .tp-services-provider__crumbs-band {
+  display:flex; align-items:center; min-height:40px;
+}
+#tp-main .atlas-title {
+  display:flex; align-items:center; justify-content:space-between; width:100%; gap:16px;
+  container:atlas-title / inline-size;
+}
+#tp-main .atlas-title h1 {min-width:0}
+#tp-main .atlas-title .second-tools {flex:none}
+#tp-main .atlas-title .poi-actions {gap:8px}
+#tp-main .atlas-hero .second-tools .poi-actions button {
+  /* Keep the title width stable when Save becomes Saved. */
+  width:86px; height:40px; padding:0; border-radius:var(--tpl-radius-sm);
+  font:600 14px/1 var(--tpl-font-body); background:var(--tpl-surface); color:var(--tpl-ink);
+}
+#tp-main .atlas-hero .second-tools .poi-actions button:is(:hover,:focus-visible,[aria-pressed=true]) {
+  background:var(--tpl-line-soft); color:var(--tpl-blue-strong);
+}
+#tp-main .atlas-heading h1 {font:600 32px/1.12 var(--tpl-font-head); letter-spacing:-.4px; padding-block:.125em}
+#tp-main .atlas-heading .lot-identity {font-size:var(--tp-type-caption-size)}
+#tp-main .atlas-heading #poi-lot-facts .tp-services-provider__status-where,
+#tp-main .lot-identity .poi-rating-count {color:var(--tpl-ink-secondary)}
+#tp-main .atlas-heading .tp-data-rating {font:400 14px/24px var(--tpl-font-body)}
+#tp-main .atlas-heading .tp-data-rating__value {font-weight:500}
+#tp-main .atlas-heading .second-booking-entry {background:var(--tpl-surface); border-radius:var(--tpl-radius)}
+#tp-main .atlas-heading [data-from-rate] {font-weight:500}
+#tp-main .atlas-heading [data-from-rate] strong {
+  font:600 22px/28px var(--tp-type-metric-family); letter-spacing:normal;
+}
+#tp-main .atlas-availability {font-size:var(--tp-type-caption-size)}
+@media(min-width:1200px) {
+  /* Match the height of A's price row so both photo grids start together. */
+  #tp-main .atlas-heading .second-booking-entry {min-height:117px}
+}
+
+/* Use the reservation footer treatment on both entry points. */
+#tp-main .atlas-heading .second-reserve,
+#tp-main .atlas-quick .lot-quick-book span {
+  padding:10px 20px; height:auto; min-height:40px; border-radius:6px;
+  background:var(--tpl-blue); box-shadow:none; color:var(--tpl-white);
+  font:600 14px/1.55 var(--tpl-font-body); text-transform:uppercase;
+}
+#tp-main .atlas-heading .second-reserve svg {display:none}
+#tp-main .atlas-quick .lot-quick-book {height:auto}
+#tp-main .atlas-quick .lot-quick-book:is(:hover,:focus-visible) span {background:var(--tpl-blue-strong)}
+#tp-main .atlas-quick .lot-quick-book:disabled span,
+#tp-main .atlas-heading .second-booking-entry button.second-reserve:disabled {
+  background:var(--tpl-surface); color:var(--tpl-ink-disabled); opacity:1;
+}
+#second-booking-drawer .second-drawer-bar h2 {font:var(--compare-heading); letter-spacing:-.2px}
+#second-booking-drawer .second-drawer-bar button {color:var(--tpl-ink); background:var(--tpl-surface); border-radius:var(--tpl-radius-sm)}
+#second-booking-drawer .second-drawer-bar button:hover {background:var(--tpl-blue-wash)}
+#second-booking-drawer #booking .reservation-summary {background:var(--tpl-white)}
+#second-booking-drawer #booking .next {border-radius:6px; min-height:40px}
+
+/* Compact secondary actions use the same size and states as the POI page. */
+#tp-main .atlas-hero .guide-photo-tools .study-all-photos,
+#tp-main :is(.poi-address-actions,#poi-qa) .gallery-outline,
+#tp-main .poi-address-actions .poi-route,
+#tp-main :is(#poi-review-list,.tpl-slot-reviews__app,#poi-questions) .tp-site-button_variant-secondary {
+  padding:0 16px; height:38px; min-height:38px; border:1px solid var(--tpl-line);
+  border-radius:var(--tpl-radius-sm); background:var(--tpl-white); color:var(--tpl-ink);
+  font:600 14px/22px var(--tpl-font-body); text-transform:uppercase; box-shadow:none;
+}
+#tp-main .atlas-hero .guide-photo-tools .study-all-photos:is(:hover,:focus-visible),
+#tp-main :is(.poi-address-actions,#poi-qa) .gallery-outline:is(:hover,:focus-visible),
+#tp-main .poi-address-actions .poi-route:is(:hover,:focus-visible),
+#tp-main :is(#poi-review-list,.tpl-slot-reviews__app,#poi-questions) .tp-site-button_variant-secondary:is(:hover,:focus-visible) {
+  border-color:var(--tpl-blue); background:var(--tpl-blue-wash); color:var(--tpl-blue-strong);
+}
+#tp-main .atlas-index a {font:500 14px/20px var(--tpl-font-body); border-radius:var(--tpl-radius-sm)}
+#tp-main .atlas-index a[aria-current] {background:var(--tpl-blue-wash); color:var(--tpl-blue-strong); font-weight:600}
+#tp-main :is(.tp-services-provider__h2,#poi-qa-heading) {letter-spacing:-.2px}
+#tp-main .lot-overview [data-lot-description] {font:400 14px/1.65 var(--tpl-font-body); color:var(--tpl-ink)}
+#tp-main .atlas-reading #poi-amenities > .facility-group h3,
+#tp-main .lot-discovery .poi-nearby-item strong {font:600 14px/1.5 var(--tpl-font-body); letter-spacing:normal}
+#tp-main #poi-amenities > .facility-group li,
+#tp-main .compare-nearby #poi-type-links a {font:400 14px/1.5 var(--tpl-font-body)}
+#tp-main #poi-amenities > .facility-group .poi-amenity-icon {color:var(--tpl-ink)}
+#tp-main .facility-muted .poi-amenity-icon {color:var(--tpl-ink-soft)}
+#tp-main .second-contact .poi-address-list dt {font:500 14px/1.35 var(--tpl-font-body); color:var(--tpl-ink-soft)}
+#tp-main .second-contact .poi-address-list dd {font:400 14px/1.5 var(--tpl-font-body)}
+#tp-main .poi-address-list .tpl-slot-copy {font-weight:600}
+#tp-main .atlas-reading .lot-scores,
+#tp-main #poi-qa .tpl-qa__q {background:var(--tpl-surface); border-radius:var(--tpl-radius)}
+#tp-main #poi-qa .tpl-qa__q:has(summary:hover) {background:var(--tpl-blue-wash)}
+#tp-main .lot-scores #poi-review-summary .tpl-slot-reviews__score {font:700 60px/1 var(--tpl-font-body); letter-spacing:-2px}
+#tp-main #poi-review-summary .tpl-slot-reviews__outof,
+#tp-main .tpl-slot-reviews__who {font:600 14px/20px var(--tpl-font-body)}
+#tp-main .tpl-slot-reviews__text {font:400 14px/1.7 var(--tpl-font-body); color:var(--tpl-ink-secondary)}
+#tp-main .tpl-qa__question {font:500 14px/1.5 var(--tpl-font-body)}
+#tp-main .tpl-slot-appband__copy h2 {letter-spacing:normal}
+#tp-main .tpl-slot-appband__copy p {font:400 14px/1.5 var(--tpl-font-body)}
+#tp-main .tpl-detail-main .tpl-slot-appband .tp-site-button {border-radius:6px}
+
+@media(max-width:1199px) {
+  #tp-main .atlas-heading h1 {font-size:28px}
+}
+@media(max-width:768px) {
+  #tp-main .atlas-heading h1 {font-size:24px}
+  #tp-main .second-toolbar .tp-services-provider__crumbs-band {min-height:24px}
+  #tp-main .atlas-hero .second-tools .poi-actions button {width:40px}
+  #tp-main .lot-scores #poi-review-summary .tpl-slot-reviews__score {font-size:48px; letter-spacing:-1.5px}
+}
+@container atlas-title (max-width:615px) {
+  #tp-main .atlas-hero .second-tools .poi-actions button {width:40px}
+  #tp-main .atlas-title .poi-actions button span {
+    position:absolute; clip-path:inset(50%); width:1px; height:1px; overflow:hidden;
+  }
+}
+@container second-atlas (max-width:400px) {
+  #tp-main .atlas-heading .second-reserve {padding-inline:10px}
+}

@@ -1,0 +1,76 @@
+/* Full phone pages only. The dock is anchored to each preview's viewport. */
+html[data-phone-layout] {
+  scroll-padding-bottom:var(--dock-height,69px);
+  & body {padding-bottom:var(--dock-height,69px)}
+  & .tp-site-footer {padding-block:36px}
+  & .tp-site-footer .tp-site-footer__grid {
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 16px;
+  }
+  & .tp-site-footer .tp-site-footer__column {min-width:0;overflow-wrap:anywhere}
+  & .tp-site-footer .tp-site-footer__column a {white-space:normal}
+  & #tp-main {
+    --second-pad:16px;
+    --section-space:28px;
+    --heading-gap:16px;
+    --poi-name:600 24px/31px var(--tpl-font-head);
+    --compare-heading:600 19px/26px var(--tpl-font-head);
+    & .services-content {--intro-space:18px;--gallery-space:20px;padding-top:var(--intro-space)}
+    & .services-content .services-plan {
+      display:flex;flex-direction:column;align-items:stretch;gap:var(--section-space);
+      & > * {min-width:0;width:100%}
+      & > .services-rail {display:none}
+    }
+    & .services-content .listing-gallery {--photo-radius:12px}
+    & .services-heading h1 {overflow-wrap:anywhere}
+    & .discover-example .discover-types {grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    & .discover-types a {align-items:flex-start}
+    & .discover-types img {flex:none}
+    & .dealer-sponsor-title {align-items:start}
+    & .dealer-sponsor-title > span {padding-top:4px}
+    & .dealer-copy {margin-left:0}
+    & .services-plan .review-example .review-summary {grid-template-columns:1fr}
+    & .services-plan .review-example .tpl-slot-reviews__app .tp-site-button {width:100%}
+  }
+  &[data-phone-detail="parking"] #tp-main .services-content .services-plan {
+    & > .services-rail {display:contents}
+    & .second-entry-slot {display:none}
+    & .services-more {order:2}
+    & .compare-ads {order:3}
+  }
+  & body:has(.second-booking-layer:not([hidden])) .phone-dock {display:none}
+}
+.phone-dock:not([hidden]) {
+  position:fixed;inset:auto 0 0;z-index:40;background:white;
+  padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  border-top:1px solid var(--tpl-line);
+  & > :first-child {display:flex;gap:10px}
+  & .tp-site-button {
+    min-width:0;padding:0 6px;height:48px;min-height:48px;flex:1 1 0;
+    font:600 14px/20px var(--tpl-font-body);text-transform:uppercase;letter-spacing:0;
+    border-radius:4px;justify-content:center;
+  }
+  & [hidden] {display:none}
+  & [role=status]:not([hidden]) {text-align:center;margin-top:8px;font:400 12px/18px var(--tpl-font-body)}
+  & svg {width:20px;height:20px;fill:currentColor}
+}
+html:is([data-phone-detail="stop"],[data-phone-detail="hotel"]) .phone-dock {
+  & > :first-child {gap:8px}
+  & .phone-call, & .phone-more {flex:0 0 48px}
+  & .phone-more {position:relative}
+  & .phone-more > button svg {stroke:none}
+  & .phone-more > button {width:100%}
+  & #phone-options {
+    position:absolute;left:0;bottom:calc(100% + 10px);padding:6px;
+    background:white;box-shadow:0 4px 20px #00193220;border-radius:12px;border:1px solid var(--tpl-line);
+    & button {display:flex;align-items:center;gap:12px;min-height:44px;width:154px;padding:0 14px;border:0;background:white;color:var(--tpl-ink);font:500 14px/20px var(--tpl-font-body)}
+    & button:hover {background:var(--tpl-surface)}
+  }
+  @media (max-width:374px) {
+    padding-inline:12px;
+    & > :first-child {gap:6px}
+    & .tp-site-button {padding-inline:2px}
+  }
+  @media (max-width:344px) {
+    & .phone-call, & .phone-more {flex-basis:40px}
+  }
+}

@@ -1876,7 +1876,7 @@
     <div><p>已满</p><span lang="en" class="tp-services-lot__avail-label" data-stock-state="full">None left today</span></div>
   </div>
 </div></dialog><dialog id="notesDialog"><button id="closeNotes">关闭</button><div class="review-dialog-content"><h2>按 PRD 调整的内容</h2><ul><li>导航恢复原有 full-width 容器；搜索栏和三栏布局沿用线上结构与样式。</li><li>名字与图标恢复原始居中对齐、32px 图标、9px 间距、16px 标题。</li><li>统一卡片骨架，收藏移到右上，名称最多两行。</li><li>可订顶条显示 RESERVABLE • PAID LOT 与 Live from the lot。</li><li>余位改为 spaces left today，无分母和进度条。</li><li>价格标注 Daily / Monthly；可订主按钮为 RESERVE NOW。</li><li>免费及现场付费的操作使用描边按钮，暂隐藏错误设施数据。</li><li>Reservable 独立置顶，增加说明，移除 Gated。</li><li>地图移除价格标签，灰色表示无余位。</li></ul><p>这是线上快照的 HTML 设计评审版。场地名称、距离、评分、价格来自同一次线上采集；未接入实时搜索、地图和预订接口。未知车型价格不补造。</p></div></dialog><div hidden="" id="reviewToast" role="status"></div><script src="review.js?v=app-drawer-layout&amp;release=parking-five-1210"></script><script src="booking-controls.js?v=payment-add-first&amp;release=parking-five-1210"></script><script src="assets/reserve-map/leaflet.js?release=parking-five-1210"></script><script src="booking-receipts.js?release=parking-five-1210"></script><script src="map-controls.js?release=parking-five-1210"></script><script src="parking-auth.js?v=poi-account-23&amp;release=parking-five-1210"></script><script src="booking.js?v=poi-receipt-26&amp;release=parking-five-1210"></script><template id="parking-board-template">
-<link rel="stylesheet" href="board.css?v=poi-horizontal&amp;release=parking-five-1210"><link rel="stylesheet" href="review-views.css?v=single-preview-toolbar&amp;release=parking-five-1210">
+<link rel="stylesheet" href="board.css?v=poi-divider-568"><link rel="stylesheet" href="review-views.css?v=single-preview-toolbar&amp;release=parking-five-1210">
 <header class="bar">
   <nav class="review-views" aria-label="预览视图"><button type="button" id="exit">页面预览</button><button type="button" id="board-tab" aria-current="page">画板视图</button></nav>
   <h1>Parking 画板</h1>
@@ -1888,6 +1888,7 @@
       <a data-flow="poi-cards" href="?view=board&amp;flow=poi-cards">POI卡片调整（已完成）</a>
       <a data-flow="orders" href="?view=board&amp;flow=orders">Orders 详情页（已完成）</a>
       <a data-flow="poi-detail" href="?view=board&amp;flow=poi-detail" data-preview-src="parking-poi-detail.html?artboard=1&amp;v=parking-amenity-states">Parking POI 详情页（已完成）</a>
+      <a data-flow="poi-details-demo" href="?view=board&amp;flow=poi-details-demo">POI details Demo</a>
     </nav>
   </details>
   <div class="zoom" role="group" aria-label="画板缩放">
@@ -1904,4 +1905,4 @@
   <button type="button" id="inspect-parent">查看父元素</button>
 </aside>
 <iframe id="live-preview" title="页面预览" hidden></iframe>
-</template><script src="board-scenes.js?v=route-arrow-16&amp;release=parking-five-1210"></script></body></html>
+</template><script src="board-scenes.js?v=poi-divider-568"></script></body></html>

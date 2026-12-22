@@ -1,0 +1,291 @@
+/* Share the gallery's text and control tokens in both the sheet and the player. */
+#tp-main [data-fact-override] > :not(.poi-facts) { display:none!important }
+#tp-main .lot-overview[hidden] {display:none!important}
+/* Separate visible rows with the same gap in Access and the bookable lot's address list. */
+#tp-main .services-plan .poi-facts .fact-rows,
+[data-parking-chain] #tp-main .services-plan .services-details .second-contact .poi-address-list {
+  row-gap:18px;
+  & > .tpl-slot-row {padding-block:0}
+}
+#tp-main .services-details :is(.second-directions .guide-map #poi-map, .address-visual .address-canvas) {
+  position:relative;
+  /* Scale a 1px outline to keep the half-pixel edge in the board and player. */
+  &::after {
+    content:"";position:absolute;inset:0 auto auto 0;z-index:1001;pointer-events:none;
+    box-sizing:border-box;width:200%;height:200%;border:1px solid var(--tpl-line);
+    border-radius:24px;transform:scale(.5);transform-origin:top left;
+  }
+}
+[data-parking-chain] #tp-main .services-details .second-directions .guide-map #poi-map {
+  height:clamp(184px,24vw,240px);
+}
+html[data-specimen] body[data-board-player] #tp-main .fact-example {max-width:800px}
+html[data-specimen] #tp-main .services-details .poi-fact-comparison {
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,max(600px,28%)),1fr));
+  align-items:start;
+  & .fact-example {margin:0 auto;width:100%;min-width:0}
+}
+#tp-main .services-plan .poi-facts {
+  container:poi-fact / inline-size;
+  color:var(--tpl-ink);min-width:0;
+  & .tp-services-provider__h2 {font:var(--compare-heading);margin:0 0 var(--heading-gap)}
+  & .second-contact {display:block;padding:0;margin:0}
+  & .fact-rows {
+    display:grid;margin:0;padding:0;border:none;
+    & .tpl-slot-row {display:grid;grid-template-columns:var(--field-columns);align-items:start;gap:6px 18px;margin:0;padding:0;border:0}
+    & dt {display:flex;align-items:center;gap:7px;margin:0;font:var(--field-label);color:var(--tpl-ink-secondary)}
+    & dt svg {width:16px;height:16px;color:var(--tpl-ink-disabled);flex:none}
+    & dd {margin:0;font:var(--field-value);color:var(--tpl-ink);min-width:0;overflow-wrap:anywhere}
+    & .tpl-slot-stack {display:grid;justify-items:start;gap:4px}
+  }
+  & .tp-site-link {display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:500;white-space:normal}
+  & .tpl-slot-note {font:var(--field-label);color:var(--tpl-ink-secondary)}
+  & .poi-address-actions {display:flex;margin-top:var(--heading-gap);padding:0;border:0}
+  & .poi-address-actions .poi-route {gap:8px;white-space:normal;min-height:44px;font-size:14px}
+  & .poi-route svg {flex:none}
+  & .second-contact.fact-compact {
+    display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap;
+    & .tpl-slot-stack {display:grid;justify-items:start;gap:4px}
+    & .poi-address-actions {margin:0;container-type:normal;width:max-content;max-width:100%}
+  }
+  & .fact-gate {margin:0;font:var(--field-value)}
+  @container poi-fact (max-width:560px) {
+    & .fact-rows .tpl-slot-row {grid-template-columns:1fr}
+  }
+}
+#tp-main .services-plan {
+  & .fact-spaces {display:flex;align-items:baseline;gap:6px 16px;flex-wrap:wrap}
+  & :is(.fact-spaces,.fact-showers) a.tp-site-link {
+    display:inline-flex;align-items:center;gap:6px;white-space:normal;
+  }
+  & .poi-address-list .tpl-slot-row:has(.fact-spaces,.fact-showers) {align-items:start}
+  & .poi-live-arrow {flex:none}
+}
+
+/* Match the Access label and value columns. Flat lists keep the full width. */
+#tp-main .services-plan .services-details :is(#poi-amenities,.fact-work):has(> .facility-disclosure,> .facility-group) {
+  display:grid;grid-template-columns:minmax(0,1fr);gap:26px;container:work-list / inline-size;
+  & > .facility-group {
+    display:block;min-width:0;
+    &:has(> h3) {
+      display:grid;grid-template-columns:var(--field-columns);align-items:start;gap:10px 18px;
+    }
+    & h3 {
+      margin:2px 0 0;text-wrap:balance;
+      font:500 13px/20px var(--tpl-font-body);color:var(--tpl-ink-secondary);
+      letter-spacing:0;text-transform:uppercase;
+    }
+    & ul:not(:empty) {
+      display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 22px;
+      min-width:0;padding:0;margin:0;
+    }
+    & ul:where(:first-child):not(:empty) {grid-template-columns:repeat(3,minmax(0,1fr));row-gap:18px}
+    & li {
+      display:flex;align-items:center;gap:10px;min-width:0;min-height:24px;padding:0;
+      font:500 14px/22px var(--tpl-font-body);color:var(--tpl-ink);letter-spacing:0;white-space:normal;
+    }
+    & li :is(.poi-amenity-icon,img) {
+      flex:none;width:24px;height:24px;color:color-mix(in srgb,var(--tpl-ink) 70%,var(--tpl-ink-secondary));
+    }
+    /* Match 24-unit line icons with 36-unit outlined paths without closing small gaps. */
+    & li .poi-amenity-icon[stroke] {stroke-width:1.35}
+    & li .poi-amenity-icon path[fill="currentColor"] {
+      stroke:currentColor;stroke-linejoin:round;stroke-width:var(--outline-boost,.47);
+    }
+    & li:is([data-amenity="atm"],[data-amenity="tireCare"],[data-amenity="faxScan"],[data-amenity="transfloExpress"]) {
+      --outline-boost:.15;
+    }
+  }
+  @container work-list (max-width:610px) {
+    & > .facility-group ul:not(:empty) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @container work-list (max-width:560px) {
+    & > .facility-group:has(> h3) {grid-template-columns:minmax(0,1fr)}
+  }
+  @container work-list (max-width:370px) {
+    & > .facility-group ul:not(:empty) {grid-template-columns:minmax(0,1fr);row-gap:14px}
+  }
+  & > .facility-disclosure {
+    grid-column:1/-1;margin:0;padding:0;
+    & summary {width:fit-content;max-width:100%;cursor:pointer;color:var(--tpl-blue);font:500 14px/22px var(--tpl-font-body)}
+    & summary:hover {color:var(--tpl-blue-strong)}
+    & summary::after {flex:none}
+    & .facility-muted, & p {margin:16px 0 0;padding:0;background:none}
+    & .facility-muted {margin-top:8px}
+    & h3 {font:500 14px/21px var(--tpl-font-body);margin:0 0 10px}
+    /* Wrap whole names and let the browser avoid a lone final item. */
+    & ul:not(:empty) {
+      --separator-gap:22px;
+      display:block;line-height:0;text-wrap:pretty;
+      margin:0;padding:0;overflow:clip;
+    }
+    & li {
+      position:relative;display:inline-block;vertical-align:top;width:max-content;max-width:100%;
+      margin:8px 0 0;padding:0;overflow-wrap:anywhere;
+    }
+    & li:not(:last-child) {margin-inline-end:var(--separator-gap)}
+    /* The list clips the dot before the first name on each line. */
+    & li + li::before {
+      content:"";position:absolute;inset-inline-start:calc((var(--separator-gap) + 3px) / -2);
+      top:calc((1lh - 3px) / 2);width:3px;height:3px;border-radius:50%;
+      background:var(--tpl-ink-disabled);
+    }
+    & li, & p {color:var(--tpl-ink-secondary);font:400 14px/21px var(--tpl-font-body)}
+    & li :is(svg,img) {display:none}
+  }
+}
+
+#tp-main .poi-omitted {margin:0;padding:18px 20px;border:1px dashed var(--tpl-line);border-radius:10px;font:400 14px/22px var(--tpl-font-body);color:var(--tpl-ink-secondary)}
+/* Keep history in the same value column as the parking count and live link. */
+#tp-main .services-plan .poi-facts .fact-rows .tpl-slot-stack:has(.poi-history) {
+  grid-template-columns:minmax(0,1fr);
+}
+#tp-main .services-plan .poi-facts .poi-history {
+  container:history / inline-size;
+  justify-self:stretch;min-width:0;box-sizing:border-box;
+  margin:10px 0 0;padding:18px 20px;border-radius:12px;background:var(--tpl-surface,#f3f6f9);
+  font:400 14px/21px var(--tpl-font-body);color:var(--tpl-ink-secondary);
+  & h3 {margin:0;color:var(--tpl-ink);font:600 16px/24px var(--tpl-font-head)}
+  & p {margin:5px 0 0;font:inherit;color:inherit}
+  &:has(.history-actions) {
+    --lock-size:18px;--lock-gap:10px;
+    display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 18px;align-items:start;
+    & h3 {display:flex;align-items:center;gap:var(--lock-gap)}
+    & h3 svg {order:-1;flex:none;width:var(--lock-size);color:var(--tpl-blue-strong)}
+  }
+  & .history-prompt {margin:0;margin-inline-start:calc(var(--lock-size) + var(--lock-gap));text-wrap:wrap}
+  & .history-prompt span {display:inline-block}
+  & .history-actions {grid-column:2;grid-row:1/span 2;justify-self:end}
+  @container history (width < 384px) {
+    & > :is(h3,.history-prompt,.history-actions) {grid-column:1/-1}
+    & .history-actions {grid-row:auto;margin-top:8px}
+  }
+  & .history-retry {display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-top:14px}
+  & .history-retry > span {color:var(--tpl-ink);flex:1 1 220px}
+  & button {height:36px;min-height:36px;padding:0 14px}
+  &:has(> .history-disclosure) {padding:0}
+  & .history-disclosure[open] {padding-bottom:5px}
+  & .history-disclosure summary {
+    display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+    gap:4px 12px;list-style:none;padding:16px 20px;border-radius:12px;cursor:pointer;
+  }
+  & .history-disclosure summary::-webkit-details-marker {display:none}
+  & .history-disclosure summary:focus-visible {outline:2px solid var(--tpl-blue-strong);outline-offset:-2px}
+  & .history-disclosure summary p {grid-column:1/-1;margin:0;text-wrap:pretty}
+  & .history-disclosure summary svg {color:var(--tpl-ink-secondary)}
+  & .history-disclosure summary:hover svg {color:var(--tpl-blue-strong)}
+  & .history-disclosure[open] summary svg {transform:rotate(180deg)}
+  & .history-panel {
+    margin:0 5px;padding:16px 14px 14px;background:#fff;
+    border:1px solid var(--tpl-line);border-radius:9px;
+  }
+  & .many {--band:#4E9F31;--fill:#b9e8a9}
+  & .some {--band:#EF9900;--fill:#ffda94}
+  & .few {--band:#D5382E;--fill:#ffb6b0}
+  & .missing {--band:#b6c1cd;--fill:#cfd7e0}
+  &[data-state=daily] .history-week {
+    padding:0;gap:8px;
+    & .history-level {
+      display:block;
+      background:var(--fill);
+      padding:6px 0;border-radius:6px;text-align:center;color:var(--tpl-ink);
+      font:500 12px/18px var(--tpl-font-body);
+    }
+    & .history-date {margin:0 0 6px;color:#263d51}
+    @container history (width < 570px) {
+      grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 6px;
+    }
+    @container history (width < 320px) {
+      grid-template-columns:repeat(3,minmax(0,1fr));
+    }
+  }
+  & .history-week {
+    --axis-width:50px;--hour:9px;
+    position:relative;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));
+    padding-left:var(--axis-width);padding-bottom:8px;font-variant-numeric:tabular-nums;
+    & .history-date {
+      display:block;text-align:center;margin:0 0 14px;
+      color:var(--tpl-ink-secondary);font:400 12px/18px var(--tpl-font-body);
+    }
+    & .history-date strong {display:block;color:var(--tpl-ink);font:600 14px/20px var(--tpl-font-head)}
+    & .history-axis {
+      position:absolute;inset:auto 0 8px;height:calc(24 * var(--hour));pointer-events:none;
+    }
+    & .history-axis span {
+      position:absolute;inset-inline:0;display:flex;align-items:center;white-space:nowrap;
+      transform:translateY(-50%);color:var(--tpl-ink-secondary);
+    }
+    & .history-axis span::after {
+      content:"";position:absolute;inset-inline:var(--axis-width) 0;height:1px;transform:scaleY(.5);background:#e6ebf0;
+    }
+    & .history-bars {
+      position:relative;display:flex;flex-direction:column;height:calc(24 * var(--hour));width:56%;margin-inline:auto;
+    }
+    & .history-hour {
+      position:relative;flex:0 0 0;min-height:0;
+      &::before {content:"";position:absolute;inset:1px 0;background:var(--fill);border-radius:4px}
+    }
+    & .history-hour:is(:hover,.is-previewed),
+    &:not(:has(.history-hour:is(:hover,.is-previewed))) .history-hour:focus-visible {
+      z-index:2;
+      &::before {outline:2px solid var(--band);outline-offset:-1px}
+      &::after {
+        content:attr(aria-label);position:absolute;left:var(--tip-anchor,50%);bottom:calc(100% + 6px);
+        width:max-content;
+        transform:translateX(calc(-1 * var(--tip-anchor,50%)));white-space:nowrap;pointer-events:none;
+        font:500 12px/26px var(--tpl-font-body);padding:0 9px;border-radius:5px;
+        background:var(--tpl-ink);color:white;
+      }
+      &.from-midnight::after {top:calc(100% + 6px);bottom:auto}
+    }
+  }
+  & .history-key {
+    display:flex;justify-content:center;gap:6px 20px;flex-wrap:wrap;align-items:center;margin-top:var(--poi-item-gap,12px);
+    font:400 12px/18px var(--tpl-font-body);
+  }
+  & .history-status {display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+  & .history-status::before {content:"";width:10px;height:10px;border-radius:50%;background:var(--band)}
+  & .history-key .history-status::before {
+    width:12px;height:12px;border-radius:3px;background:var(--fill);
+    border:1px solid var(--fill);
+  }
+  & .history-note {margin:12px 0 0;padding-top:12px;border-top:1px solid var(--tpl-line);font:400 12px/18px var(--tpl-font-body)}
+  @container history (width < 410px) {
+    & .history-disclosure summary {padding:14px}
+    & .history-panel {padding:12px 8px}
+    & .history-key {column-gap:12px}
+    & .history-week {--axis-width:38px}
+    & .history-week .history-date {font-size:11px}
+    & .history-week .history-date strong {font-size:12px}
+    & .history-axis span {font-size:11px}
+
+  }
+}
+
+#tp-main .services-plan .cap-source {font:400 14px/22px var(--tpl-font-body);color:var(--tpl-ink-secondary);margin:-6px 0 0;grid-column:1/-1}
+#tp-main .services-plan .fact-work .facility-muted img {width:20px;height:20px;filter:grayscale(1);opacity:.7}
+
+/* The Truck Stop page and the fuel examples use the same price card. */
+#tp-main .services-plan .demo-diesel {
+  & .demo-fuel-meta {
+    display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 24px;overflow:clip;
+    margin:var(--heading-gap) 0 0;font:var(--field-label);color:var(--tpl-ink-secondary);
+  }
+  & .demo-def {font:var(--field-value);color:var(--tpl-ink)}
+  & .demo-def + .demo-credit-difference {
+    position:relative;
+    &::before {content:"·";position:absolute;left:-12px;transform:translateX(-50%)}
+  }
+  & .demo-price {
+    margin-top:var(--heading-gap);padding:14px 24px;border-radius:12px;background:var(--tpl-surface);
+    color:var(--tpl-ink-secondary);
+  }
+  & .demo-fuel-meta + .demo-price {margin-top:16px}
+  & .demo-price > div {display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:24px}
+  & .demo-price span {display:block;font:500 14px/20px var(--tpl-font-body)}
+  & .demo-price strong {display:block;margin-top:2px;color:var(--tpl-ink);font:700 32px/1.125 Outfit,sans-serif;letter-spacing:0}
+  & .demo-price small {display:block;font:var(--field-label)}
+}
+#tp-main .demo-diesel[hidden],#tp-main .services-plan .services-rail .second-entry-slot[hidden] {display:none}
+
+.fact-parking-summary {margin:0 0 12px;color:var(--tpl-ink-secondary);font:400 14px/20px var(--tpl-font-body)}
