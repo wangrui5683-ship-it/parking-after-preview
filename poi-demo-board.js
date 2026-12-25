@@ -1,5 +1,5 @@
 import {installPreviewMenu} from './poi-preview-menu.js?v=facts-1';
-import {appendParkingStates} from './parking-demo-states.js?v=poi-examples-567';
+import {appendParkingStates} from './parking-demo-states.js?v=poi-ad-582';
 import {poiWebPages, poiModuleIndex, providerTypeList, showPoiExcerpts, applyPoiSummaryCopy} from './poi-web-catalog.js?v=detail-style-page';
 
 export function initBoard(root, closeBoard) {
@@ -272,8 +272,25 @@ export function initBoard(root, closeBoard) {
       } else viewport.scrollTop = 0;
     } else current.scrollIntoView({block:'start',inline:'start'});
   };
+  // The board overlays its frames. Route gestures only to overflowing compact ad strips.
+  function adTrackAt(event) {
+    const frame = event.target.closest(':is(.parking-example[data-parking-module=sponsors],[data-poi-sample]) .surface')?.querySelector('iframe');
+    return frame && hitInFrame(frame,event)?.closest('.dealer-track:has(+ .ad-pages:not([hidden]))');
+  }
+  let adScrollEnd;
   viewport.addEventListener('wheel',e=>{
     if(playing)return;
+    if (!e.ctrlKey && !e.metaKey && (e.shiftKey || Math.abs(e.deltaX)>Math.abs(e.deltaY))) {
+      const track = adTrackAt(e);
+      if (track) {
+        e.preventDefault();
+        track.dataset.dragging='';
+        track.scrollLeft += (e.deltaX || e.deltaY) * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? track.clientWidth : 1) / scale;
+        clearTimeout(adScrollEnd);
+        adScrollEnd = setTimeout(()=>delete track.dataset.dragging,120);
+        return;
+      }
+    }
     if((detailsDemo || secondExploration) && e.shiftKey && !e.ctrlKey && !e.metaKey && !e.deltaX && e.deltaY){
       e.preventDefault();
       viewport.scrollLeft += e.deltaY * (e.deltaMode === 1 ? 16 : e.deltaMode === 2 ? viewport.clientWidth : 1);
@@ -412,7 +429,7 @@ export function initBoard(root, closeBoard) {
         else delete frame.dataset.parkingTheme;
         if (card.dataset.bannerSize) frame.dataset.bannerSize = card.dataset.bannerSize;
         else delete frame.dataset.bannerSize;
-        if (card.dataset.parkingLayout) url.searchParams.set('v', detailsDemo ? 'poi-divider-568' : isMerchantTheme(card.dataset.parkingTheme) ? 'poi-coverage-1' : secondExploration ? 'lot-guide-9' : 'parking-pair-2');
+        if (card.dataset.parkingLayout) url.searchParams.set('v', detailsDemo ? 'poi-inset-584' : isMerchantTheme(card.dataset.parkingTheme) ? 'poi-coverage-1' : secondExploration ? 'lot-guide-9' : 'parking-pair-2');
       }
       if (detailSummary) url.searchParams.set('artboard', '1');
       const lot = card.dataset.lot ?? flowURL.searchParams.get('lot');
@@ -854,7 +871,7 @@ export function initBoard(root, closeBoard) {
     // Forward the sample controls on click, still leaving drags to the canvas.
     if (detailsDemo && card) {
       const frame = card.querySelector('.surface iframe');
-      const control = frame && hitInFrame(frame,event)?.closest('.facility-disclosure > summary, .poi-history summary, .poi-history button, .dealer-media button, .review-pager button');
+      const control = frame && hitInFrame(frame,event)?.closest('.facility-disclosure > summary, .poi-history summary, .poi-history button, .dealer-media button, .ad-pages button, .review-pager button');
       control?.click();
     }
     if (card) select(card);
@@ -865,6 +882,7 @@ export function initBoard(root, closeBoard) {
   const boardDialog = root.host.closest('dialog');
   function resetHand() {
     delete viewport.dataset.hand;
+    if (drag?.track) delete drag.track.dataset.dragging;
     if (drag && viewport.hasPointerCapture(drag.id)) viewport.releasePointerCapture(drag.id);
     drag=null;
     delete viewport.dataset.dragging;
@@ -889,18 +907,33 @@ export function initBoard(root, closeBoard) {
       viewport.dataset.dragging='';
     }
     drag={id:event.pointerId,x:event.clientX,y:event.clientY,left:viewport.scrollLeft,top:viewport.scrollTop,card:hand ? null : boardCardAt(event)};
+    if (!hand) {
+      drag.track=adTrackAt(event);
+      drag.start=drag.track?.scrollLeft;
+    }
     viewport.setPointerCapture(event.pointerId);
   });
   viewport.addEventListener('pointermove',event=>{
     if(!drag)return;
     const dx=event.clientX-drag.x,dy=event.clientY-drag.y;
-    if(Math.max(Math.abs(dx),Math.abs(dy))>4)viewport.dataset.dragging='';
+    if(!viewport.hasAttribute('data-dragging') && Math.max(Math.abs(dx),Math.abs(dy))>4) {
+      viewport.dataset.dragging='';
+      if (Math.abs(dx)<=Math.abs(dy)) drag.track=null;
+    }
+    if (drag.track && viewport.hasAttribute('data-dragging')) {
+      drag.track.dataset.dragging='';
+      drag.track.scrollLeft=drag.start-dx/scale;
+      return;
+    }
     if(viewport.hasAttribute('data-dragging'))viewport.scrollTo(drag.left-dx,drag.top-dy);
   });
   viewport.addEventListener('pointerup',event=>{
     if(drag && !viewport.hasAttribute('data-dragging'))pickBoardCard(drag.card,event);
   });
-  viewport.addEventListener('lostpointercapture',()=>{drag=null;delete viewport.dataset.dragging});
+  viewport.addEventListener('lostpointercapture',()=>{
+    if (drag?.track) delete drag.track.dataset.dragging;
+    drag=null;delete viewport.dataset.dragging;
+  });
   canvas.addEventListener('click',event=>{
     if(!playing)pickBoardCard(boardCardAt(event),event);
   });
@@ -1001,12 +1034,14 @@ export function initBoard(root, closeBoard) {
       if (!['identity','photos','booking','work','access','map','reviews','questions','rail','nearby','appband','nearest','inside','sponsors','shop-report','job-report','business-promo'].includes(sheet)) return;
       releaseFocus?.();
       // Legacy deep links locate their sheet without starting the player.
-      const target = canvas.querySelector('#parking-'+sheet+'-comparison');
+      const placement = sheet === 'sponsors';
+      const target = canvas.querySelector('#parking-'+sheet+'-'+(placement ? 'below-rating' : 'comparison'));
       select(target, false);
       root.querySelector('#fit').click();
 
       const size = ['identity','photos','sponsors'].includes(sheet) ? 1320 : 880;
-      if (example) zoom(Math.min(1,(viewport.clientWidth-48)/size,(viewport.clientHeight-50)/780));
+      if (placement) zoom(Math.min(1,(viewport.clientWidth-48)/1430,(viewport.clientHeight-38)/1190));
+      else if (example) zoom(Math.min(1,(viewport.clientWidth-48)/size,(viewport.clientHeight-50)/780));
 
       // Earlier sheets change height as their frames load. Keep the requested
       // header in view until the first manual pan, zoom or navigation.
@@ -1018,7 +1053,12 @@ export function initBoard(root, closeBoard) {
         const item = frame && frame.contentDocument?.querySelector(
           ['case','identity','photo-example'].map(key=>'[data-'+key+'="'+CSS.escape(example)+'"]').join(','));
         const view = viewport.getBoundingClientRect();
-        if (item) {
+        if (placement && !item) {
+          // Old sponsor links now open the first mobile/desktop pair on the same sheet.
+          const box = target.getBoundingClientRect();
+          viewport.scrollLeft += box.left - view.left - 24;
+          viewport.scrollTop += box.top - view.top - 18;
+        } else if (item) {
           const bounds = frame.getBoundingClientRect(), box = item.getBoundingClientRect();
           viewport.scrollLeft += bounds.left + (box.left + box.width/2)*scale - view.left - viewport.clientWidth/2;
           viewport.scrollTop += bounds.top + box.top*scale - view.top - 42;
@@ -1031,6 +1071,7 @@ export function initBoard(root, closeBoard) {
       const anchor = new ResizeObserver(alignSheet);
       anchor.observe(canvas);
       if (example) anchor.observe(target);
+      if (placement) anchor.observe(target.parentElement);
       alignSheet();
       viewport.addEventListener('scroll', alignSheet, {passive:true, signal:input.signal});
       const release = () => {

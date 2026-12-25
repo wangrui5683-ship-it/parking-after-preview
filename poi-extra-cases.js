@@ -50,6 +50,17 @@ const cases = {
   ]
 };
 export {cases};
+// Compact studies stay out of the full-page campaign picker.
+export const compactExamples = [
+  ['mobile-300','移动端 · 线上广告尺寸','390px · 300 × 250px · Play 横滑查看 3 张'],
+  ['compact-more','长店名与全天营业','官网快照 · 其余 3 家商户'],
+  ['compact-info','评分与营业状态','模拟 · 仅营业状态、仅评分、评分与评价数'],
+  ['compact-verified','认证与横幅','模拟 · 99 档认证、199 档专属横幅'],
+  ['compact-single','199 档 · 单张照片','模拟 · 单张不显示切换按钮'],
+  ['compact-photos','199 档 · 多张照片','模拟 · 4 张照片可左右切换'],
+  ['compact-actions','单按钮与位置缺失','模拟 · 仅详情、仅电话、无距离或城市']
+].map(([id,title,note])=>[id,title,note,id]);
+export const sheetCases = {...cases, sponsors:[...cases.sponsors,...compactExamples]};
 export const extraGroups = [
   ['inside','站内地点',"What's inside this stop? · Also at"],
   ['sponsors','附近推广','Truck services near Fort Worth'],
@@ -57,5 +68,5 @@ export const extraGroups = [
   ['job-report','司机作业反馈','What drivers report from a job'],
   ['business-promo','商家入驻','Trucker Path for Business']
 ].map(([key,title,label])=>[key,title,1,[
-  ['comparison',label,cases[key].length+' 种状态 · 右键切换状态 · Play 预览交互', {extra:true}]
+  ['comparison',label,sheetCases[key].length+' 种状态 · 右键切换状态 · Play 预览交互', {extra:true}]
 ]]);

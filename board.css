@@ -262,6 +262,7 @@ article>header{display:flex;align-items:center;justify-content:space-between;gap
 .parking-comparison .play{padding-inline-end:0}
 .parking-comparison .surface{height:var(--device-height,1050px);border-radius:0;outline:none}
 .parking-band[data-group=photos]{row-gap:120px}
+.parking-band[data-group=sponsors] .surface{height:var(--device-height,2280px)}
 .parking-band[data-group=photos] .surface{height:var(--device-height,2100px)}
 #parking-photos-comparison-copy .surface{height:var(--device-height,3592px)}
 .parking-comparison .surface iframe{left:0;transform:none;width:100%}

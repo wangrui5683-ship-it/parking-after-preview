@@ -5,7 +5,7 @@ import {factPreview} from './poi-facts.js?v=poi-sync-565';
 import {identityPreview} from './parking-identity.js?v=poi-sync-565';
 import {createGalleryPreview} from './parking-preview-gallery.js?v=poi-gallery-558';
 import {specialtyPreviews} from './poi-preview-specialty.js?v=poi-coverage-1';
-import {installPreviewMenu} from './poi-preview-menu.js?v=facts-1';
+import {installPreviewMenu} from './poi-preview-menu.js?v=poi-ad-583';
 
 const $ = selector => document.querySelector(selector);
 const settings = $('#preview-settings').elements;

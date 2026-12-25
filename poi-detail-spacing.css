@@ -1,4 +1,6 @@
 /* Shared product spacing. Board captions and the reservation flow have their own layout. */
+html[data-demo-gallery] {--poi-phone-inset:20px}
+
 html[data-demo-gallery] #tp-main {
   --poi-text-gap:4px;
   --poi-item-gap:12px;

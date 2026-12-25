@@ -21,7 +21,8 @@ function add(host,tag,cls,text) {
 
 const reviewApp = document.querySelector('#poi-reviews .tpl-slot-reviews__app');
 
-function summary(host,data) {
+export function renderReviewSummary(host,data) {
+  add(host,'h2','review-title',data.template?'Driver Reviews':'What do drivers say?');
   const {score,count,template,bars,rows} = data;
   const head = add(host,'div','review-summary');
   const main = add(head,'div');
@@ -160,8 +161,7 @@ export function renderReviews(host,data,showAllPhotos) {
     add(note,'p',null,data.omit);
     return;
   }
-  add(host,'h2','review-title',data.template?'Driver Reviews':'What do drivers say?');
-  summary(host,data);
+  renderReviewSummary(host,data);
   if (data.photos?.length) photos(host,data.photos,showAllPhotos);
   if (data.tags?.length) mentions(host,data.tags);
   entries(host,data);

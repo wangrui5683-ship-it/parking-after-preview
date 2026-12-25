@@ -1,5 +1,5 @@
 import {mountComparison} from './poi-facts.js?v=poi-sync-565';
-import {cases} from './poi-extra-cases.js?v=poi-sync-565';
+import {sheetCases as cases,compactExamples} from './poi-extra-cases.js?v=poi-ad-579';
 
 const rules = {
   inside:[
@@ -10,6 +10,7 @@ const rules = {
   sponsors:[
     ['展示范围','普通地点和未购买推广套餐的服务商可展示。带费率的停车场无此位置。与自然推荐分开判断。'],
     ['位置与布局','底部单列展示，桌面最多 6 张，手机最多 3 张。依次展示名称与认证、评分与营业时间、距离与高速出口及城市、服务标签。缺少的信息不占位，桌面下方左图右文。'],
+    ['示例 13–19 与评分下方推广','桌面卡片 300 × 250px，最多 6 张。移动端每组最多 3 张。无距离时显示城市和州，均缺失时只显示 Sponsored。评分和有效营业状态独立展示。'],
     ['素材与标识','49、99 档展示商家横幅。199 档优先展示获准照片，最多 4 张，可左右切换，其次使用广告横幅。99 和 199 档显示认证。'],
     ['操作','商家名称、图片和 View Details 均可进入详情。桌面首次点击 Call Now 显示号码，再次点击拨号。缺电话时仅保留详情按钮。缺详情链接时仅保留电话，名称和图片不可跳转。无素材的卡片不展示。']
   ],
@@ -57,18 +58,40 @@ async function insideRenderer() {
 }
 
 async function sponsorRenderer() {
-  const {sponsorBand} = await import('./poi-demo-dealer.js?v=poi-sync-565');
-  return (host,id)=>{
-    host.classList.toggle('sponsor-mobile-preview',id==='mobile');
+  const {sponsorBand} = await import('./poi-demo-dealer.js?v=poi-ad-582');
+  return (host,id,device)=>{
+    const compact = id === 'compact-web' || compactExamples.some(([key])=>key===id);
+    if (!device) host.classList.toggle('sponsor-mobile-preview', id === 'mobile' || compact);
     if (id==='empty') {
       host.innerHTML='<p class="poi-omitted">无可用商家时，隐藏推广区域，标题、分隔线和间距一并移除。</p>';
       return;
     }
-    host.replaceChildren(sponsorBand(id,'Fort Worth'));
+    host.replaceChildren(sponsorBand(id, 'Fort Worth'));
   };
 }
 
+async function mountSponsorSheet() {
+  const render = await sponsorRenderer();
+  const views = [
+    ...compactExamples,
+    ['empty','无有效推广','隐藏整个推广区及分隔线']
+  ].flatMap(([id,title,note])=>['phone','web'].map(device=>{
+    const first = id==='mobile-300';
+    const mobile = device==='phone';
+    const size = mobile ? '350px · 3 张' : '712px · 300 × 250px · 6 张';
+    return [`rating-${device}${first?'':'-'+id}`,mobile?'移动端':'桌面端',
+      first ? size : title+(note.includes('模拟')?'（模拟）':''),
+      {device,id:first && !mobile?'compact-web':id}];
+  }));
+  const sheet = mountComparison('sponsors',views,(host,{device,id})=>{
+    host.className = 'sponsor-preview '+device;
+    render(host,id,device);
+  },views.length,([,,,start])=>views.filter(([,,,item])=>item.device===start.device));
+  sheet.classList.add('sponsor-placement');
+}
+
 export async function mountExtraSheet(key) {
+  if (key==='sponsors' && window.parkingSpecimen.id==='below-rating') return mountSponsorSheet();
   if (key==='business-promo') {
     const {businessPromo} = await import('./poi-demo-dealer.js?v=poi-sync-565');
     mountComparison(key,cases[key],host=>host.replaceChildren(businessPromo()),1);
@@ -85,8 +108,15 @@ export async function mountExtraSheet(key) {
     ['guest','游客登录','首次选择时登录 · 可取消',{guest:true}],
     ['retry','提交失败','保留选择 · 再次提交成功',{failOnce:true}]
   ]) : examples;
-  const sheet=mountComparison(key,choices,draw,examples.length);
+  const sheet=mountComparison(key,choices,draw,examples.length,([id])=>
+    key==='sponsors' && id.startsWith('compact-') ? compactExamples : choices);
   sheet.classList.add('extra-sheet');
+  if (key==='sponsors') {
+    const grid = document.createElement('div');
+    grid.className = 'compact-grid';
+    grid.append(...sheet.querySelectorAll('.fact-example[data-case^="compact-"]'));
+    sheet.append(grid);
+  }
   sheet.insertAdjacentHTML('beforeend',`<aside class="discover-rules" lang="zh-CN">
     <h3>${report?'提报规则':key==='sponsors'?'附近推广展示规则':'官网展示规则'}</h3>
     ${rules[key].map(([label,copy])=>`<p><strong>${label}</strong>${copy}</p>`).join('')}

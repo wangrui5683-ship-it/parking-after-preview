@@ -25,3 +25,36 @@ html[data-specimen] #tp-main .services-plan .extra-sheet {
 @media(max-width:700px){
   html[data-specimen] #tp-main .services-plan .extra-sheet {gap:48px}
 }
+
+html[data-specimen="sponsors"] #tp-main .services-plan .extra-sheet .fact-example:is([data-case="mobile-300"],[data-case^="compact-"]) {
+  column-span:all;max-width:800px;
+  & .dealer-track:has(> :only-child) {justify-content:center}
+}
+
+html[data-specimen="sponsors"] #tp-main .services-plan .extra-sheet .compact-grid {
+  display:grid;column-span:all;gap:48px 32px;max-width:1350px;margin:0 auto 72px;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));
+  & .fact-example {margin:0 auto;max-width:430px}
+  & .poi-header-caption {gap:6px 10px}
+  & .poi-header-caption small {flex-basis:100%;border:0;padding:0}
+}
+
+/* Board 14 keeps the actual phone and desktop content widths. */
+html[data-specimen="sponsors"] #tp-main .services-plan .poi-fact-comparison.sponsor-placement {
+  grid-template-columns:390px 712px;justify-content:center;gap:72px 90px;
+  @media(min-width:2474px) {
+    grid-template-columns:repeat(2,390px 712px);justify-content:space-between;
+  }
+  & .fact-example {column-span:none}
+  & .poi-header-caption {margin-bottom:28px}
+  & .sponsor-preview {min-width:0}
+  & .sponsor-preview.phone {
+    max-width:390px;margin:auto;padding-inline:var(--poi-phone-inset);
+    --compare-heading:600 19px/26px var(--tpl-font-head);
+    --heading-gap:16px;
+  }
+  @media(max-width:1191px) {
+    grid-template-columns:minmax(0,712px);
+    & .fact-example[data-case^="rating-phone"] {max-width:390px}
+  }
+}

@@ -9,7 +9,7 @@ html[data-phone-layout] {
   & .tp-site-footer .tp-site-footer__column {min-width:0;overflow-wrap:anywhere}
   & .tp-site-footer .tp-site-footer__column a {white-space:normal}
   & #tp-main {
-    --second-pad:16px;
+    --second-pad:var(--poi-phone-inset);
     --section-space:28px;
     --heading-gap:16px;
     --poi-name:600 24px/31px var(--tpl-font-head);
@@ -41,7 +41,7 @@ html[data-phone-layout] {
 }
 .phone-dock:not([hidden]) {
   position:fixed;inset:auto 0 0;z-index:40;background:white;
-  padding:10px max(16px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));
+  padding:10px max(var(--poi-phone-inset),env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(var(--poi-phone-inset),env(safe-area-inset-left));
   border-top:1px solid var(--tpl-line);
   & > :first-child {display:flex;gap:10px}
   & .tp-site-button {
@@ -66,7 +66,6 @@ html:is([data-phone-detail="stop"],[data-phone-detail="hotel"]) .phone-dock {
     & button:hover {background:var(--tpl-surface)}
   }
   @media (max-width:374px) {
-    padding-inline:12px;
     & > :first-child {gap:6px}
     & .tp-site-button {padding-inline:2px}
   }

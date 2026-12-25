@@ -9,11 +9,11 @@ import {boundaryPreview} from './poi-demo-boundaries.js?v=poi-gallery-aligned-3'
 import {renderGallery} from './parking-guide-gallery.js?v=poi-gallery-558';
 import {renderAddress,gateExample} from './poi-address-sheet.js?v=poi-map-error-566';
 import {records} from './poi-address-records.js';
-import {renderReviews} from './poi-review-sheet.js?v=poi-review-557-1';
+import {renderReviews} from './poi-review-sheet.js?v=poi-ad-583';
 import {cases as reviewCases} from './poi-review-cases.js?v=poi-review-557-1';
 import {renderQuestions} from './poi-qa-sheet.js?v=qa-counts-1';
 import {qaCases} from './poi-qa-cases.js?v=qa-counts-1';
-import {mountDealer,showSponsors} from './poi-demo-dealer.js?v=poi-sync-565';
+import {mountDealer,nearbySponsors} from './poi-demo-dealer.js?v=poi-ad-583';
 import {claimShop,renderRail} from './poi-rail-sheet.js?v=poi-sync-565';
 import {types as poiTypes} from './poi-discovery-records.js';
 import { mountDetailDiscovery } from './poi-discovery.js?v=poi-rows-1';
@@ -128,6 +128,11 @@ function detailModules(place) {
   const reviewOptions=reviewCases.filter(([id])=>['tires','truck','hotel','six','overflow','body','dealer','loading','failed'].includes(id));
   section(reviews,'reviews','司机评价',reviewOptions,(body,example)=>
     renderReviews(body,example || place.feedback,window.ParkingSite.photoPreview?.showAllPhotos));
+  const sponsors = nearbySponsors(place);
+  if (sponsors) {
+    reviews.after(sponsors.target());
+    modules.push(sponsors);
+  }
   const contact=shop ? {shop:true,unclaimed:true,outline:true,today:records.mhc.hours,phone:place.phone}
     : {path:place.canonical.split('/locations/')[1],hotel:place===examples.hotel,phone:place.phone,shareInHeader:true};
   section(rail,'contact','右侧操作',[
@@ -175,5 +180,4 @@ export function mount(place) {
   detailModules(place);
   mountDetailDiscovery(place.discovery,place);
   if (shop) mountDealer(place);
-  showSponsors(place);
 }

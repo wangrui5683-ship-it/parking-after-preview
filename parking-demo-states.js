@@ -1,6 +1,6 @@
 // Component specimens share the gallery, rate controls, disclosures and dialogs
 // used in the detail page. Only the selected component participates in layout.
-import {extraGroups} from './poi-extra-cases.js?v=poi-sync-565';
+import {extraGroups} from './poi-extra-cases.js?v=poi-ad-579';
 import {railCases, railColumns} from './poi-rail-cases.js?v=poi-sync-565';
 import {discoveryGroups} from './poi-discovery-cases.js?v=poi-sync-565';
 import {qaCases} from './poi-qa-cases.js?v=qa-counts-1';
@@ -96,6 +96,8 @@ export function appendParkingStates(canvas, observe, play) {
       ? [['comparison','Address and Gate','9 个官网实例 · 5 个补充状态 · 右键切换状态',{}]]
       : key === 'booking'
       ? [['comparison','预约流程',bookingSteps.length+' 个步骤 · 日付示例 · Play 可模拟预约',{}]]
+      : key === 'sponsors'
+      ? [['below-rating','Sponsored','16 个示例 · 移动端与桌面端 · 横滑查看',{extra:true}]]
       : items;
     for (const [id,label,description,opts] of cards) {
       const card = document.createElement('article');
@@ -116,7 +118,7 @@ export function appendParkingStates(canvas, observe, play) {
       open.onclick=()=>play(card);
       const surface=document.createElement('div');
       surface.className='surface';
-      if (id === 'comparison') {
+      if (id === 'comparison' || id === 'below-rating') {
         card.classList.add('parking-comparison');
         header.prepend(heading);
       }

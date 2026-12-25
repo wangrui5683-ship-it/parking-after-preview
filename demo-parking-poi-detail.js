@@ -1018,7 +1018,7 @@
   // Keep the board thumbnails, comparison specimens and public layout unchanged.
   if (params.has('player') && window.frameElement?.hasAttribute('data-module-preview')) {
     document.addEventListener('poi-layout-ready', async () => {
-      const {mountStatePreview} = await import('./poi-state-preview.js?v=poi-sync-565');
+      const {mountStatePreview} = await import('./poi-state-preview.js?v=poi-ad-583');
       mountStatePreview({
         lot, renderMap:() => renderMap(true),
         booking(example) {
@@ -1040,7 +1040,7 @@
     }, {once:true});
   }
   if (sample) {
-    import('./poi-demo-samples.js?v=poi-map-error-566').then(async ({prepare, mount}) => {
+    import('./poi-demo-samples.js?v=poi-ad-583').then(async ({prepare, mount}) => {
       lot = await prepare(sample);
       setSigned(true);
       setText('[data-name]',lot.n);

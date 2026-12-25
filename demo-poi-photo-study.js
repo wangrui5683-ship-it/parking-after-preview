@@ -340,7 +340,7 @@
             mountFactSheet(type);
           }
           if (window.parkingSpecimen.extra) {
-            const {mountExtraSheet} = await import('./poi-extra-sheet.js?v=poi-sync-565');
+            const {mountExtraSheet} = await import('./poi-extra-sheet.js?v=poi-inset-584');
             await mountExtraSheet(type);
           }
           const selector = window.parkingSpecimen.extra ? '.poi-fact-comparison' : {
